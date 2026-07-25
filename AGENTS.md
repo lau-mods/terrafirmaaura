@@ -64,6 +64,8 @@ NeoForge 1.21.1環境のTerraFirmaCraftとNature's Aura連携を実装する。
 - 金属フォームは ingot, double_ingot, sheet, double_sheet, rodのみ登録する。TFC More Items系の追加フォームには対応しない。
 - 溶融金属FluidはTFC名前空間の `tfc:metal/<metal>` / `tfc:metal/flowing_<metal>` として登録する。表示はTFC/Metallum同様 `FluidRendererExtension` で `tfc:block/molten_still` / `tfc:block/molten_flow` に金属色tintを乗せる。
 - infused iron装備・ツールはTFC wrought iron相当の工程にする。head/blade 5種とunfinished armor 4種をTFAuraアイテムとして登録し、金床鍛造、木製rodとの組み立て、sheet類との溶接を経てNature's Aura完成品を作る。鍛造bonusは完成品へ引き継ぐ。
+- Botanist's ShovelはTFC soil variantを維持して、TFC dirtをgrassへ変換し、TFC grassをgrass pathへ範囲変換する。草化は耐久5、path化は処理ブロック数によらず耐久1を消費し、通常使用は3x3、スニーク使用は1x1とする。
+- Botanist's Hoeで成熟したTFC栽培cropを破壊すると、通常lootの同種seed 1個に加えて25%で同種seedを1個追加する。未成熟、wild/dead crop、double cropのtop側、creative破壊は対象外とする。
 - sky/depth製のNature's Aura装備・ツールは保留扱いとし、元の作業台レシピを `neoforge:false` で無効化して完成品へ `[Disabled]` tooltipを表示する。中間素材や代替製造レシピは追加しない。
 - infused ironの中間素材と完成済み装備・ツールはTFC heatingに対応する。溶かし戻し量は実際の鍛造・溶接投入量に合わせ、完成品のみ `use_durability: true` で耐久値に連動させる。
 
