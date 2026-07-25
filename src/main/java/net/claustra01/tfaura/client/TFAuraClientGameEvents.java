@@ -22,7 +22,25 @@ public final class TFAuraClientGameEvents {
         ResourceLocation.fromNamespaceAndPath("naturesaura", "furnace_heater"),
         ResourceLocation.fromNamespaceAndPath("naturesaura", "blast_furnace_booster"),
         ResourceLocation.fromNamespaceAndPath("naturesaura", "snow_creator"),
-        ResourceLocation.fromNamespaceAndPath("naturesaura", "weather_changer")
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "weather_changer"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_pickaxe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_axe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_shovel"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_hoe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_sword"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_helmet"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_chest"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_pants"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "sky_shoes"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_pickaxe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_axe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_shovel"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_hoe"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_sword"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_helmet"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_chest"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_pants"),
+        ResourceLocation.fromNamespaceAndPath("naturesaura", "depth_shoes")
     );
 
     private TFAuraClientGameEvents() {
