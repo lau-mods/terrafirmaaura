@@ -1,1 +1,12 @@
-{"type":"tfc:heating","ingredient":{"item":"naturesaura:infused_iron_axe"},"result_fluid":{"amount":300,"id":"tfc:metal/infused_iron"},"temperature":1535.0,"use_durability":true}
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "naturesaura:infused_iron_axe"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "tfc:metal/infused_iron"
+  },
+  "temperature": 1535.0,
+  "use_durability": true
+}

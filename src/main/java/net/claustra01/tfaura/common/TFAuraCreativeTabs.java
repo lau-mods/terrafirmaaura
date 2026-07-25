@@ -47,6 +47,15 @@ public final class TFAuraCreativeTabs {
                 output.accept(TFAuraItems.METAL_DOUBLE_SHEETS.get(metal).get());
                 output.accept(TFAuraItems.METAL_RODS.get(metal).get());
             }
+            output.accept(TFAuraItems.INFUSED_IRON_PICKAXE_HEAD.get());
+            output.accept(TFAuraItems.INFUSED_IRON_AXE_HEAD.get());
+            output.accept(TFAuraItems.INFUSED_IRON_SHOVEL_HEAD.get());
+            output.accept(TFAuraItems.INFUSED_IRON_HOE_HEAD.get());
+            output.accept(TFAuraItems.INFUSED_IRON_SWORD_BLADE.get());
+            output.accept(TFAuraItems.INFUSED_IRON_UNFINISHED_HELMET.get());
+            output.accept(TFAuraItems.INFUSED_IRON_UNFINISHED_CHESTPLATE.get());
+            output.accept(TFAuraItems.INFUSED_IRON_UNFINISHED_GREAVES.get());
+            output.accept(TFAuraItems.INFUSED_IRON_UNFINISHED_BOOTS.get());
         })
         .build());
 

@@ -1,17 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "pattern": [
+    "X"
+  ],
   "key": {
     "X": {
-      "tag": "c:ingots/infused_iron"
+      "item": "minecraft:air"
     }
   },
-  "pattern": [
-    "X X",
-    "X X"
-  ],
   "result": {
-    "count": 1,
     "id": "naturesaura:infused_iron_shoes"
   }
 }

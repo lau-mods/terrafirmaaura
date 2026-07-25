@@ -1,21 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "pattern": [
+    "X"
+  ],
   "key": {
     "X": {
-      "tag": "c:ingots/sky"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
+      "item": "minecraft:air"
     }
   },
-  "pattern": [
-    "XXX",
-    " S ",
-    " S "
-  ],
   "result": {
-    "count": 1,
     "id": "naturesaura:sky_pickaxe"
   }
 }

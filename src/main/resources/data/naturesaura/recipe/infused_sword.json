@@ -1,21 +1,26 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "type": "tfc:advanced_shaped_crafting",
   "key": {
-    "X": {
-      "tag": "c:ingots/infused_iron"
-    },
     "S": {
       "tag": "c:rods/wooden"
+    },
+    "X": {
+      "item": "tfaura:metal/sword_blade/infused_iron"
     }
   },
   "pattern": [
     "X",
-    "X",
     "S"
   ],
   "result": {
-    "count": 1,
-    "id": "naturesaura:infused_iron_sword"
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "naturesaura:infused_iron_sword"
+    }
   }
 }

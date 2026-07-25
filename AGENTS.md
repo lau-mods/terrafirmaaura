@@ -63,9 +63,9 @@ NeoForge 1.21.1環境のTerraFirmaCraftとNature's Aura連携を実装する。
 - TFC風金属は `infused_iron`, `tainted_gold`, `sky`, `depth` を対象にする。
 - 金属フォームは ingot, double_ingot, sheet, double_sheet, rodのみ登録する。TFC More Items系の追加フォームには対応しない。
 - 溶融金属FluidはTFC名前空間の `tfc:metal/<metal>` / `tfc:metal/flowing_<metal>` として登録する。表示はTFC/Metallum同様 `FluidRendererExtension` で `tfc:block/molten_still` / `tfc:block/molten_flow` に金属色tintを乗せる。
-- Nature's Aura装備・ツールは元レシピを同名上書きし、TFAura金属のingotから通常の作業台で直接クラフトする。tool head/bladeやunfinished armorなどの中間素材は登録しない。
-- ツールは `#c:ingots/<metal>` + `#c:rods/wooden`、防具は `#c:ingots/<metal>` を使う。対象金属は `infused_iron`, `sky`, `depth` のみとする。
-- 完成済みNature's Aura装備・ツールはTFC heatingに対応する。溶かし戻し量はクラフトに使うingot数に合わせ、`use_durability: true` で耐久値に連動させる。
+- infused iron装備・ツールはTFC wrought iron相当の工程にする。head/blade 5種とunfinished armor 4種をTFAuraアイテムとして登録し、金床鍛造、木製rodとの組み立て、sheet類との溶接を経てNature's Aura完成品を作る。鍛造bonusは完成品へ引き継ぐ。
+- sky/depth製のNature's Aura装備・ツールは保留扱いとし、元の作業台レシピを `neoforge:false` で無効化する。中間素材や代替製造レシピは追加しない。
+- infused ironの中間素材と完成済み装備・ツールはTFC heatingに対応する。溶かし戻し量は実際の鍛造・溶接投入量に合わせ、完成品のみ `use_durability: true` で耐久値に連動させる。
 
 ## レシピ・タグ連携
 
@@ -73,6 +73,7 @@ NeoForge 1.21.1環境のTerraFirmaCraftとNature's Aura連携を実装する。
 - Nature's Aura本体の `infused_iron`, `tainted_gold`, `sky_ingot`, `depth_ingot` を要求・出力するレシピは、対応する `tfaura:metal/ingot/<metal>` へ統一する。古代木素材の参照もTFAura ancient woodへ統一し、本体古代木のクラフトレシピ6種は二重系統を避けるため無効化する。
 - vanilla grass素材は存在しないTFC単一grassへ固定せず、TFCの陸生grassを列挙した `#tfaura:tfc_grasses` で受ける。
 - Nature's Auraレシピで木材を材料に使う箇所はplanksではなくTFC lumberへ統一する。汎用planks tagは `#tfc:lumber`、TFAura ancient planksの直接参照は `tfaura:wood/lumber/ancient` へ置換し、レシピ出力としてのplanksは変更しない。
+- Bottle and Cork（`naturesaura:bottle_two_the_rebottling`）の栓は例外としてlumberではなく `#minecraft:wooden_buttons` を使う。
 - Altar of Birthingが無効な間は `animal_spawner/*` の全spawn recipeも `neoforge:false` で無効化する。
 - Natural Altarの構成ブロックはNature's Aura本体の `data/naturesaura/tags/block/altar_*` を拡張して対応する。TFC通常木材は `#minecraft:planks`、TFC岩石レンガは `#minecraft:stone_bricks` 経由で利用でき、TFC chiseled rockは `altar_fancy_brick` へ明示追加する。TFAura ancient planksとArbor系planksタグも `altar_wood` へ追加する。
 - Ritual of the ForestはNature's Aura本体の `data/naturesaura/recipe/tree_ritual/*` を同名上書きし、中心苗木を `#tfaura:tree_ritual_saplings` へ差し替える。TFC果樹苗・竹苗・2x2成長前提のsaplingは対象にしない。

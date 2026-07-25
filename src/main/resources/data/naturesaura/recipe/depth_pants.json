@@ -1,18 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "pattern": [
+    "X"
+  ],
   "key": {
     "X": {
-      "tag": "c:ingots/depth"
+      "item": "minecraft:air"
     }
   },
-  "pattern": [
-    "XXX",
-    "X X",
-    "X X"
-  ],
   "result": {
-    "count": 1,
     "id": "naturesaura:depth_pants"
   }
 }

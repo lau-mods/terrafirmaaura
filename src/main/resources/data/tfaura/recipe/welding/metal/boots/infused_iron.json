@@ -1,0 +1,15 @@
+{
+  "type": "tfc:welding",
+  "bonus": "copy_best",
+  "first_input": {
+    "item": "tfaura:metal/unfinished_boots/infused_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "naturesaura:infused_iron_shoes"
+  },
+  "second_input": {
+    "tag": "c:sheets/infused_iron"
+  },
+  "tier": 2
+}

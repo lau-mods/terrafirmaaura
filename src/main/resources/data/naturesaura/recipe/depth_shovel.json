@@ -1,21 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "pattern": [
+    "X"
+  ],
   "key": {
     "X": {
-      "tag": "c:ingots/depth"
-    },
-    "S": {
-      "tag": "c:rods/wooden"
+      "item": "minecraft:air"
     }
   },
-  "pattern": [
-    "X",
-    "S",
-    "S"
-  ],
   "result": {
-    "count": 1,
     "id": "naturesaura:depth_shovel"
   }
 }
