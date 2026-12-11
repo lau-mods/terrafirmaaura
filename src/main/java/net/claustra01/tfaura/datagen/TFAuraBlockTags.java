@@ -1,15 +1,18 @@
 package net.claustra01.tfaura.datagen;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.leaves.GoldenLeavesTags;
 import net.claustra01.tfaura.plant.AuraPlant;
 import net.claustra01.tfaura.registry.TFAuraBlocks;
 import net.claustra01.tfaura.registry.TFAuraTags;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.claustra01.tfaura.wood.WoodTags;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.plant.Plant;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -64,7 +67,24 @@ public class TFAuraBlockTags extends BlockTagsProvider {
         tag(BlockTags.WOODEN_SLABS).add(TFAuraWoodBlocks.ANCIENT_SLAB.get());
         tag(BlockTags.WOODEN_FENCES).add(TFAuraWoodBlocks.ANCIENT_FENCE.get(), TFAuraWoodBlocks.ANCIENT_LOG_FENCE.get());
         tag(BlockTags.FENCE_GATES).add(TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get());
-        tag(BlockTags.LEAVES).add(TFAuraWoodBlocks.ANCIENT_LEAVES.get());
+        tag(BlockTags.LEAVES).add(
+            TFAuraWoodBlocks.ANCIENT_LEAVES.get(),
+            TFAuraWoodBlocks.GOLDEN_LEAVES.get(),
+            TFAuraWoodBlocks.DECAYED_LEAVES.get()
+        );
+        tag(BlockTags.MINEABLE_WITH_HOE).add(
+            TFAuraWoodBlocks.ANCIENT_LEAVES.get(),
+            TFAuraWoodBlocks.GOLDEN_LEAVES.get(),
+            TFAuraWoodBlocks.DECAYED_LEAVES.get()
+        );
+        tag(GoldenLeavesTags.CONVERTIBLE)
+            .add(TFAuraWoodBlocks.ANCIENT_LEAVES.get())
+            .addOptionalTag(TFCTags.Blocks.SEASONAL_LEAVES.location())
+            .addOptionalTag(TFCTags.Blocks.FRUIT_TREE_LEAVES.location())
+            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arborfirmacraft", "leaves"))
+            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arbor_firmacraft", "leaves"))
+            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("afc", "leaves"))
+            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("beneath", "leaves"));
         tag(BlockTags.MINEABLE_WITH_AXE).add(
             TFAuraWoodBlocks.ANCIENT_LOG.get(),
             TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get(),

@@ -1,5 +1,7 @@
 {
   "values": [
-    "tfaura:wood/leaves/ancient"
+    "tfaura:wood/leaves/ancient",
+    "tfaura:wood/leaves/golden",
+    "tfaura:wood/leaves/decayed"
   ]
 }

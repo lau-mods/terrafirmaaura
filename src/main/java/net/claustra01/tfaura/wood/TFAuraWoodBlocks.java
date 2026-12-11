@@ -1,6 +1,8 @@
 package net.claustra01.tfaura.wood;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.leaves.DecayedLeavesBlock;
+import net.claustra01.tfaura.leaves.GoldenLeavesBlock;
 import net.claustra01.tfaura.registry.ModWoods;
 import net.claustra01.tfaura.registry.TFAuraBlockEntities;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
@@ -45,6 +47,10 @@ public final class TFAuraWoodBlocks {
 
     public static final DeferredBlock<AncientLeavesBlock> ANCIENT_LEAVES = registerWood("wood/leaves/ancient", Wood.BlockType.LEAVES,
         () -> new AncientLeavesBlock(leavesProperties(MapColor.PLANT), ModWoods.ANCIENT));
+    public static final DeferredBlock<GoldenLeavesBlock> GOLDEN_LEAVES = registerWood("wood/leaves/golden", Wood.BlockType.LEAVES,
+        () -> new GoldenLeavesBlock(leavesProperties(MapColor.GOLD), ModWoods.ANCIENT));
+    public static final DeferredBlock<DecayedLeavesBlock> DECAYED_LEAVES = registerWood("wood/leaves/decayed", Wood.BlockType.LEAVES,
+        () -> new DecayedLeavesBlock(leavesProperties(MapColor.COLOR_BROWN), ModWoods.ANCIENT));
 
     public static final DeferredBlock<AncientSaplingBlock> ANCIENT_SAPLING = registerWood("wood/sapling/ancient", Wood.BlockType.SAPLING,
         () -> new AncientSaplingBlock(ExtendedProperties.of(MapColor.PLANT)

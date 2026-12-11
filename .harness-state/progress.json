@@ -1,33 +1,15 @@
 {
   "status": "running",
-  "active": [
-    {
-      "id": "M04",
-      "phase": "implementation",
-      "baseCommit": "d8dff1b651d4e176ad3f11af3b4513454710915b",
-      "failures": {
-        "build": 0,
-        "gametest": 0,
-        "e2e": 0
-      },
-      "recoveries": 0,
-      "codeReview": null,
-      "codeReviewTree": null,
-      "e2eReview": null,
-      "failure": null,
-      "conflicts": [],
-      "reviewConflicts": [],
-      "session": null
-    }
-  ],
+  "active": [],
   "completed": [
     "M01",
     "M05",
     "M03",
     "M08",
     "M02",
-    "M06"
+    "M06",
+    "M04"
   ],
-  "lastCheckpoint": "d8dff1b651d4e176ad3f11af3b4513454710915b",
+  "lastCheckpoint": "1015335b03dd572714fbebed4a0828110bcbf915",
   "fatal": null
 }

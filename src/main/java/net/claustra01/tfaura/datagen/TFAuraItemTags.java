@@ -71,7 +71,11 @@ public class TFAuraItemTags extends ItemTagsProvider {
             TFAuraWoodBlocks.ANCIENT_LOG_FENCE.get().asItem()
         );
         tag(ItemTags.FENCE_GATES).add(TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get().asItem());
-        tag(ItemTags.LEAVES).add(TFAuraWoodBlocks.ANCIENT_LEAVES.get().asItem());
+        tag(ItemTags.LEAVES).add(
+            TFAuraWoodBlocks.ANCIENT_LEAVES.get().asItem(),
+            TFAuraWoodBlocks.GOLDEN_LEAVES.get().asItem(),
+            TFAuraWoodBlocks.DECAYED_LEAVES.get().asItem()
+        );
 
         final List<Item> ritualSaplings = new ArrayList<>();
         for (Wood wood : Wood.VALUES) {

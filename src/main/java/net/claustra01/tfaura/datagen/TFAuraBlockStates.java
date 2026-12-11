@@ -1,6 +1,7 @@
 package net.claustra01.tfaura.datagen;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.leaves.GoldenLeavesBlock;
 import net.claustra01.tfaura.plant.AuraPlant;
 import net.claustra01.tfaura.registry.TFAuraBlocks;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
@@ -22,6 +23,8 @@ public class TFAuraBlockStates extends BlockStateProvider {
     private static final ResourceLocation BARK_TOP = TerraFirmaAura.id("block/wood/bark_top/ancient");
     private static final ResourceLocation PLANKS = TerraFirmaAura.id("block/wood/planks/ancient");
     private static final ResourceLocation LEAVES = TerraFirmaAura.id("block/wood/leaves/ancient");
+    private static final ResourceLocation GOLDEN_LEAVES = TerraFirmaAura.id("block/wood/leaves/golden");
+    private static final ResourceLocation DECAYED_LEAVES = TerraFirmaAura.id("block/wood/leaves/decayed");
     private static final ResourceLocation SAPLING = TerraFirmaAura.id("block/wood/sapling/ancient");
     private static final ResourceLocation STRIPPED_SIDE = TerraFirmaAura.id("block/wood/stripped_log/ancient");
     private static final ResourceLocation STRIPPED_TOP = TerraFirmaAura.id("block/wood/stripped_log_top/ancient");
@@ -53,8 +56,27 @@ public class TFAuraBlockStates extends BlockStateProvider {
 
         final ModelFile leaves = models()
             .withExistingParent("wood/leaves/ancient", "minecraft:block/leaves")
-            .texture("all", LEAVES);
+            .texture("all", LEAVES)
+            .renderType("cutout_mipped");
         simpleBlock(TFAuraWoodBlocks.ANCIENT_LEAVES.get(), leaves);
+
+        final ModelFile goldenLeaves = models()
+            .withExistingParent("wood/leaves/golden", "minecraft:block/leaves")
+            .texture("all", GOLDEN_LEAVES)
+            .renderType("cutout_mipped");
+        for (int stage = 0; stage <= GoldenLeavesBlock.HIGHEST_STAGE; stage++) {
+            getVariantBuilder(TFAuraWoodBlocks.GOLDEN_LEAVES.get())
+                .partialState()
+                .with(GoldenLeavesBlock.STAGE, stage)
+                .modelForState()
+                .modelFile(goldenLeaves)
+                .addModel();
+        }
+        final ModelFile decayedLeaves = models()
+            .withExistingParent("wood/leaves/decayed", "minecraft:block/leaves")
+            .texture("all", DECAYED_LEAVES)
+            .renderType("cutout_mipped");
+        simpleBlock(TFAuraWoodBlocks.DECAYED_LEAVES.get(), decayedLeaves);
         final ModelFile sapling = models()
             .withExistingParent("wood/sapling/ancient", "minecraft:block/cross")
             .texture("cross", SAPLING);

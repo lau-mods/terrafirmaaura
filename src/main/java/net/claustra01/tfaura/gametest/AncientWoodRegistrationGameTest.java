@@ -34,6 +34,8 @@ public final class AncientWoodRegistrationGameTest {
         "wood/log_fence/ancient",
         "wood/fence_gate/ancient",
         "wood/leaves/ancient",
+        "wood/leaves/golden",
+        "wood/leaves/decayed",
         "wood/sapling/ancient",
         "wood/potted_sapling/ancient"
     );
@@ -49,6 +51,8 @@ public final class AncientWoodRegistrationGameTest {
         "wood/log_fence/ancient",
         "wood/fence_gate/ancient",
         "wood/leaves/ancient",
+        "wood/leaves/golden",
+        "wood/leaves/decayed",
         "wood/sapling/ancient",
         "wood/lumber/ancient"
     );

@@ -1,6 +1,7 @@
 package net.claustra01.tfaura.registry;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.blockentity.AncientLeavesBlockEntity;
 import net.claustra01.tfaura.blockentity.AuraPlantBlockEntity;
 import net.claustra01.tfaura.plant.AuraPlant;
 import net.claustra01.tfaura.wood.AncientSaplingBlockEntity;
@@ -20,6 +21,10 @@ public final class TFAuraBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AncientSaplingBlockEntity>> TICK_COUNTER =
         BLOCK_ENTITIES.register("tick_counter",
             () -> BlockEntityType.Builder.of(AncientSaplingBlockEntity::new, TFAuraWoodBlocks.ANCIENT_SAPLING.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AncientLeavesBlockEntity>> ANCIENT_LEAVES =
+        BLOCK_ENTITIES.register("ancient_leaves",
+            () -> BlockEntityType.Builder.of(AncientLeavesBlockEntity::new, TFAuraWoodBlocks.ANCIENT_LEAVES.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AuraPlantBlockEntity>> AURA_PLANT =
         BLOCK_ENTITIES.register("aura_plant", () -> BlockEntityType.Builder.of(

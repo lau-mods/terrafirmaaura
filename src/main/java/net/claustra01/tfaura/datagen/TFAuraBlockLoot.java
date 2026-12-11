@@ -1,10 +1,20 @@
 package net.claustra01.tfaura.datagen;
 
+import de.ellpeck.naturesaura.items.ModItems;
+import net.claustra01.tfaura.leaves.GoldenLeavesBlock;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import java.util.Set;
 import java.util.stream.Stream;
@@ -28,8 +38,25 @@ public class TFAuraBlockLoot extends BlockLootSubProvider {
         dropSelf(TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get());
         dropSelf(TFAuraWoodBlocks.ANCIENT_SAPLING.get());
         dropPottedContents(TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING.get());
-        add(TFAuraWoodBlocks.ANCIENT_LEAVES.get(),
-            createLeavesDrops(TFAuraWoodBlocks.ANCIENT_LEAVES.get(), TFAuraWoodBlocks.ANCIENT_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+
+        add(TFAuraWoodBlocks.ANCIENT_LEAVES.get(), leafDrops(TFAuraWoodBlocks.ANCIENT_LEAVES.get()));
+        add(TFAuraWoodBlocks.DECAYED_LEAVES.get(), leafDrops(TFAuraWoodBlocks.DECAYED_LEAVES.get()));
+        add(TFAuraWoodBlocks.GOLDEN_LEAVES.get(), leafDrops(TFAuraWoodBlocks.GOLDEN_LEAVES.get())
+            .withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.GOLD_LEAF)
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(TFAuraWoodBlocks.GOLDEN_LEAVES.get())
+                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                            .hasProperty(GoldenLeavesBlock.STAGE, GoldenLeavesBlock.HIGHEST_STAGE)))
+                    .when(LootItemRandomChanceCondition.randomChance(0.75F))
+                    .when(ExplosionCondition.survivesExplosion()))));
+    }
+
+    private LootTable.Builder leafDrops(Block leaf) {
+        return LootTable.lootTable()
+            .withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(leaf).when(HAS_SHEARS.or(hasSilkTouch()))));
     }
 
     @Override
@@ -46,6 +73,8 @@ public class TFAuraBlockLoot extends BlockLootSubProvider {
             TFAuraWoodBlocks.ANCIENT_LOG_FENCE.get(),
             TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get(),
             TFAuraWoodBlocks.ANCIENT_LEAVES.get(),
+            TFAuraWoodBlocks.GOLDEN_LEAVES.get(),
+            TFAuraWoodBlocks.DECAYED_LEAVES.get(),
             TFAuraWoodBlocks.ANCIENT_SAPLING.get(),
             TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING.get()
         ).toList();

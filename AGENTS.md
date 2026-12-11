@@ -17,6 +17,17 @@
 - M02 で変更する Nature's Aura レシピ ID は次の通り。REPLACE: `altar/infused_iron`、`altar/tainted_gold`、`altar/infused_iron_block`、`altar/tainted_gold_block`、`infused_iron`、`infused_iron_block`、`tainted_gold`、`tainted_gold_block`、および全 17 件の `tree_ritual/*`（苗木タグと Ancient Sapling 出力のため）。DISABLE: `ancient_bark`、`ancient_planks`、`ancient_planks_from_bark`、`ancient_slab`、`ancient_stairs`、`ancient_stick`。根拠は TFC の Wrought Iron/Gold を材料にした魔術金属生成と、TFAura Ancient Wood への木材系統の一本化である。
 - M02 の GameTest は `AncientWoodRegistrationGameTest`、`AncientWoodProcessingGameTest`、`AncientSaplingGameTest`、`TreeRitualGameTest`、`AltarMetalGameTest`、`AltarStructureGameTest` に置く。E2E は `tests/e2e/ancient-wood.mjs` で 14 形状のアイテム表示と設置形状を確認する。
 
+## F-002 Ancient / Golden / Decayed Leaves
+
+- `tfaura:wood/leaves/ancient`、`tfaura:wood/leaves/golden`、`tfaura:wood/leaves/decayed` を `TFCLeavesBlock` 派生で登録する。支持距離10、fluidlogging、移動減速、葉の描画、原木支持喪失時の decay は TFC 実装へ委譲し、Fallen Leaves と Twig の supplier は null にする。
+- Ancient Leaves は `AncientLeavesBlockEntity` を持ち、`NaturalAuraContainer(TYPE_OVERWORLD, 2000, 500)` の派生で容量2,000、passive 転送500、オーラ色13,522,057 を提供する。Capability は `NaturesAuraAPI.AURA_CONTAINER_BLOCK_CAPABILITY` に登録する。新規設置時は満タンで開始し、NBT の `aura` を保存・再読込し、`getUpdateTag`/`getUpdatePacket` でクライアントへ同期する。枯渇時のみ server tick で Decayed Leaves へ置換する。
+- Golden Leaves は `stage` 0～3 を持ち、gold fiber 使用時に `GoldenLeavesTags.CONVERTIBLE` の葉だけを stage 0 へ変換する。変換元の共通 state（distance、persistent、fluid）を保持し、自身・Decayed Leaves は除外する。random tick で段階を進め、旧 stage が2以上なら隣接葉へ伝播する。stage 3 の `animateTick` は NA の魔法粒子を出し、出現確率は25%とする。
+- `#tfaura:golden_leaves_convertible` は `tfaura:wood/leaves/ancient`、`#tfc:seasonal_leaves`、`#tfc:fruit_tree_leaves` と ArborFirmaCraft/Beneath 系の任意タグを含む。TFC の葉は `minecraft:leaves`、`minecraft:mineable/hoe`、item の `minecraft:leaves` に接続する。
+- 葉の loot はハサミまたは Silk Touch のとき自身を落とす。Golden Leaves は stage 3 のとき、加えて 75% で `naturesaura:gold_leaf` を落とす。Decayed Leaves は random tick で空気へ変わり、通常資源を落とさない。
+- 3種の葉モデルは `minecraft:cutout_mipped` を明示し、透明 texel が背景を透かす。Golden Leaves の block tint は stage 0 の foliage 色から stage 3 の金色へ補間し、item tint は金色固定とする。
+- gold fiber は NA の `ItemGoldFiber` が TFC 葉を判定できないため、`PlayerInteractEvent.RightClickBlock` で TFAura 側の変換を先に行い、成功時だけ1個消費して item use を止める。
+- GameTest は `AncientLeavesAuraGameTest`（容量・色・型・500転送・保存/再読込・枯渇変換）、`GoldenLeavesGameTest`（Fiber 変換対象、stage 遷移、stage 2以降の伝播、stage 3 の75% loot、工具条件）、`DecayedLeavesGameTest`（原木支持喪失、random tick 消滅、資源なし、Twig/Fallen Leaves なし）を実行する。E2E は `tests/e2e/ancient-leaves.mjs` で stage 0～3、Decayed、透明部分、stage 3 粒子を撮影する。
+
 ## オーラ植物 (F-003)
 
 - Block と BlockItem の ID は `tfaura:plant/<name>`。`aura_bloom`、`aura_cactus`、`aura_mushroom`、`crimson_aura_mushroom`、`warped_aura_mushroom` の5種を登録する。

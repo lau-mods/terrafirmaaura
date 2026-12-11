@@ -47,6 +47,8 @@ public class TFAuraLang extends LanguageProvider {
         add("block.tfaura.wood.log_fence.ancient", wood + (japanese ? "の丸太フェンス" : " Log Fence"));
         add("block.tfaura.wood.fence_gate.ancient", wood + (japanese ? "のフェンスゲート" : " Fence Gate"));
         add("block.tfaura.wood.leaves.ancient", wood + (japanese ? "の葉" : " Leaves"));
+        add("block.tfaura.wood.leaves.golden", japanese ? "金の葉" : "Golden Leaves");
+        add("block.tfaura.wood.leaves.decayed", japanese ? "朽ちた葉" : "Decayed Leaves");
         add("block.tfaura.wood.sapling.ancient", wood + (japanese ? "の苗木" : " Sapling"));
         add("block.tfaura.wood.potted_sapling.ancient", (japanese ? "植木鉢入りの" : "Potted ") + wood + (japanese ? "の苗木" : " Sapling"));
         add("item.tfaura.wood.lumber.ancient", wood + (japanese ? "の木材" : " Lumber"));

@@ -167,6 +167,24 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "angertargetsneutralandtfcanimals"
+    },
+    {
+      "acId": "AC-F002-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientleavesholdanddecayaura"
+    },
+    {
+      "acId": "AC-F002-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "goldenfiberconvertsandpropagates"
+    },
+    {
+      "acId": "AC-F002-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "decayedleavesvanishwithoutresources"
     }
   ],
   "e2e": [
@@ -185,6 +203,10 @@
     {
       "acId": "AC-F008-003",
       "scenario": "tests/e2e/infused-iron-equipment.mjs"
+    },
+    {
+      "acId": "AC-F002-003",
+      "scenario": "tests/e2e/ancient-leaves.mjs"
     }
   ]
 }

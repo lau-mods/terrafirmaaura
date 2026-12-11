@@ -36,6 +36,8 @@ public class TFAuraItemModels extends ItemModelProvider {
         blockItem(TFAuraWoodBlocks.ANCIENT_SLAB.get());
         blockItem(TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get());
         blockItem(TFAuraWoodBlocks.ANCIENT_LEAVES.get());
+        blockItem(TFAuraWoodBlocks.GOLDEN_LEAVES.get());
+        blockItem(TFAuraWoodBlocks.DECAYED_LEAVES.get());
         getBuilder("item/wood/fence/ancient")
             .parent(new ModelFile.UncheckedModelFile(modLoc("wood/fence/ancient_inventory")));
         getBuilder("item/wood/log_fence/ancient")

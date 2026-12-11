@@ -1,0 +1,29 @@
+{
+  "values": [
+    "tfaura:wood/leaves/ancient",
+    {
+      "id": "#tfc:seasonal_leaves",
+      "required": false
+    },
+    {
+      "id": "#tfc:fruit_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "#arborfirmacraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#arbor_firmacraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#afc:leaves",
+      "required": false
+    },
+    {
+      "id": "#beneath:leaves",
+      "required": false
+    }
+  ]
+}
