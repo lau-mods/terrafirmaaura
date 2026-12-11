@@ -19,10 +19,14 @@
   "block.tfaura.wood.stripped_log.ancient": "古代の樹皮を剥いだ原木",
   "block.tfaura.wood.stripped_wood.ancient": "古代の樹皮を剥いだ木材",
   "block.tfaura.wood.wood.ancient": "古代の木材",
+  "effect.tfaura.tfc_plant_boost": "TFC植物の成長促進",
+  "effect.tfaura.tfc_plant_decay": "TFC植物の衰退",
   "fluid.tfc.metal.depth": "溶融深淵",
   "fluid.tfc.metal.infused_iron": "溶融魔力を帯びた鉄",
   "fluid.tfc.metal.sky": "溶融天空",
   "fluid.tfc.metal.tainted_gold": "溶融穢れた金",
+  "item.naturesaura.effect_powder.tfaura:tfc_plant_boost": "TFC成長の粉",
+  "item.naturesaura.effect_powder.tfaura:tfc_plant_decay": "TFC衰退の粉",
   "item.tfaura.metal.axe_head.infused_iron": "魔力を帯びた鉄の斧頭",
   "item.tfaura.metal.double_ingot.depth": "深淵二重インゴット",
   "item.tfaura.metal.double_ingot.infused_iron": "魔力を帯びた鉄二重インゴット",
@@ -53,5 +57,6 @@
   "item.tfaura.metal.unfinished_greaves.infused_iron": "未完成の魔力を帯びた鉄の脚甲",
   "item.tfaura.metal.unfinished_helmet.infused_iron": "未完成の魔力を帯びた鉄の兜",
   "item.tfaura.wood.lumber.ancient": "古代の木材",
+  "itemGroup.tfaura": "TerraFirmaAura",
   "tooltip.tfaura.disabled": "[無効]"
 }

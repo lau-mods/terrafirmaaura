@@ -269,6 +269,24 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "dependencysystemsstayunmodified"
+    },
+    {
+      "acId": "AC-F017-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "itemsizesmatchtfcequivalents"
+    },
+    {
+      "acId": "AC-F017-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "creativetabandlanguagesarecomplete"
+    },
+    {
+      "acId": "AC-F017-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "resourcesresolveandmatchfeatures"
     }
   ],
   "e2e": [
@@ -295,6 +313,14 @@
     {
       "acId": "AC-F016-003",
       "scenario": "tests/e2e/disabled-content.mjs"
+    },
+    {
+      "acId": "AC-F017-002",
+      "scenario": "tests/e2e/item-size-display.mjs"
+    },
+    {
+      "acId": "AC-F017-003",
+      "scenario": "tests/e2e/item-size-display.mjs"
     }
   ]
 }

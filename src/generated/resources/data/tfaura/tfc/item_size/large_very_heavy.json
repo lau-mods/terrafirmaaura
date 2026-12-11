@@ -1,0 +1,30 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:animal_generator"
+    },
+    {
+      "item": "naturesaura:animal_spawner"
+    },
+    {
+      "item": "naturesaura:blast_furnace_booster"
+    },
+    {
+      "item": "naturesaura:chunk_loader"
+    },
+    {
+      "item": "naturesaura:furnace_heater"
+    },
+    {
+      "item": "naturesaura:oak_generator"
+    },
+    {
+      "item": "naturesaura:snow_creator"
+    },
+    {
+      "item": "naturesaura:weather_changer"
+    }
+  ],
+  "size": "large",
+  "weight": "very_heavy"
+}

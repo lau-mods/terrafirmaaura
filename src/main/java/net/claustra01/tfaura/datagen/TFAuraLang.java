@@ -53,6 +53,11 @@ public class TFAuraLang extends LanguageProvider {
         add("block.tfaura.wood.potted_sapling.ancient", (japanese ? "植木鉢入りの" : "Potted ") + wood + (japanese ? "の苗木" : " Sapling"));
         add("item.tfaura.wood.lumber.ancient", wood + (japanese ? "の木材" : " Lumber"));
         add("tooltip.tfaura.disabled", japanese ? "[無効]" : "[Disabled]");
+        add("itemGroup.tfaura", "TerraFirmaAura");
+        add("effect.tfaura.tfc_plant_boost", japanese ? "TFC植物の成長促進" : "TFC Plant Growth");
+        add("effect.tfaura.tfc_plant_decay", japanese ? "TFC植物の衰退" : "TFC Plant Decay");
+        add("item.naturesaura.effect_powder.tfaura:tfc_plant_boost", japanese ? "TFC成長の粉" : "TFC Growth Powder");
+        add("item.naturesaura.effect_powder.tfaura:tfc_plant_decay", japanese ? "TFC衰退の粉" : "TFC Decay Powder");
     }
 
     private static String englishMetalName(TFAuraMetal metal) {

@@ -19,10 +19,14 @@
   "block.tfaura.wood.stripped_log.ancient": "Ancient Stripped Log",
   "block.tfaura.wood.stripped_wood.ancient": "Ancient Stripped Wood",
   "block.tfaura.wood.wood.ancient": "Ancient Wood",
+  "effect.tfaura.tfc_plant_boost": "TFC Plant Growth",
+  "effect.tfaura.tfc_plant_decay": "TFC Plant Decay",
   "fluid.tfc.metal.depth": "Molten Depth",
   "fluid.tfc.metal.infused_iron": "Molten Infused Iron",
   "fluid.tfc.metal.sky": "Molten Sky",
   "fluid.tfc.metal.tainted_gold": "Molten Tainted Gold",
+  "item.naturesaura.effect_powder.tfaura:tfc_plant_boost": "TFC Growth Powder",
+  "item.naturesaura.effect_powder.tfaura:tfc_plant_decay": "TFC Decay Powder",
   "item.tfaura.metal.axe_head.infused_iron": "Infused Iron Axe Head",
   "item.tfaura.metal.double_ingot.depth": "Depth Double Ingot",
   "item.tfaura.metal.double_ingot.infused_iron": "Infused Iron Double Ingot",
@@ -53,5 +57,6 @@
   "item.tfaura.metal.unfinished_greaves.infused_iron": "Unfinished Infused Iron Greaves",
   "item.tfaura.metal.unfinished_helmet.infused_iron": "Unfinished Infused Iron Helmet",
   "item.tfaura.wood.lumber.ancient": "Ancient Lumber",
+  "itemGroup.tfaura": "TerraFirmaAura",
   "tooltip.tfaura.disabled": "[Disabled]"
 }

@@ -44,7 +44,7 @@ public class TFAuraItemModels extends ItemModelProvider {
             .parent(new ModelFile.UncheckedModelFile(modLoc("wood/log_fence/ancient_inventory")));
         getBuilder("item/wood/sapling/ancient")
             .parent(new ModelFile.UncheckedModelFile("item/generated"))
-            .texture("layer0", TerraFirmaAura.id("block/wood/sapling/ancient"));
+            .texture("layer0", TerraFirmaAura.id("item/wood/sapling/ancient"));
         getBuilder("item/wood/lumber/ancient")
             .parent(new ModelFile.UncheckedModelFile("item/generated"))
             .texture("layer0", TerraFirmaAura.id("item/wood/lumber/ancient"));

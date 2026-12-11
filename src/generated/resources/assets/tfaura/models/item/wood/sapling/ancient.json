@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tfaura:block/wood/sapling/ancient"
+    "layer0": "tfaura:item/wood/sapling/ancient"
   }
 }

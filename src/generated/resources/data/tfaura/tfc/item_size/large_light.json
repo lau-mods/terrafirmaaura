@@ -1,0 +1,15 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:nature_altar"
+    },
+    {
+      "item": "naturesaura:wood_stand"
+    },
+    {
+      "item": "naturesaura:ender_crate"
+    }
+  ],
+  "size": "large",
+  "weight": "light"
+}

@@ -79,11 +79,13 @@ public class TFAuraBlockStates extends BlockStateProvider {
         simpleBlock(TFAuraWoodBlocks.DECAYED_LEAVES.get(), decayedLeaves);
         final ModelFile sapling = models()
             .withExistingParent("wood/sapling/ancient", "minecraft:block/cross")
-            .texture("cross", SAPLING);
+            .texture("cross", SAPLING)
+            .renderType("cutout");
         simpleBlock(TFAuraWoodBlocks.ANCIENT_SAPLING.get(), sapling);
         final ModelFile potted = models()
             .withExistingParent("wood/potted_sapling/ancient", "minecraft:block/flower_pot_cross")
-            .texture("plant", SAPLING);
+            .texture("plant", SAPLING)
+            .renderType("cutout");
         simpleBlock(TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING.get(), potted);
 
         for (AuraPlant plant : AuraPlant.VALUES) {

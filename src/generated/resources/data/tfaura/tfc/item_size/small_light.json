@@ -1,0 +1,21 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:ender_access"
+    },
+    {
+      "item": "naturesaura:eye"
+    },
+    {
+      "item": "naturesaura:farming_stencil"
+    },
+    {
+      "item": "naturesaura:multiblock_maker"
+    },
+    {
+      "item": "naturesaura:range_visualizer"
+    }
+  ],
+  "size": "small",
+  "weight": "light"
+}

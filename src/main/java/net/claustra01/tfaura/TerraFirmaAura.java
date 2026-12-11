@@ -5,6 +5,7 @@ import net.claustra01.tfaura.registry.ModWoods;
 import net.claustra01.tfaura.registry.TFAuraAuraEffects;
 import net.claustra01.tfaura.registry.TFAuraBlockEntities;
 import net.claustra01.tfaura.registry.TFAuraBlocks;
+import net.claustra01.tfaura.registry.TFAuraCreativeTab;
 import net.claustra01.tfaura.registry.TFAuraFeatures;
 import net.claustra01.tfaura.registry.TFAuraFluids;
 import net.claustra01.tfaura.registry.TFAuraItems;
@@ -37,6 +38,7 @@ public final class TerraFirmaAura {
         TFAuraFluids.FLUID_TYPES.register(modEventBus);
         TFAuraFluids.FLUIDS.register(modEventBus);
         TFAuraFluids.BLOCKS.register(modEventBus);
+        TFAuraCreativeTab.TABS.register(modEventBus);
 
         modEventBus.addListener(TerraFirmaAura::commonSetup);
         installGameTestReporter();

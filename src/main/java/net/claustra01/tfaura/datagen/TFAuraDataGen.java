@@ -41,6 +41,7 @@ public final class TFAuraDataGen {
         generator.addProvider(event.includeServer(), new TFAuraItemTags(output, lookup, blockTags.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraFluidTags(output, lookup, existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraItemHeat(output, lookup, existingFileHelper));
+        generator.addProvider(event.includeServer(), new TFAuraItemSizes(output, lookup, existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraFluidHeat(output, lookup, existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraWorldgenTags(output, lookup, existingFileHelper));
         generator.addProvider(event.includeClient(), new TFAuraBlockStates(output, existingFileHelper));
