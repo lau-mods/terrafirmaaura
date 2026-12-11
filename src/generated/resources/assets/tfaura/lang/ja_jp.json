@@ -1,4 +1,9 @@
 {
+  "block.tfaura.plant.aura_bloom": "オーラブルーム",
+  "block.tfaura.plant.aura_cactus": "オーラサボテン",
+  "block.tfaura.plant.aura_mushroom": "オーラキノコ",
+  "block.tfaura.plant.crimson_aura_mushroom": "真紅のオーラキノコ",
+  "block.tfaura.plant.warped_aura_mushroom": "歪んだオーラキノコ",
   "fluid.tfc.metal.depth": "溶融深淵",
   "fluid.tfc.metal.infused_iron": "溶融魔力を帯びた鉄",
   "fluid.tfc.metal.sky": "溶融天空",

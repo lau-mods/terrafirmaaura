@@ -4,6 +4,8 @@ import net.claustra01.tfaura.TerraFirmaAura;
 import net.claustra01.tfaura.metal.InfusedIronPart;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
+import net.claustra01.tfaura.plant.AuraPlant;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -17,6 +19,10 @@ public final class TFAuraItems {
 
     public static final Map<TFAuraMetal, Map<MetalForm, DeferredItem<Item>>> METAL_ITEMS = registerMetalItems();
     public static final Map<InfusedIronPart, DeferredItem<Item>> INFUSED_IRON_PARTS = registerInfusedIronParts();
+
+    static {
+        registerPlantItems();
+    }
 
     private TFAuraItems() {
     }
@@ -40,6 +46,12 @@ public final class TFAuraItems {
             items.put(metal, Collections.unmodifiableMap(forms));
         }
         return Collections.unmodifiableMap(items);
+    }
+
+    private static void registerPlantItems() {
+        for (AuraPlant plant : AuraPlant.VALUES) {
+            ITEMS.register(plant.path(), () -> new BlockItem(TFAuraBlocks.plant(plant).get(), new Item.Properties()));
+        }
     }
 
     private static Map<InfusedIronPart, DeferredItem<Item>> registerInfusedIronParts() {

@@ -1,0 +1,13 @@
+{
+  "type": "tfaura:aura_plant",
+  "config": {
+    "block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "tfaura:plant/warped_aura_mushroom"
+      }
+    },
+    "nether": true,
+    "chance": 10
+  }
+}

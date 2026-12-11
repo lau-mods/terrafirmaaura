@@ -1,0 +1,12 @@
+{
+  "type": "tfaura:aura_plant",
+  "config": {
+    "block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "tfaura:plant/aura_mushroom"
+      }
+    },
+    "nether": false
+  }
+}

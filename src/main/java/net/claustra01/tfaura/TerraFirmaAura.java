@@ -1,5 +1,8 @@
 package net.claustra01.tfaura;
 
+import net.claustra01.tfaura.registry.TFAuraBlockEntities;
+import net.claustra01.tfaura.registry.TFAuraBlocks;
+import net.claustra01.tfaura.registry.TFAuraFeatures;
 import net.claustra01.tfaura.registry.TFAuraFluids;
 import net.claustra01.tfaura.registry.TFAuraItems;
 import net.minecraft.gametest.framework.GlobalTestReporter;
@@ -17,6 +20,9 @@ public final class TerraFirmaAura {
 
     public TerraFirmaAura(IEventBus modEventBus) {
         TFAuraItems.ITEMS.register(modEventBus);
+        TFAuraBlocks.BLOCKS.register(modEventBus);
+        TFAuraBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        TFAuraFeatures.FEATURES.register(modEventBus);
         TFAuraFluids.FLUID_TYPES.register(modEventBus);
         TFAuraFluids.FLUIDS.register(modEventBus);
         TFAuraFluids.BLOCKS.register(modEventBus);

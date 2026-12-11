@@ -25,6 +25,30 @@
       "name": "naturesauraingotsstayindependent"
     },
     {
+      "acId": "AC-F003-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantsfollowsupportanddropthemselves"
+    },
+    {
+      "acId": "AC-F003-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "overworldplantsuseclimateandlandplants"
+    },
+    {
+      "acId": "AC-F003-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "netherplantsonlygenerateonmatchingnylium"
+    },
+    {
+      "acId": "AC-F003-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturalplantssupplyauraonce"
+    },
+    {
       "acId": "AC-F008-001",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
@@ -47,6 +71,10 @@
     {
       "acId": "AC-F005-002",
       "scenario": "tests/e2e/metal-display.mjs"
+    },
+    {
+      "acId": "AC-F003-001",
+      "scenario": "tests/e2e/aura-plants.mjs"
     },
     {
       "acId": "AC-F008-003",

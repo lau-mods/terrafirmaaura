@@ -4,6 +4,8 @@ import net.claustra01.tfaura.TerraFirmaAura;
 import net.claustra01.tfaura.metal.InfusedIronPart;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
+import net.claustra01.tfaura.plant.AuraPlant;
+import net.claustra01.tfaura.registry.TFAuraBlocks;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 import net.minecraft.data.PackOutput;
 
@@ -25,6 +27,9 @@ public class TFAuraLang extends LanguageProvider {
                 add(key, metalName + (japanese ? japaneseFormName(form) : " " + englishFormName(form)));
             }
             add("fluid.tfc.metal." + metal.getSerializedName(), (japanese ? "溶融" : "Molten ") + metalName);
+        }
+        for (AuraPlant plant : AuraPlant.VALUES) {
+            add(TFAuraBlocks.plant(plant).get(), japanese ? japanesePlantName(plant) : englishPlantName(plant));
         }
         for (InfusedIronPart part : InfusedIronPart.values()) {
             add("item.tfaura.metal." + part.path() + ".infused_iron",
@@ -67,6 +72,26 @@ public class TFAuraLang extends LanguageProvider {
             case SHEET -> "板";
             case DOUBLE_SHEET -> "二重板";
             case ROD -> "棒";
+        };
+    }
+
+    private static String englishPlantName(AuraPlant plant) {
+        return switch (plant) {
+            case AURA_BLOOM -> "Aura Bloom";
+            case AURA_CACTUS -> "Aura Cactus";
+            case AURA_MUSHROOM -> "Aura Mushroom";
+            case CRIMSON_AURA_MUSHROOM -> "Crimson Aura Fungus";
+            case WARPED_AURA_MUSHROOM -> "Warped Aura Fungus";
+        };
+    }
+
+    private static String japanesePlantName(AuraPlant plant) {
+        return switch (plant) {
+            case AURA_BLOOM -> "オーラブルーム";
+            case AURA_CACTUS -> "オーラサボテン";
+            case AURA_MUSHROOM -> "オーラキノコ";
+            case CRIMSON_AURA_MUSHROOM -> "真紅のオーラキノコ";
+            case WARPED_AURA_MUSHROOM -> "歪んだオーラキノコ";
         };
     }
 

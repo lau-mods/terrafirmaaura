@@ -2,6 +2,18 @@
 
 製品仕様と受け入れ条件は `PROJECT.md` を参照する。
 
+## オーラ植物 (F-003)
+
+- Block と BlockItem の ID は `tfaura:plant/<name>`。`aura_bloom`、`aura_cactus`、`aura_mushroom`、`crimson_aura_mushroom`、`warped_aura_mushroom` の5種を登録する。
+- 設置支持は `#tfc:bush_plantable_on` (Aura Bloom、Aura Mushroom)、`#tfc:dry_plant_plantable_on` (Aura Cactus)、`crimson_nylium` または `warped_nylium` との完全一致 (Nether 2種)。Aura Cactus は接触した Entity に1ダメージを与える。
+- 形状は `Block.box(5, 0, 5, 11, 10, 11)`、`minecraft:block/cross` と cutout 描画。光源は設定せず、loot は自身1個。
+- Overworld 3種の configured/placed feature は `tfaura:plant/<name>_patch`。rarity、温度、地下水量、降水変動、森林度は `PROJECT.md` の表の値を使い、`minecraft:in_square`、`WORLD_SURFACE_WG`、`tfc:climate`、elevation -64～320、`rain_variance_absolute=false` を設定して `#tfc:feature/land_plants` に追加する。
+- Nether 2種は `naturesaura:worldgen/configured_feature/<name>` を `tfaura:aura_plant` に置換する。1/10 の確率、3～8回の試行、水平±5、上下64の探索、対応 Nylium のみの設置を維持し、NA の placed feature と biome modifier はそのまま使う。
+- NA の Overworld 3種の configured feature は `minecraft:no_op` に置換して二重生成を除去する。他の地形・鉱脈 feature は変更しない。
+- 各植物は `AuraPlantBlockEntity` を持つ。自然生成時だけ feature が natural フラグを立て、最初の server tick で `IAuraChunk` の最低 spot へ合計150,000 Aura を供給して supplied フラグを保存する。手置き、回収・再設置、チャンク再読込後の個体は供給しない。
+- blockstate、block model、item model、loot、lang、worldgen tag は Datagen で生成する。テクスチャは Nature's Aura の植物 block テクスチャを複製し、植物ごとの item sprite にする。
+- GameTest は `tfaura:empty3x3x3` で設置・採取、Overworld/Nether の feature 条件、Aura の初回供給を検証する。`tests/e2e/aura-plants.mjs` が5植物と item sprite の描画を確認する。
+
 ## E2E ランタイム
 
 - Gradle、専用サーバー、クライアントで Minecraft 1.21.1、NeoForge 21.1.268、Java 21 を使う。macOS では CPU アーキテクチャに合う Java 21 を選ぶ。
