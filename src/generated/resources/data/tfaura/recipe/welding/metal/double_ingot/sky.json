@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:ingots/sky"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_ingot/sky"
+  },
+  "second_input": {
+    "tag": "c:ingots/sky"
+  },
+  "tier": 4
+}

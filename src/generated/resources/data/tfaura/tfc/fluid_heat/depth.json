@@ -1,0 +1,5 @@
+{
+  "fluid": "tfc:metal/depth",
+  "melt_temperature": 1600.0,
+  "specific_heat_capacity": 0.008571429
+}

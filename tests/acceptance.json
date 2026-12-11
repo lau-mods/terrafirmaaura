@@ -1,4 +1,34 @@
 {
-  "gameTests": [],
-  "e2e": []
+  "gameTests": [
+    {
+      "acId": "AC-F005-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "metalformsandfluidsareregistered"
+    },
+    {
+      "acId": "AC-F006-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "heatingconvertsformsatmeltingpoint"
+    },
+    {
+      "acId": "AC-F006-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "forgingandweldingrespecttierandtemperature"
+    },
+    {
+      "acId": "AC-F006-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturesauraingotsstayindependent"
+    }
+  ],
+  "e2e": [
+    {
+      "acId": "AC-F005-002",
+      "scenario": "tests/e2e/metal-display.mjs"
+    }
+  ]
 }

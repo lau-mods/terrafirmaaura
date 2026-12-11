@@ -1,0 +1,13 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:ingots/tainted_gold"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_ingot/tainted_gold"
+  },
+  "second_input": {
+    "tag": "c:ingots/tainted_gold"
+  }
+}

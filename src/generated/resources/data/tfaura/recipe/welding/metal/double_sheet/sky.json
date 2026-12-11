@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:sheets/sky"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_sheet/sky"
+  },
+  "second_input": {
+    "tag": "c:sheets/sky"
+  },
+  "tier": 4
+}

@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "c:double_ingots/depth"
+  },
+  "result_fluid": {
+    "amount": 200,
+    "id": "tfc:metal/depth"
+  },
+  "temperature": 1600.0
+}

@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:ingots/depth"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_ingot/depth"
+  },
+  "second_input": {
+    "tag": "c:ingots/depth"
+  },
+  "tier": 5
+}

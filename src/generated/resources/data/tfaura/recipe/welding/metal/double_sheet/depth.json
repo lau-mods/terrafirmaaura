@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:sheets/depth"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_sheet/depth"
+  },
+  "second_input": {
+    "tag": "c:sheets/depth"
+  },
+  "tier": 5
+}

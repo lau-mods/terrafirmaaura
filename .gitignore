@@ -34,6 +34,7 @@ bin/
 
 ### Minecraft Modding ###
 run/
+.tmp/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/

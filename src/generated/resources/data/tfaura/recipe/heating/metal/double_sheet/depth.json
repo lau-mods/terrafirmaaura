@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "c:double_sheets/depth"
+  },
+  "result_fluid": {
+    "amount": 400,
+    "id": "tfc:metal/depth"
+  },
+  "temperature": 1600.0
+}

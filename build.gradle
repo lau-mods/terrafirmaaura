@@ -9,7 +9,7 @@ tasks.named('wrapper', Wrapper).configure {
     // Define wrapper values here so as to not have to always do so when updating gradlew.properties.
     // Switching this to Wrapper.DistributionType.ALL will download the full gradle sources that comes with
     // documentation attached on cursor hover of gradle classes and methods. However, this comes with increased
-    // file size for Gradle. If you do switch this to ALL, run the Gradle wrapper task twice afterwards.
+    // file size for Gradle. If you do switch to ALL, run the Gradle wrapper task twice afterwards.
     // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
     distributionType = Wrapper.DistributionType.BIN
 }
@@ -27,7 +27,19 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+    maven {
+        name = 'Illusive'
+        url = 'https://maven.theillusivec4.top/'
+    }
 }
 
 base {
@@ -70,6 +82,7 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'tfaura.gametest.report', file('build/gametest-results/TEST-tfaura.xml').getAbsolutePath()
         }
 
         data {
@@ -92,7 +105,7 @@ neoForge {
 
             // Recommended logging level for the console
             // You can set various levels here.
-            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
+            // Please read: https://stackoverflow.com/questions/2031163/how-to-configure-logging-in-a-java-application
             logLevel = org.slf4j.event.Level.DEBUG
         }
     }
@@ -116,6 +129,11 @@ configurations {
 }
 
 dependencies {
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    implementation "maven.modrinth:natures-aura:${natures_aura_version}"
+    implementation "vazkii.patchouli:Patchouli:${patchouli_version}"
+    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -151,6 +169,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name               : mod_name,
             mod_license            : mod_license,
             mod_version            : mod_version,
+            tfc_version            : tfc_version,
+            natures_aura_version   : natures_aura_version,
+            patchouli_version      : patchouli_version,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

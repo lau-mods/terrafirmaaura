@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "c:sheets/tainted_gold"
+  },
+  "result_fluid": {
+    "amount": 200,
+    "id": "tfc:metal/tainted_gold"
+  },
+  "temperature": 1060.0
+}
