@@ -3,8 +3,8 @@
   "active": [
     {
       "id": "M02",
-      "phase": "implementation",
-      "baseCommit": "dde92e0b74d233d6cc295f581faeb00fb9078e88",
+      "phase": "code_review",
+      "baseCommit": "983208224d2eaacef79276e585fd504d43ec7d84",
       "failures": {
         "build": 0,
         "gametest": 0,
@@ -46,6 +46,18 @@
                 "by": "claude",
                 "note": "TFAuraBlockLoot.java:25 uses add(ANCIENT_SLAB, createSlabItemTable(...)), and src/generated/resources/data/tfaura/loot_table/blocks/wood/slab/ancient.json applies set_count 2 only under the type=double block_state_property condition, so double slabs drop two and single slabs drop one (with explosion_decay).",
                 "at": "2026-12-11T17:32:01.680Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraBlockLoot.java:25 still uses add(ANCIENT_SLAB, createSlabItemTable(...)), and src/generated/resources/data/tfaura/loot_table/blocks/wood/slab/ancient.json applies set_count 2 under the type=double block_state_property condition (default 1 otherwise) with explosion_decay. Unchanged by the E2E-only diff.",
+                "at": "2026-12-11T18:10:54.169Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraBlockLoot.java:25 still uses add(ANCIENT_SLAB, createSlabItemTable(...)), and the generated loot table blocks/wood/slab/ancient.json applies set_count 2 under the block_state_property type=double condition (default 1) with explosion_decay. The merge-conflict resolution did not revert this.",
+                "at": "2026-12-11T18:21:55.139Z"
               }
             ]
           },
@@ -81,6 +93,18 @@
                 "by": "claude",
                 "note": "TFAuraBlockLoot.java:30 uses dropPottedContents for POTTED_ANCIENT_SAPLING, and the generated loot table drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each guarded by survives_explosion. The potted block remains registered without a BlockItem via registerNoItem.",
                 "at": "2026-12-11T17:32:01.680Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraBlockLoot.java:30 still uses dropPottedContents for POTTED_ANCIENT_SAPLING; the generated loot table blocks/wood/potted_sapling/ancient.json drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each gated by survives_explosion.",
+                "at": "2026-12-11T18:10:54.169Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraBlockLoot.java:30 uses dropPottedContents(POTTED_ANCIENT_SAPLING), and blocks/wood/potted_sapling/ancient.json drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each gated by survives_explosion. The potted block is still registered without an item.",
+                "at": "2026-12-11T18:21:55.139Z"
               }
             ]
           },
@@ -116,6 +140,18 @@
                 "by": "claude",
                 "note": "TFAuraRecipes.java:94 defines lumber as Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()); planks, fence, and fence_gate use it with has(ANCIENT_LUMBER) unlocks, and the log fence uses the same lumber item. Generated recipes reference \"item\": \"tfaura:wood/lumber/ancient\" and the matching advancements do too; no #tfc:lumber usage remains in the generated wood data.",
                 "at": "2026-12-11T17:32:01.680Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraRecipes.java:94 defines lumber as Ingredient.of(ANCIENT_LUMBER), used for planks, fence, log fence, and fence gate with has(ANCIENT_LUMBER) unlocks; generated recipes reference \"item\": \"tfaura:wood/lumber/ancient\" and no #tfc:lumber usage remains in the generated wood data.",
+                "at": "2026-12-11T18:10:54.169Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraRecipes.java:174 defines lumber as Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()) and uses it for planks, fence, log fence, and fence gate, with has(ANCIENT_LUMBER) unlocks on planks/fence/fence gate. Generated recipes and advancements reference \"item\": \"tfaura:wood/lumber/ancient\"; no #tfc:lumber usage remains.",
+                "at": "2026-12-11T18:21:55.139Z"
               }
             ]
           },
@@ -151,6 +187,18 @@
                 "by": "claude",
                 "note": "WoodTags lines 13-16 create both block and item TagKeys as tfc:ancient_logs. src/generated/resources/data/tfc/tags/block/ancient_logs.json and item/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag remains, and the log fence recipe/advancement reference #tfc:ancient_logs.",
                 "at": "2026-12-11T17:32:01.680Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "WoodTags lines 13-16 create both block and item keys as tfc:ancient_logs; src/generated/resources/data/tfc/tags/{block,item}/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag remains, and the log fence/lumber recipes and advancement reference #tfc:ancient_logs.",
+                "at": "2026-12-11T18:10:54.169Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "WoodTags.java:13-16 still creates both block and item keys as tfc:ancient_logs. src/generated/resources/data/tfc/tags/{block,item}/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag exists, and the log fence and lumber recipes plus the log fence advancement reference #tfc:ancient_logs.",
+                "at": "2026-12-11T18:21:55.139Z"
               }
             ]
           },
@@ -186,12 +234,24 @@
                 "by": "claude",
                 "note": "TFAuraWoodBlocks.java no longer imports net.minecraft.world.item.BlockItem; the only BlockItem occurrence is type.createBlockItem(...) at line 80.",
                 "at": "2026-12-11T17:32:01.680Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraWoodBlocks.java no longer imports net.minecraft.world.item.BlockItem; the only occurrence is type.createBlockItem(...) at line 80.",
+                "at": "2026-12-11T18:10:54.169Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "TFAuraWoodBlocks.java imports no net.minecraft.world.item.BlockItem; the only BlockItem occurrence is type.createBlockItem(...) at line 80. The merge-conflict resolution preserved the cleanup.",
+                "at": "2026-12-11T18:21:55.139Z"
               }
             ]
           }
         ]
       },
-      "codeReviewTree": "4271a12fc05e7d247e0dcbe170f8595fc5d5fa2f",
+      "codeReviewTree": "4ed7eaa235c76528452d6329195aaa8a82967431",
       "e2eReview": {
         "kind": "e2e",
         "issues": [
@@ -202,7 +262,7 @@
             "reason": "The block-setup step of the scenario did not leave any placed blocks in the camera's view (the previous frame's command feedback reports that nothing was filled), so the captured image does not contain the structures the criterion requires to be shown.",
             "fix": "Make the scenario place all 14 shapes successfully (use valid in-bounds coordinates in loaded chunks and assert the command succeeds), arrange them side by side, and aim the camera at the arrangement (without the hotbar covering it) before capturing the screenshot.",
             "id": "ER-001",
-            "status": "open",
+            "status": "resolved",
             "history": [
               {
                 "status": "open",
@@ -227,6 +287,18 @@
                 "by": "claude",
                 "note": "The new AC-F001-001 blocks screenshot still does not show the placed Ancient Wood arrangement. The frame contains only a large grey flat ground/terrain, sky, a brick wall with three small item frames, and a death screen; none of the 14 forms (Log, Stripped Log, Wood, Stripped Wood, Planks, Lumber, Stairs, Slab, Fence, Log Fence, Fence Gate, Leaves, Sapling, Potted Sapling) appears as a placed structure, so placement, fence connections, leaf transparency and pot display remain undemonstrated. Only the death-overlay/command feedback text is out of scope, not the missing blocks.",
                 "at": "2026-12-11T17:33:58.424Z"
+              },
+              {
+                "status": "open",
+                "by": "codex",
+                "note": "fixed: The prior capture came from a run where the client was still in survival, fell from the camera height and was stuck on the death screen, so the setblock commands never produced a visible row (run 062 even shows \"fell from a high place\" and \"Could not set the block\"). The scenario now sets spectator before any teleport, so the player cannot fall and the HUD is hidden; it clears the volume and builds a stone floor at y=199 with all 14 Ancient Wood forms (including two connected fence pairs, log fences, the leaf block next to a log, sapling on grass and the potted sapling) at y=200 in one row centred in front of the camera at (1, 201.6, 12) yaw 180 pitch 10, and the lumber item is shown in the item-wall screenshot.",
+                "at": "2026-12-11T18:10:24.808Z"
+              },
+              {
+                "status": "resolved",
+                "by": "claude",
+                "note": "The new AC-F001-001 blocks screenshot now shows the Ancient Wood arrangement clearly in frame on the stone platform: log, leaves, stripped log, wood, stripped wood, planks, stairs and slab in the left cluster, connected fences, fence gate and log fences in the middle, and sapling plus potted sapling at the right; lumber is covered by the items screenshot. The camera is aimed at the blocks, the hotbar/player view no longer covers them, and placement/connection/pot display are demonstrated. The remaining 'No blocks were filled' line is command feedback, which is outside the review scope.",
+                "at": "2026-12-11T18:14:57.643Z"
               }
             ]
           }
@@ -234,13 +306,26 @@
       },
       "failure": null,
       "conflicts": [],
-      "reviewConflicts": [],
+      "reviewConflicts": [
+        "AGENTS.md",
+        "src/generated/resources/assets/tfaura/lang/en_us.json",
+        "src/generated/resources/assets/tfaura/lang/ja_jp.json",
+        "src/main/java/net/claustra01/tfaura/TerraFirmaAura.java",
+        "src/main/java/net/claustra01/tfaura/datagen/TFAuraBlockStates.java",
+        "src/main/java/net/claustra01/tfaura/datagen/TFAuraDataGen.java",
+        "src/main/java/net/claustra01/tfaura/datagen/TFAuraItemModels.java",
+        "src/main/java/net/claustra01/tfaura/datagen/TFAuraLang.java",
+        "src/main/java/net/claustra01/tfaura/datagen/TFAuraRecipes.java",
+        "src/main/java/net/claustra01/tfaura/gametest/MetalIndependenceGameTest.java",
+        "src/main/java/net/claustra01/tfaura/registry/TFAuraBlockEntities.java",
+        "tests/acceptance.json"
+      ],
       "session": "ses_d9a242144ffejE1t2qFEj6N8an"
     },
     {
-      "id": "M08",
-      "phase": "implementation",
-      "baseCommit": "c5dafde89908316500f46e20476059697f77a61b",
+      "id": "M06",
+      "phase": "code_review",
+      "baseCommit": "983208224d2eaacef79276e585fd504d43ec7d84",
       "failures": {
         "build": 0,
         "gametest": 0,
@@ -253,14 +338,15 @@
       "failure": null,
       "conflicts": [],
       "reviewConflicts": [],
-      "session": null
+      "session": "ses_d99cf81c5ffeUKqER8EpsdYaoG"
     }
   ],
   "completed": [
     "M01",
     "M05",
-    "M03"
+    "M03",
+    "M08"
   ],
-  "lastCheckpoint": "c5dafde89908316500f46e20476059697f77a61b",
+  "lastCheckpoint": "983208224d2eaacef79276e585fd504d43ec7d84",
   "fatal": null
 }

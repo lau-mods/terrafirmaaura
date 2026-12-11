@@ -65,6 +65,24 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "equipmentheatingusesmetalanddurability"
+    },
+    {
+      "acId": "AC-F015-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "mammalsbreedonlywhenready"
+    },
+    {
+      "acId": "AC-F015-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "oviparoushensgetfertilizedandlayhatchingeggs"
+    },
+    {
+      "acId": "AC-F015-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "angertargetsneutralandtfcanimals"
     }
   ],
   "e2e": [

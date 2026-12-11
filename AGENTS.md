@@ -72,3 +72,13 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 - レシピ、item heat、モデル、lang は Datagen で生成し、テクスチャは旧版の9中間素材 PNG を `src/main/resources/assets/tfaura/textures/item/metal/` に配置する。
 - GameTest は `InfusedIronToolGameTest`（鍛造・組立・旧直接レシピ不在）、`InfusedIronArmorGameTest`（鍛造・溶接・装備枠・全装備効果）、`InfusedIronRecyclingGameTest`（heating 量・耐久比例・熱容量・資源増殖なし）を実行する。表示は `tests/e2e/infused-iron-equipment.mjs` で中間素材と完成品のスプライト、防具一式の装備表示を撮影する。
 
+## F-015 TFC 動物の繁殖促進と敵対化
+
+- `naturesaura:animal` と `naturesaura:anger` の ID を維持し、FMLCommonSetupEvent の enqueueWork で `NaturesAuraAPI.DRAIN_SPOT_EFFECTS` の登録を NA 本体の初期化後に差し替える（`TFAuraAuraEffects`）。Mixin は使わない。
+- Increase of Fertility は spot が正、半径30の Aura 差分が 1,500,000 以上、Effect Powder が有効な場合だけ動く。更新は 200 game ticks 間隔。`chance = min(50, ceil(abs(delta) / 500,000 / spotCount))`、探索半径は `clamp(abs(delta) / 150,000, 5, 35)`。
+- 対象は `Animal` かつ `TFCAnimalProperties`。TFC 本体の `Animal#canMate` / `isReadyToMate` により、成体、親密度0.3以上、空腹でない、未受精、交配間隔終了、同 class 異性のペアだけを選ぶ。近距離上限は25平方ブロック。
+- 成功処理はメスの `getBreedOffspring(serverLevel, male)` を呼ぶ。哺乳類は TFC が妊娠日・遺伝子を設定し、卵生家畜は受精フラグを設定する。オスは `setLastMatedNow()` で交配時刻を更新する。成功1回につき最寄り spot から3,500 Aura を消費する。
+- 成長 tick、birth tick、妊娠日数、hatchDays は変更しない。野生動物の自然繁殖は追加しない。
+- Inexplicable Anger は NA 本来の `NeutralMob` 対象を維持し、`TFCAnimalProperties` と `WildAnimal` を追加対象にする。対象は `setTarget`、`setLastHurtByMob`、`setAggressive(true)` を受け、捕食動物は Brain の `ATTACK_TARGET`、`Activity.FIGHT`、sleep/PACIFIED/HUNTED_RECENTLY の解除まで行う。新しい Activity・Goal・恒久的な AI 変更は追加しない。Nether Mob の対象追加は行わない。
+- GameTest は `AnimalBreedingGameTest`（哺乳類の適格・不適格ペア、Powder 有無、3,500 Aura、成長・妊娠不変）、`OviparousBreedingGameTest`（受精、既定 hatchDay、即時孵化なし、野生動物不変）、`AnimalAngerGameTest`（NeutralMob・TFC 家畜・野生動物・捕食動物の対象と Brain、正の対照）を実行する。
+
