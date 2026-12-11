@@ -3,6 +3,7 @@
   "fluid.tfc.metal.infused_iron": "溶融魔力を帯びた鉄",
   "fluid.tfc.metal.sky": "溶融天空",
   "fluid.tfc.metal.tainted_gold": "溶融穢れた金",
+  "item.tfaura.metal.axe_head.infused_iron": "魔力を帯びた鉄の斧頭",
   "item.tfaura.metal.double_ingot.depth": "深淵二重インゴット",
   "item.tfaura.metal.double_ingot.infused_iron": "魔力を帯びた鉄二重インゴット",
   "item.tfaura.metal.double_ingot.sky": "天空二重インゴット",
@@ -11,10 +12,12 @@
   "item.tfaura.metal.double_sheet.infused_iron": "魔力を帯びた鉄二重板",
   "item.tfaura.metal.double_sheet.sky": "天空二重板",
   "item.tfaura.metal.double_sheet.tainted_gold": "穢れた金二重板",
+  "item.tfaura.metal.hoe_head.infused_iron": "魔力を帯びた鉄のクワ頭",
   "item.tfaura.metal.ingot.depth": "深淵インゴット",
   "item.tfaura.metal.ingot.infused_iron": "魔力を帯びた鉄インゴット",
   "item.tfaura.metal.ingot.sky": "天空インゴット",
   "item.tfaura.metal.ingot.tainted_gold": "穢れた金インゴット",
+  "item.tfaura.metal.pickaxe_head.infused_iron": "魔力を帯びた鉄のツルハシ頭",
   "item.tfaura.metal.rod.depth": "深淵棒",
   "item.tfaura.metal.rod.infused_iron": "魔力を帯びた鉄棒",
   "item.tfaura.metal.rod.sky": "天空棒",
@@ -22,5 +25,11 @@
   "item.tfaura.metal.sheet.depth": "深淵板",
   "item.tfaura.metal.sheet.infused_iron": "魔力を帯びた鉄板",
   "item.tfaura.metal.sheet.sky": "天空板",
-  "item.tfaura.metal.sheet.tainted_gold": "穢れた金板"
+  "item.tfaura.metal.sheet.tainted_gold": "穢れた金板",
+  "item.tfaura.metal.shovel_head.infused_iron": "魔力を帯びた鉄のシャベル頭",
+  "item.tfaura.metal.sword_blade.infused_iron": "魔力を帯びた鉄の剣の刃",
+  "item.tfaura.metal.unfinished_boots.infused_iron": "未完成の魔力を帯びた鉄の靴",
+  "item.tfaura.metal.unfinished_chestplate.infused_iron": "未完成の魔力を帯びた鉄の胸甲",
+  "item.tfaura.metal.unfinished_greaves.infused_iron": "未完成の魔力を帯びた鉄の脚甲",
+  "item.tfaura.metal.unfinished_helmet.infused_iron": "未完成の魔力を帯びた鉄の兜"
 }

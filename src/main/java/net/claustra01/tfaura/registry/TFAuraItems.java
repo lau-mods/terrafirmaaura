@@ -1,6 +1,7 @@
 package net.claustra01.tfaura.registry;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.metal.InfusedIronPart;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.minecraft.world.item.Item;
@@ -15,12 +16,17 @@ public final class TFAuraItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(TerraFirmaAura.MOD_ID);
 
     public static final Map<TFAuraMetal, Map<MetalForm, DeferredItem<Item>>> METAL_ITEMS = registerMetalItems();
+    public static final Map<InfusedIronPart, DeferredItem<Item>> INFUSED_IRON_PARTS = registerInfusedIronParts();
 
     private TFAuraItems() {
     }
 
     public static DeferredItem<Item> metal(TFAuraMetal metal, MetalForm form) {
         return METAL_ITEMS.get(metal).get(form);
+    }
+
+    public static DeferredItem<Item> infusedIronPart(InfusedIronPart part) {
+        return INFUSED_IRON_PARTS.get(part);
     }
 
     private static Map<TFAuraMetal, Map<MetalForm, DeferredItem<Item>>> registerMetalItems() {
@@ -34,5 +40,14 @@ public final class TFAuraItems {
             items.put(metal, Collections.unmodifiableMap(forms));
         }
         return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<InfusedIronPart, DeferredItem<Item>> registerInfusedIronParts() {
+        final Map<InfusedIronPart, DeferredItem<Item>> parts = new EnumMap<>(InfusedIronPart.class);
+        for (InfusedIronPart part : InfusedIronPart.values()) {
+            parts.put(part, ITEMS.register("metal/" + part.path() + "/infused_iron",
+                () -> part.itemType().create(TFAuraMetal.INFUSED_IRON)));
+        }
+        return Collections.unmodifiableMap(parts);
     }
 }

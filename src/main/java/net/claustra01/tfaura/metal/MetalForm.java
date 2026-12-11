@@ -38,10 +38,6 @@ public enum MetalForm {
         return fluidAmount;
     }
 
-    public float heatMultiplier() {
-        return fluidAmount / 100.0F;
-    }
-
     public String itemTagPath() {
         return switch (this) {
             case INGOT -> "ingots";

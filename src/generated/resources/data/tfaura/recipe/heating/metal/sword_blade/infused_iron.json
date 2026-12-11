@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfaura:metal/sword_blade/infused_iron"
+  },
+  "result_fluid": {
+    "amount": 200,
+    "id": "tfc:metal/infused_iron"
+  },
+  "temperature": 1535.0
+}

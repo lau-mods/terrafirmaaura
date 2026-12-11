@@ -23,12 +23,34 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "naturesauraingotsstayindependent"
+    },
+    {
+      "acId": "AC-F008-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "toolsareforgedandassembledwithbonus"
+    },
+    {
+      "acId": "AC-F008-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "armorisforgedweldedandkeepsability"
+    },
+    {
+      "acId": "AC-F008-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "equipmentheatingusesmetalanddurability"
     }
   ],
   "e2e": [
     {
       "acId": "AC-F005-002",
       "scenario": "tests/e2e/metal-display.mjs"
+    },
+    {
+      "acId": "AC-F008-003",
+      "scenario": "tests/e2e/infused-iron-equipment.mjs"
     }
   ]
 }

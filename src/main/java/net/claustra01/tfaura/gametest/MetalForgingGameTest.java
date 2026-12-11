@@ -38,7 +38,9 @@ public final class MetalForgingGameTest {
             final ItemStack doubleIngot = new ItemStack(TFAuraItems.metal(metal, MetalForm.DOUBLE_INGOT).get());
             final ItemStack sheet = new ItemStack(TFAuraItems.metal(metal, MetalForm.SHEET).get());
 
-            final List<RecipeHolder<AnvilRecipe>> rodRecipes = AnvilRecipe.getAll(level, ingot, metal.anvilTier());
+            final List<RecipeHolder<AnvilRecipe>> rodRecipes = AnvilRecipe.getAll(level, ingot, metal.anvilTier()).stream()
+                .filter(holder -> holder.value().getResultItem(level.registryAccess()).getItem() == TFAuraItems.metal(metal, MetalForm.ROD).get())
+                .toList();
             helper.assertTrue(rodRecipes.size() == 1, "Expected one rod anvil recipe for " + metal + " but found " + rodRecipes.size());
             final AnvilRecipe rodRecipe = rodRecipes.getFirst().value();
             helper.assertTrue(rodRecipe.getRules().equals(EXPECTED_RULES), "Unexpected forging rules for " + metal);
@@ -47,7 +49,9 @@ public final class MetalForgingGameTest {
             helper.assertTrue(AnvilRecipe.getAll(level, ingot, metal.anvilTier() - 1).stream().noneMatch(holder -> holder.value() == rodRecipe),
                 "Rod recipe was available on a too low anvil tier for " + metal);
 
-            final List<RecipeHolder<AnvilRecipe>> sheetRecipes = AnvilRecipe.getAll(level, doubleIngot, metal.anvilTier());
+            final List<RecipeHolder<AnvilRecipe>> sheetRecipes = AnvilRecipe.getAll(level, doubleIngot, metal.anvilTier()).stream()
+                .filter(holder -> holder.value().getResultItem(level.registryAccess()).getItem() == TFAuraItems.metal(metal, MetalForm.SHEET).get())
+                .toList();
             helper.assertTrue(sheetRecipes.size() == 1, "Expected one sheet anvil recipe for " + metal + " but found " + sheetRecipes.size());
             final AnvilRecipe sheetRecipe = sheetRecipes.getFirst().value();
             helper.assertTrue(sheetRecipe.getRules().equals(EXPECTED_RULES), "Unexpected forging rules for " + metal);

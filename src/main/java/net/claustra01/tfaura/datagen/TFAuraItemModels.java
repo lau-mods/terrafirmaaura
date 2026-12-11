@@ -1,6 +1,7 @@
 package net.claustra01.tfaura.datagen;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.metal.InfusedIronPart;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.claustra01.tfaura.registry.TFAuraItems;
@@ -20,11 +21,17 @@ public class TFAuraItemModels extends ItemModelProvider {
     protected void registerModels() {
         for (TFAuraMetal metal : TFAuraMetal.VALUES) {
             for (MetalForm form : MetalForm.values()) {
-                final ResourceLocation id = BuiltInRegistries.ITEM.getKey(TFAuraItems.metal(metal, form).get());
-                getBuilder("item/" + id.getPath())
-                    .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                    .texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/" + id.getPath()));
+                generated(BuiltInRegistries.ITEM.getKey(TFAuraItems.metal(metal, form).get()));
             }
         }
+        for (InfusedIronPart part : InfusedIronPart.values()) {
+            generated(BuiltInRegistries.ITEM.getKey(TFAuraItems.infusedIronPart(part).get()));
+        }
+    }
+
+    private void generated(ResourceLocation id) {
+        getBuilder("item/" + id.getPath())
+            .parent(new ModelFile.UncheckedModelFile("item/generated"))
+            .texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/" + id.getPath()));
     }
 }

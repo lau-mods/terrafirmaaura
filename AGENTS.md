@@ -46,3 +46,17 @@ node .harness/dist/cli/main.js validate
 ```
 
 E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/acceptance.json` で管理する。
+
+## F-008 Infused Iron 装備の製造
+
+- 中間素材は `tfaura:metal/<form>/infused_iron` の9種。工具側は `pickaxe_head`、`axe_head`、`shovel_head`、`hoe_head`、`sword_blade`、防具側は `unfinished_helmet`、`unfinished_chestplate`、`unfinished_greaves`、`unfinished_boots` で、TFC の `Metal.ItemType` から生成する。
+- 完成品は NA 本体の `naturesaura:infused_iron_pickaxe`、`_axe`、`_shovel`、`_hoe`、`_sword`、`_helmet`、`_chest`、`_pants`、`_shoes` をそのまま使用し、独自の完成品は登録しない。
+- 金床は Tier 3。工具頭は Infused Iron Ingot 1個、Sword Blade は Double Ingot 1個、Unfinished 防具は Helmet/Chestplate/Greaves が Double Sheet 1個、Boots が Sheet 1個を入力とし、`apply_bonus` を有効にする。鍛造ルールは `tfaura` 旧版の各素材のものを `InfusedIronPart#forgeRules` に保持する。
+- 工具は `tfc:advanced_shaped_crafting` の `X`（対応する頭）+ `S`（`c:rods/wooden`）で組み立て、`tfc:copy_forging_bonus` で頭の鍛造ボーナスを完成品へ引き継ぐ。レシピ ID は NA 旧直接レシピの `naturesaura:infused_pickaxe`、`infused_axe`、`infused_shovel`、`infused_hoe`、`infused_sword` を同名上書きする。
+- 防具は Tier 2 の溶接。`welding/metal/helmet|chestplate|greaves|boots/infused_iron` で Unfinished 素材と Sheet（Chestplate のみ Double Sheet）を1個ずつ消費し、`copy_best` で最良の鍛造ボーナスを引き継ぐ。
+- 旧作業台の防具直接レシピ `naturesaura:infused_helmet`、`infused_chest`、`infused_pants`、`infused_shoes` は `neoforge:false` で無効化する。工具の直接レシピは上記の組立レシピへ置換し、Infused Iron Ingot と Ancient Stick では完成品を作れない。
+- 中間素材の heating は 100/200/400/200 mB、完成品は工具 100、Sword 200、Helmet 600、Chestplate 800、Greaves(Pants) 600、Boots 400 mB。いずれも融点 1535°C で `tfc:metal/infused_iron` を返し、完成品のみ `use_durability` を有効にして残存耐久値へ比例させる。
+- item heat は金属投入量に比例させ、工具頭 2.857143、Sword Blade 5.714286、Unfinished Helmet/Chestplate/Greaves 11.428572、Unfinished Boots 5.714286、完成品は対応する投入量の値を与える。鍛造温度 921.00006°C、溶接温度 1228°C は Infused Iron の TFC heat データと一致させる。
+- レシピ、item heat、モデル、lang は Datagen で生成し、テクスチャは旧版の9中間素材 PNG を `src/main/resources/assets/tfaura/textures/item/metal/` に配置する。
+- GameTest は `InfusedIronToolGameTest`（鍛造・組立・旧直接レシピ不在）、`InfusedIronArmorGameTest`（鍛造・溶接・装備枠・全装備効果）、`InfusedIronRecyclingGameTest`（heating 量・耐久比例・熱容量・資源増殖なし）を実行する。表示は `tests/e2e/infused-iron-equipment.mjs` で中間素材と完成品のスプライト、防具一式の装備表示を撮影する。
+

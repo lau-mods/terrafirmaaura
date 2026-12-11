@@ -1,6 +1,7 @@
 package net.claustra01.tfaura.gametest;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.metal.InfusedIronPart;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.claustra01.tfaura.registry.TFAuraFluids;
@@ -20,6 +21,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @GameTestHolder(TerraFirmaAura.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -80,10 +85,21 @@ public final class MetalRegistrationGameTest {
         }
 
         helper.assertTrue(registeredForms == 20, "Expected 20 metal item forms, found " + registeredForms);
-        final long metalItems = BuiltInRegistries.ITEM.keySet().stream()
+
+        final Set<ResourceLocation> expectedMetalItems = new HashSet<>();
+        for (TFAuraMetal metal : TFAuraMetal.VALUES) {
+            for (MetalForm form : MetalForm.values()) {
+                expectedMetalItems.add(TerraFirmaAura.id("metal/" + form.path() + "/" + metal.getSerializedName()));
+            }
+        }
+        for (InfusedIronPart part : InfusedIronPart.values()) {
+            expectedMetalItems.add(TerraFirmaAura.id("metal/" + part.path() + "/infused_iron"));
+        }
+        final Set<ResourceLocation> metalItems = BuiltInRegistries.ITEM.keySet().stream()
             .filter(id -> id.getNamespace().equals(TerraFirmaAura.MOD_ID) && id.getPath().startsWith("metal/"))
-            .count();
-        helper.assertTrue(metalItems == 20, "Expected exactly 20 TerraFirmaAura metal items, found " + metalItems);
+            .collect(Collectors.toSet());
+        helper.assertTrue(metalItems.equals(expectedMetalItems),
+            "Unexpected TerraFirmaAura metal item set: " + metalItems);
 
         helper.assertTrue(BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath("naturesaura", "infused_iron")),
             "Nature's Aura infused iron ingot is missing");

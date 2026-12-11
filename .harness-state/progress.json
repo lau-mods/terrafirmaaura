@@ -1,9 +1,111 @@
 {
   "status": "running",
-  "active": [],
-  "completed": [
-    "M01"
+  "active": [
+    {
+      "id": "M03",
+      "phase": "implementation",
+      "baseCommit": "dde92e0b74d233d6cc295f581faeb00fb9078e88",
+      "failures": {
+        "build": 0,
+        "gametest": 0,
+        "e2e": 0
+      },
+      "recoveries": 0,
+      "codeReview": {
+        "kind": "code",
+        "issues": [
+          {
+            "target": "src/main/java/net/claustra01/tfaura/block/AuraPlantBlock.java:30-33",
+            "acId": null,
+            "problem": "codec() hardcodes AuraPlant.AURA_BLOOM for every plant block instead of preserving the constructor's plant.",
+            "reason": "simpleCodec cannot round-trip the plant argument, so any codec-based serialization/deserialization of the four non-bloom blocks returns an Aura Bloom instance with the wrong mayPlaceOn and damage behavior.",
+            "fix": "Encode the plant in the block codec (for example a MapCodec with an AuraPlant string/codec field) or use separate block classes per plant; remove the hardcoded AURA_BLOOM.",
+            "id": "CR-001",
+            "status": "open",
+            "history": []
+          },
+          {
+            "target": "src/main/java/net/claustra01/tfaura/worldgen/AuraPlantFeature.java:76-80",
+            "acId": "AC-F003-003",
+            "problem": "tryPlace ignores the boolean returned by level.setBlock and always marks any existing AuraPlantBlockEntity natural, then returns true.",
+            "reason": "If the target already contains a hand-placed plant, setBlock returns false but the existing hand-placed block entity is marked natural and will supply aura on its next tick, violating the requirement that hand-placed plants never supply. A failed write also makes the feature report success.",
+            "fix": "Only call markNaturallyGenerated and return true when level.setBlock(pos, state, 3) succeeds; return false otherwise without touching an existing block entity.",
+            "id": "CR-002",
+            "status": "open",
+            "history": []
+          },
+          {
+            "target": "src/main/java/net/claustra01/tfaura/gametest/PlantAuraGameTest.java:48-63",
+            "acId": "AC-F003-003",
+            "problem": "The test creates its 'natural' plants with setBlockAndUpdate plus markNaturallyGenerated and calls serverTick directly; it never runs AuraPlantFeature or the block-entity ticker.",
+            "reason": "The criterion covers naturally generated plants on their first server tick. The test would still pass if the feature never marked real worldgen plants or if getTicker were not wired, so the integration the criterion requires is untested.",
+            "fix": "Generate at least one plant through AuraPlantFeature/the configured feature (asserting its block entity is natural) and let the GameTest's scheduled ticks run before measuring aura; keep manual placement only for the hand-placed contrast.",
+            "id": "CR-003",
+            "status": "open",
+            "history": []
+          },
+          {
+            "target": "src/main/java/net/claustra01/tfaura/registry/TFAuraItems.java:20,29-31,46-52",
+            "acId": null,
+            "problem": "PLANT_ITEMS and plant(AuraPlant) are never used; the map is only read by its own unused accessor.",
+            "reason": "Unused public registration state and accessor add code with no current behavior; the code style requires removing unused code and abstractions that have no call sites.",
+            "fix": "Remove PLANT_ITEMS and plant(); register the five BlockItems with ITEMS.register in the existing loop (or use registerSimpleBlockItem) without retaining the map.",
+            "id": "CR-004",
+            "status": "open",
+            "history": []
+          },
+          {
+            "target": "src/main/java/net/claustra01/tfaura/blockentity/AuraPlantBlockEntity.java:41-44",
+            "acId": null,
+            "problem": "supplyAura has a defensive level == null check that the server ticker and the test path cannot produce.",
+            "reason": "The code style says to validate only states the game can produce; a placed block entity ticked by getTicker always has a level. Because serverTick sets supplied before calling supplyAura, the check would also permanently lose the aura if it ever fired.",
+            "fix": "Remove the null check and call IAuraChunk directly; the ticker guarantees a level-bound block entity.",
+            "id": "CR-005",
+            "status": "open",
+            "history": []
+          },
+          {
+            "target": "build.gradle:212",
+            "acId": null,
+            "problem": "The change adds only a trailing blank line unrelated to F-003.",
+            "reason": "The review scope allows changes outside mod sources only where a target criterion or the GameTest/E2E setup needs them; this whitespace change does not.",
+            "fix": "Revert the trailing blank line so build.gradle is unchanged by M03.",
+            "id": "CR-006",
+            "status": "open",
+            "history": []
+          }
+        ]
+      },
+      "codeReviewTree": "65cdeeb5546dc55d794175b783125caf9c8dd35f",
+      "e2eReview": null,
+      "failure": null,
+      "conflicts": [],
+      "reviewConflicts": [],
+      "session": "ses_d9a241f3dffe55kc8zoY21nRE1"
+    },
+    {
+      "id": "M02",
+      "phase": "code_review",
+      "baseCommit": "dde92e0b74d233d6cc295f581faeb00fb9078e88",
+      "failures": {
+        "build": 0,
+        "gametest": 0,
+        "e2e": 0
+      },
+      "recoveries": 0,
+      "codeReview": null,
+      "codeReviewTree": null,
+      "e2eReview": null,
+      "failure": null,
+      "conflicts": [],
+      "reviewConflicts": [],
+      "session": "ses_d9a242144ffejE1t2qFEj6N8an"
+    }
   ],
-  "lastCheckpoint": null,
+  "completed": [
+    "M01",
+    "M05"
+  ],
+  "lastCheckpoint": "dde92e0b74d233d6cc295f581faeb00fb9078e88",
   "fatal": null
 }

@@ -17,6 +17,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @GameTestHolder(TerraFirmaAura.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class MetalIndependenceGameTest {
@@ -45,10 +48,20 @@ public final class MetalIndependenceGameTest {
             "Nature's Aura depth ingot was treated as a TerraFirmaAura metal");
 
         int tfauraRecipes = 0;
-        for (RecipeHolder<?> holder : helper.getLevel().getRecipeManager().getRecipes()) {
-            if (!holder.id().getNamespace().equals(TerraFirmaAura.MOD_ID)) {
-                continue;
+        final Set<ResourceLocation> basicRecipeIds = new HashSet<>();
+        for (TFAuraMetal metal : TFAuraMetal.VALUES) {
+            final String name = metal.getSerializedName();
+            basicRecipeIds.add(TerraFirmaAura.id("anvil/metal/rod/" + name));
+            basicRecipeIds.add(TerraFirmaAura.id("anvil/metal/sheet/" + name));
+            basicRecipeIds.add(TerraFirmaAura.id("welding/metal/double_ingot/" + name));
+            basicRecipeIds.add(TerraFirmaAura.id("welding/metal/double_sheet/" + name));
+            for (MetalForm form : MetalForm.values()) {
+                basicRecipeIds.add(TerraFirmaAura.id("heating/metal/" + form.path() + "/" + name));
             }
+        }
+        for (ResourceLocation id : basicRecipeIds) {
+            final RecipeHolder<?> holder = helper.getLevel().getRecipeManager().byKey(id).orElse(null);
+            helper.assertTrue(holder != null, "Missing basic processing recipe " + id);
             tfauraRecipes++;
             final ItemStack result = holder.value().getResultItem(helper.getLevel().registryAccess());
             if (!result.isEmpty()) {

@@ -71,7 +71,11 @@ public enum TFAuraMetal implements RegistryMetal {
     }
 
     public float heatCapacity(MetalForm form) {
-        return baseHeatCapacity * form.heatMultiplier();
+        return heatCapacity(form.fluidAmount());
+    }
+
+    public float heatCapacity(int fluidAmount) {
+        return baseHeatCapacity * (fluidAmount / 100.0F);
     }
 
     public float specificHeatCapacity() {
