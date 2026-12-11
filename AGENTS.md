@@ -2,6 +2,21 @@
 
 製品仕様と受け入れ条件は `PROJECT.md` を参照する。
 
+## M02 実装仕様
+
+- Ancient Wood は `net.claustra01.tfaura.registry.ModWoods` の `RegistryWood` として登録する。非針葉樹、木材色 `TERRACOTTA_GREEN`、樹皮色 `COLOR_GREEN`、autumn index 3、苗木の成長待ち 8 TFC 日とする。
+- 形状は Log、Stripped Log、Wood、Stripped Wood、Planks、Lumber、Stairs、Slab、Fence、Log Fence、Fence Gate、Leaves、Sapling、Potted Sapling の 14 種。ブロック ID は `tfaura:wood/<type>/ancient`、Lumber は `tfaura:wood/lumber/ancient`。Stairs/Slab は `tfaura:wood/stairs/ancient` と `tfaura:wood/slab/ancient` を使う。
+- TFC の `Wood.BlockType` factory と `BlockItem` を使い、斧の樹皮除去、一括伐採、フェンス接続、葉の支持判定を TFC 実装へ委譲する。Sapling は `TFCSaplingBlock` 派生と `tfaura:tick_counter` BlockEntity を使い、成長カウンタの保存と植木鉢を TFC と同じ経路で扱う。Leaves は `TFCLeavesBlock` 派生で Twig/Fallen Leaves を生成しない。
+- 成長木は `tfaura:tree/ancient` configured feature とし、成長した幹は `branch_direction=down`、手置き Log は `none` を使う。自然生成用 placed feature は追加しない。
+- `tfaura:wood/lumber/ancient` は `#tfc:lumber`、Ancient の各木材は `#minecraft:logs`、`#minecraft:planks`、`#tfc:logs_that_log`、`#tfc:ancient_logs` へ接続する。木材加工レシピは TFC の木種レシピと同形（丸太 8 Lumber、板材 4、Slab 2、Stairs 3、Planks/Stairs/Slab/Fence/Log Fence/Fence Gate の数量）で `tfaura` 名前空間に生成する。
+- Nature's Aura の Ancient Wood 独立クラフト 6 種 (`ancient_bark`, `ancient_planks`, `ancient_planks_from_bark`, `ancient_slab`, `ancient_stairs`, `ancient_stick`) は `neoforge:false` で無効化する。
+- Ritual of the Forest の苗木は `#tfaura:tree_ritual_saplings` を使い、TFC の通常 1 本植え樹種と Ancient Sapling を含める。果樹・竹・2×2 成長前提の苗木は含めない。Ancient Sapling の儀式出力は `tfaura:wood/sapling/ancient` 2 個とする。
+- Natural Altar は `naturesaura:altar_wood` に Ancient Planks、`altar_fancy_brick` に TFC Chiseled Rock を追加する。TFC Planks と通常 Rock Bricks は既存の `#minecraft:planks` / `#minecraft:stone_bricks` 経由で受け付ける。
+- `naturesaura:altar/infused_iron` は TFC Wrought Iron Ingot から TFAura Infused Iron Ingot を 15,000 Aura・80 ticks で、`altar/tainted_gold` は TFC Gold Ingot から TFAura Tainted Gold Ingot を 3,000 Aura・300 ticks で生成する。`altar/infused_iron_block` と `altar/tainted_gold_block` は旧版同様 TFC の storage block から NA 金属ブロックを作る。
+- Infused Iron/Tainted Gold の圧縮・展開は NA 金属ブロック ID を維持し、TFAura Ingot 9 個と NA ブロック 1 個の間で往復する。
+- M02 で変更する Nature's Aura レシピ ID は次の通り。REPLACE: `altar/infused_iron`、`altar/tainted_gold`、`altar/infused_iron_block`、`altar/tainted_gold_block`、`infused_iron`、`infused_iron_block`、`tainted_gold`、`tainted_gold_block`、および全 17 件の `tree_ritual/*`（苗木タグと Ancient Sapling 出力のため）。DISABLE: `ancient_bark`、`ancient_planks`、`ancient_planks_from_bark`、`ancient_slab`、`ancient_stairs`、`ancient_stick`。根拠は TFC の Wrought Iron/Gold を材料にした魔術金属生成と、TFAura Ancient Wood への木材系統の一本化である。
+- M02 の GameTest は `AncientWoodRegistrationGameTest`、`AncientWoodProcessingGameTest`、`AncientSaplingGameTest`、`TreeRitualGameTest`、`AltarMetalGameTest`、`AltarStructureGameTest` に置く。E2E は `tests/e2e/ancient-wood.mjs` で 14 形状のアイテム表示と設置形状を確認する。
+
 ## オーラ植物 (F-003)
 
 - Block と BlockItem の ID は `tfaura:plant/<name>`。`aura_bloom`、`aura_cactus`、`aura_mushroom`、`crimson_aura_mushroom`、`warped_aura_mushroom` の5種を登録する。

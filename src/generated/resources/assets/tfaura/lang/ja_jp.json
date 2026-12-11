@@ -4,6 +4,19 @@
   "block.tfaura.plant.aura_mushroom": "オーラキノコ",
   "block.tfaura.plant.crimson_aura_mushroom": "真紅のオーラキノコ",
   "block.tfaura.plant.warped_aura_mushroom": "歪んだオーラキノコ",
+  "block.tfaura.wood.fence.ancient": "古代のフェンス",
+  "block.tfaura.wood.fence_gate.ancient": "古代のフェンスゲート",
+  "block.tfaura.wood.leaves.ancient": "古代の葉",
+  "block.tfaura.wood.log.ancient": "古代の原木",
+  "block.tfaura.wood.log_fence.ancient": "古代の丸太フェンス",
+  "block.tfaura.wood.planks.ancient": "古代の板材",
+  "block.tfaura.wood.potted_sapling.ancient": "植木鉢入りの古代の苗木",
+  "block.tfaura.wood.sapling.ancient": "古代の苗木",
+  "block.tfaura.wood.slab.ancient": "古代のハーフブロック",
+  "block.tfaura.wood.stairs.ancient": "古代の階段",
+  "block.tfaura.wood.stripped_log.ancient": "古代の樹皮を剥いだ原木",
+  "block.tfaura.wood.stripped_wood.ancient": "古代の樹皮を剥いだ木材",
+  "block.tfaura.wood.wood.ancient": "古代の木材",
   "fluid.tfc.metal.depth": "溶融深淵",
   "fluid.tfc.metal.infused_iron": "溶融魔力を帯びた鉄",
   "fluid.tfc.metal.sky": "溶融天空",
@@ -36,5 +49,6 @@
   "item.tfaura.metal.unfinished_boots.infused_iron": "未完成の魔力を帯びた鉄の靴",
   "item.tfaura.metal.unfinished_chestplate.infused_iron": "未完成の魔力を帯びた鉄の胸甲",
   "item.tfaura.metal.unfinished_greaves.infused_iron": "未完成の魔力を帯びた鉄の脚甲",
-  "item.tfaura.metal.unfinished_helmet.infused_iron": "未完成の魔力を帯びた鉄の兜"
+  "item.tfaura.metal.unfinished_helmet.infused_iron": "未完成の魔力を帯びた鉄の兜",
+  "item.tfaura.wood.lumber.ancient": "古代の木材"
 }

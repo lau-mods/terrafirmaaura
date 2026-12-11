@@ -1,0 +1,30 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "minecraft:netherrack"
+    },
+    {
+      "item": "minecraft:short_grass"
+    }
+  ],
+  "output": {
+    "components": {
+      "naturesaura:effect_powder_data": {
+        "effect": "naturesaura:nether_grass"
+      }
+    },
+    "count": 24,
+    "id": "naturesaura:effect_powder"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 400
+}

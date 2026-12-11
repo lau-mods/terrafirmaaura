@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 3000,
+  "input": {
+    "item": "tfc:metal/ingot/gold"
+  },
+  "output": {
+    "id": "tfaura:metal/ingot/tainted_gold"
+  },
+  "time": 300
+}

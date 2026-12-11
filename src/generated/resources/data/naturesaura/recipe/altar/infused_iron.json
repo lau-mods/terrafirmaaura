@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 15000,
+  "input": {
+    "item": "tfc:metal/ingot/wrought_iron"
+  },
+  "output": {
+    "id": "tfaura:metal/ingot/infused_iron"
+  },
+  "time": 80
+}

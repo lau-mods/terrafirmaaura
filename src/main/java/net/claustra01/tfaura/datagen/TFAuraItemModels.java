@@ -6,6 +6,7 @@ import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.claustra01.tfaura.plant.AuraPlant;
 import net.claustra01.tfaura.registry.TFAuraItems;
+import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +26,27 @@ public class TFAuraItemModels extends ItemModelProvider {
                 generated(BuiltInRegistries.ITEM.getKey(TFAuraItems.metal(metal, form).get()));
             }
         }
+
+        blockItem(TFAuraWoodBlocks.ANCIENT_LOG.get());
+        blockItem(TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_WOOD.get());
+        blockItem(TFAuraWoodBlocks.STRIPPED_ANCIENT_WOOD.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_PLANKS.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_STAIRS.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_SLAB.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get());
+        blockItem(TFAuraWoodBlocks.ANCIENT_LEAVES.get());
+        getBuilder("item/wood/fence/ancient")
+            .parent(new ModelFile.UncheckedModelFile(modLoc("wood/fence/ancient_inventory")));
+        getBuilder("item/wood/log_fence/ancient")
+            .parent(new ModelFile.UncheckedModelFile(modLoc("wood/log_fence/ancient_inventory")));
+        getBuilder("item/wood/sapling/ancient")
+            .parent(new ModelFile.UncheckedModelFile("item/generated"))
+            .texture("layer0", TerraFirmaAura.id("block/wood/sapling/ancient"));
+        getBuilder("item/wood/lumber/ancient")
+            .parent(new ModelFile.UncheckedModelFile("item/generated"))
+            .texture("layer0", TerraFirmaAura.id("item/wood/lumber/ancient"));
+
         for (AuraPlant plant : AuraPlant.VALUES) {
             getBuilder("item/" + plant.path())
                 .parent(new ModelFile.UncheckedModelFile("item/generated"))
@@ -33,6 +55,12 @@ public class TFAuraItemModels extends ItemModelProvider {
         for (InfusedIronPart part : InfusedIronPart.values()) {
             generated(BuiltInRegistries.ITEM.getKey(TFAuraItems.infusedIronPart(part).get()));
         }
+    }
+
+    private void blockItem(net.minecraft.world.level.block.Block block) {
+        final ResourceLocation id = BuiltInRegistries.BLOCK.getKey(block);
+        getBuilder("item/" + id.getPath())
+            .parent(new ModelFile.UncheckedModelFile(id.getNamespace() + ":" + id.getPath()));
     }
 
     private void generated(ResourceLocation id) {

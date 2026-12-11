@@ -1,0 +1,31 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "tag": "tfaura:tree_ritual_saplings"
+    },
+    {
+      "item": "minecraft:dandelion"
+    },
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    },
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "naturesaura:gold_leaf"
+    }
+  ],
+  "output": {
+    "count": 2,
+    "id": "tfaura:wood/sapling/ancient"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 200
+}

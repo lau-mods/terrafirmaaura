@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 27000,
+  "input": {
+    "tag": "c:storage_blocks/gold"
+  },
+  "output": {
+    "id": "naturesaura:tainted_gold_block"
+  },
+  "time": 2625
+}

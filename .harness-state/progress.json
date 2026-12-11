@@ -2,9 +2,9 @@
   "status": "running",
   "active": [
     {
-      "id": "M02",
+      "id": "M06",
       "phase": "code_review",
-      "baseCommit": "983208224d2eaacef79276e585fd504d43ec7d84",
+      "baseCommit": "6db416d9774ba16e83790ef27538d4bd1d3219d0",
       "failures": {
         "build": 0,
         "gametest": 0,
@@ -15,329 +15,132 @@
         "kind": "code",
         "issues": [
           {
-            "target": "src/main/java/net/claustra01/tfaura/datagen/TFAuraBlockLoot.java:25",
-            "acId": "AC-F001-002",
-            "problem": "ANCIENT_SLAB uses dropSelf, so the generated loot table drops only one slab even when the block is a double slab.",
-            "reason": "TFC/vanilla slab behavior requires a double slab to return two slabs. This breaks the TFC-equivalent harvesting/drop behavior required by F-001.",
-            "fix": "Replace the dropSelf call with add(TFAuraWoodBlocks.ANCIENT_SLAB.get(), createSlabItemTable(TFAuraWoodBlocks.ANCIENT_SLAB.get())) and regenerate the loot table.",
+            "target": "src/main/java/net/claustra01/tfaura/gametest/BotanistGameTest.java:94-99,251-260",
+            "acId": "AC-F009-001",
+            "problem": "The pickaxe conversion helper uses NaturesAuraAPI.BOTANIST_PICKAXE_CONVERSIONS as the expected value, so the test only proves that the pickaxe returns whatever the map contains. For slabs, stairs, and walls it never compares against the known mossy block or verifies that TYPE, FACING, HALF, SHAPE, wall connection, and WATERLOGGED values are retained. The unsupported checks only cover Smooth and Cracked Bricks, not Gravel, Loose, or a mossy state.",
+            "reason": "AC-F009-001 requires the correct mossy form and preserved shared BlockState, and the GameTest must assert that expected result independently. With the current oracle, a wrong destination block or a conversion that drops shared properties would still pass, and an accidental registration of Gravel, Loose, or mossy blocks would not be detected.",
+            "fix": "Pass the known mossy block (or its expected state) into assertPickaxeConversion, compute the expected state from the mossy block with the clean state's shared properties, and assert both the actual state and the map value against it. Also add negative checks for Gravel, Loose, and mossy states.",
             "id": "CR-001",
             "status": "resolved",
             "history": [
               {
                 "status": "open",
                 "by": "codex",
-                "note": "fixed: Replaced dropSelf for the Ancient slab with createSlabItemTable and regenerated the loot table so double slabs drop two slabs.",
-                "at": "2026-12-11T17:21:30.010Z"
+                "note": "fixed: The pickaxe helper now receives the known mossy block, derives the expected state with `withPropertiesOf`, and asserts both the real conversion and the registered map value against it. The test also checks Gravel, Loose, Mossy Cobble and Mossy Bricks as unregistered and unchanged.",
+                "at": "2026-12-11T18:36:56.312Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "TFAuraBlockLoot line 25 now uses createSlabItemTable, and the generated slab loot table sets count 2 when the block state type is double, otherwise 1.",
-                "at": "2026-12-11T17:22:24.832Z"
+                "note": "assertPickaxeConversion now takes the known mossy block, derives the expected state via mossyBlock.withPropertiesOf(cleanState), and asserts both the registered map entry and the actual conversion against it. Negative checks now cover Smooth, Cracked Bricks, Gravel, Loose, Mossy Cobble, and Mossy Bricks, including unchanged block and zero durability.",
+                "at": "2026-12-11T18:41:31.598Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "TFAuraBlockLoot line 25 uses createSlabItemTable for ANCIENT_SLAB, and src/generated/resources/data/tfaura/loot_table/blocks/wood/slab/ancient.json sets count 2 under the type=double block_state_property condition (otherwise 1).",
-                "at": "2026-12-11T17:26:52.776Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:25 uses add(ANCIENT_SLAB, createSlabItemTable(...)), and src/generated/resources/data/tfaura/loot_table/blocks/wood/slab/ancient.json applies set_count 2 only under the type=double block_state_property condition, so double slabs drop two and single slabs drop one (with explosion_decay).",
-                "at": "2026-12-11T17:32:01.680Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:25 still uses add(ANCIENT_SLAB, createSlabItemTable(...)), and src/generated/resources/data/tfaura/loot_table/blocks/wood/slab/ancient.json applies set_count 2 under the type=double block_state_property condition (default 1 otherwise) with explosion_decay. Unchanged by the E2E-only diff.",
-                "at": "2026-12-11T18:10:54.169Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:25 still uses add(ANCIENT_SLAB, createSlabItemTable(...)), and the generated loot table blocks/wood/slab/ancient.json applies set_count 2 under the block_state_property type=double condition (default 1) with explosion_decay. The merge-conflict resolution did not revert this.",
-                "at": "2026-12-11T18:21:55.139Z"
+                "note": "BotanistGameTest.assertPickaxeConversion still takes the explicitly known mossy block, derives the expected state with mossyBlock.withPropertiesOf(cleanState), and asserts both the registered map value and the actual converted state against it. Slab/stairs/wall cases set TYPE, FACING, HALF, SHAPE, wall connections, and WATERLOGGED, and the negative list covers Smooth, Cracked Bricks, Gravel, Loose, Mossy Cobble, and Mossy Bricks with unchanged-block and zero-durability assertions.",
+                "at": "2026-12-11T18:45:41.697Z"
               }
             ]
           },
           {
-            "target": "src/main/java/net/claustra01/tfaura/datagen/TFAuraBlockLoot.java:30",
-            "acId": "AC-F001-001",
-            "problem": "POTTED_ANCIENT_SAPLING uses dropSelf, but the block has no BlockItem. The generated loot table drops minecraft:air, so breaking the potted sapling yields neither the flower pot nor the sapling.",
-            "reason": "A potted sapling must behave like vanilla/TFC potted plants: breaking it returns the pot and the contained sapling. The current implementation loses both items and fails the potted-sapling asset/behavior criterion.",
-            "fix": "Use dropPottedContents(TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING.get()) or createPotFlowerItemTable(TFAuraWoodBlocks.ANCIENT_SAPLING.get()), then regenerate the loot table.",
+            "target": "src/main/java/net/claustra01/tfaura/gametest/BotanistGameTest.java:112-176",
+            "acId": "AC-F009-002",
+            "problem": "The shovel test fills the entire 3x3 area with one convertible soil type and tests blocked/unsupported blocks only outside or after that area setup. It does not prepare the AC's mixed 3x3 area containing eligible and ineligible positions, and it does not test the bottom-face paving exclusion or Creative durability behavior.",
+            "reason": "Without a mixed area, a regression that converts non-soil or covered blocks inside the 3x3 would still pass. The bottom-face exclusion and no-durability-in-Creative behavior are also specified in the target behavior but are never exercised.",
+            "fix": "Build one 3x3 area mixing dirt/grass variants with stone and covered soil, use the shovel normally and while sneaking, and assert that only eligible positions change and variants are retained. Add a Direction.DOWN paving attempt and a Creative player case asserting no paving and no durability loss.",
             "id": "CR-002",
             "status": "resolved",
             "history": [
               {
                 "status": "open",
                 "by": "codex",
-                "note": "fixed: Replaced dropSelf for the potted Ancient sapling with dropPottedContents and regenerated the loot table so breaking it returns the flower pot and sapling.",
-                "at": "2026-12-11T17:21:30.010Z"
+                "note": "fixed: The shovel test now builds mixed 3x3 areas containing eligible dirt/grass, different variants, stone and covered soil, executes normal and sneaking conversions, and verifies only eligible positions change while variants are retained. It also tests a `Direction.DOWN` paving attempt and Creative use without durability loss.",
+                "at": "2026-12-11T18:36:56.312Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "TFAuraBlockLoot line 30 now uses dropPottedContents, and the generated potted sapling loot table drops minecraft:flower_pot plus tfaura:wood/sapling/ancient.",
-                "at": "2026-12-11T17:22:24.832Z"
+                "note": "The shovel test now prepares mixed 3x3 dirt and grass areas containing eligible and ineligible positions (other variants, stone, covered soil), verifies only eligible positions change while variants are retained, and adds sneak 1x1 checks, a Direction.DOWN paving exclusion check, and a Creative use check with no durability loss.",
+                "at": "2026-12-11T18:41:31.598Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "TFAuraBlockLoot line 30 uses dropPottedContents for POTTED_ANCIENT_SAPLING; the generated loot table drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each gated by survives_explosion.",
-                "at": "2026-12-11T17:26:52.776Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:30 uses dropPottedContents for POTTED_ANCIENT_SAPLING, and the generated loot table drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each guarded by survives_explosion. The potted block remains registered without a BlockItem via registerNoItem.",
-                "at": "2026-12-11T17:32:01.680Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:30 still uses dropPottedContents for POTTED_ANCIENT_SAPLING; the generated loot table blocks/wood/potted_sapling/ancient.json drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each gated by survives_explosion.",
-                "at": "2026-12-11T18:10:54.169Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraBlockLoot.java:30 uses dropPottedContents(POTTED_ANCIENT_SAPLING), and blocks/wood/potted_sapling/ancient.json drops minecraft:flower_pot plus tfaura:wood/sapling/ancient, each gated by survives_explosion. The potted block is still registered without an item.",
-                "at": "2026-12-11T18:21:55.139Z"
+                "note": "The shovel test still builds mixed 3x3 dirt and grass areas containing eligible positions, other variants, stone, and covered soil, then asserts only eligible positions change and variants are retained. It also checks sneak 1x1 behavior, a Direction.DOWN paving attempt with no change/durability, and a Creative use case with no durability loss.",
+                "at": "2026-12-11T18:45:41.697Z"
               }
             ]
           },
           {
-            "target": "src/main/java/net/claustra01/tfaura/datagen/TFAuraRecipes.java:94",
-            "acId": "AC-F001-002",
-            "problem": "The lumber ingredient for the Ancient planks, fence, log fence, and fence gate recipes is Ingredient.of(WoodTags.LUMBER), i.e. the generic #tfc:lumber tag. As a result, oak/birch/etc. lumber can be crafted into Ancient planks and other Ancient wood products.",
-            "reason": "TFC's per-wood recipes require that species' lumber. Accepting #tfc:lumber lets other TFC wood species be converted into Ancient wood, and violates the TFC-shaped processing and TFAura-material requirements.",
-            "fix": "Use Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()) for the lumber ingredient and has(TFAuraWoodBlocks.ANCIENT_LUMBER.get()) for the unlock criteria, then regenerate the recipes and advancements.",
+            "target": "src/main/java/net/claustra01/tfaura/mixin/BlockEntityFlowerGeneratorMixin.java:18-21",
+            "acId": "AC-F012-001",
+            "problem": "The @Redirect matches every BlockState.is(TagKey) call in BlockEntityFlowerGenerator.tick and ignores the tag argument, so the dedicated absorber tag is OR-ed into every tag check in that method, not just the small-flower check.",
+            "reason": "The target behavior requires widening only the Herbivorous Absorber's flower test while leaving other tag semantics untouched. If the Absorber's tick performs another tag check, that check would incorrectly accept the dedicated absorber tag, changing unrelated behavior.",
+            "fix": "Guard the redirect with the flower tag, for example return state.is(tag) || (tag == BlockTags.SMALL_FLOWERS && state.is(TFAuraTags.Blocks.ABSORBER_FLOWERS)); adjust the tag comparison to the actual flower tag used by NA.",
             "id": "CR-003",
             "status": "resolved",
             "history": [
               {
                 "status": "open",
                 "by": "codex",
-                "note": "fixed: Changed the lumber ingredient and unlock condition to the Ancient lumber item, then regenerated recipes and advancements so other TFC lumbers cannot create Ancient wood products.",
-                "at": "2026-12-11T17:21:30.010Z"
+                "note": "fixed: The redirect now applies the dedicated tag only when the original tag is `BlockTags.SMALL_FLOWERS`; any other tag check in Absorber tick retains its original semantics.",
+                "at": "2026-12-11T18:36:56.312Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "The lumber ingredient and unlockedBy criteria now use TFAuraWoodBlocks.ANCIENT_LUMBER. The generated planks, fence, log fence, and fence gate recipes/advancements reference tfaura:wood/lumber/ancient instead of #tfc:lumber.",
-                "at": "2026-12-11T17:22:24.832Z"
+                "note": "The redirect now only widens checks whose tag is BlockTags.SMALL_FLOWERS, so other BlockState.is(TagKey) calls in Absorber tick keep their original semantics. This is the tag Nature's Aura uses for Absorber flowers.",
+                "at": "2026-12-11T18:41:31.598Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "TFAuraRecipes line 94 defines lumber as Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()) and uses has(ANCIENT_LUMBER) for unlocks. Generated planks, fence, log fence, and fence gate recipes use \"item\": \"tfaura:wood/lumber/ancient\" (no #tfc:lumber), and the matching advancements reference the same item.",
-                "at": "2026-12-11T17:26:52.776Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraRecipes.java:94 defines lumber as Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()); planks, fence, and fence_gate use it with has(ANCIENT_LUMBER) unlocks, and the log fence uses the same lumber item. Generated recipes reference \"item\": \"tfaura:wood/lumber/ancient\" and the matching advancements do too; no #tfc:lumber usage remains in the generated wood data.",
-                "at": "2026-12-11T17:32:01.680Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraRecipes.java:94 defines lumber as Ingredient.of(ANCIENT_LUMBER), used for planks, fence, log fence, and fence gate with has(ANCIENT_LUMBER) unlocks; generated recipes reference \"item\": \"tfaura:wood/lumber/ancient\" and no #tfc:lumber usage remains in the generated wood data.",
-                "at": "2026-12-11T18:10:54.169Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraRecipes.java:174 defines lumber as Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get()) and uses it for planks, fence, log fence, and fence gate, with has(ANCIENT_LUMBER) unlocks on planks/fence/fence gate. Generated recipes and advancements reference \"item\": \"tfaura:wood/lumber/ancient\"; no #tfc:lumber usage remains.",
-                "at": "2026-12-11T18:21:55.139Z"
+                "note": "The BlockEntityFlowerGenerator redirect still guards the dedicated absorber tag behind tag == BlockTags.SMALL_FLOWERS, so other BlockState.is(TagKey) checks in tick retain their original semantics.",
+                "at": "2026-12-11T18:45:41.697Z"
               }
             ]
           },
           {
-            "target": "src/main/java/net/claustra01/tfaura/wood/WoodTags.java:14",
-            "acId": "AC-F001-001",
-            "problem": "ANCIENT_LOGS and ANCIENT_LOGS_ITEM create the tag tfaura:ancient_logs, so the generated tags are data/tfaura/tags/block/ancient_logs.json and data/tfaura/tags/item/ancient_logs.json. The required #tfc:ancient_logs tag is never populated, and the block tag is not consumed anywhere in the mod.",
-            "reason": "The M02 wood-tag contract requires Ancient logs to connect to #tfc:ancient_logs. Consumers of that TFC tag will not see Ancient logs, so the wood tag requirement is not met.",
-            "fix": "Create the tag keys with ResourceLocation.fromNamespaceAndPath(\"tfc\", \"ancient_logs\") for the required block/item tags, regenerate the tag files, and update recipe references to the TFC tag if the item tag is retained.",
+            "target": "src/main/java/net/claustra01/tfaura/compat/aura/AuraDeviceCompat.java:66-68",
+            "acId": null,
+            "problem": "The registration rejects a clean state when the destination mossy state already appears as a map value. This containsValue scan is unnecessary, can silently skip a valid clean-to-mossy mapping if the destination was registered from another source, and validates a state the game does not produce with the TFC pair data.",
+            "reason": "The requirement only needs existing combinations to be registered without overwriting an existing clean-state key. The containsValue check adds unrelated behavior and O(n) work for every state.",
+            "fix": "Use putIfAbsent(cleanState, mossyState) or check only containsKey(cleanState), and remove the containsValue condition.",
             "id": "CR-004",
             "status": "resolved",
             "history": [
               {
                 "status": "open",
                 "by": "codex",
-                "note": "fixed: Changed the Ancient log block and item tag keys to the TFC namespace and regenerated them as tfc:ancient_logs for both block and item tags.",
-                "at": "2026-12-11T17:21:30.010Z"
+                "note": "fixed: The registration now checks only whether the clean state is already a key, removing the unnecessary `containsValue` scan and its silent-skip behavior.",
+                "at": "2026-12-11T18:36:56.312Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "WoodTags now creates tfc:ancient_logs for both block and item tags. The generated data/tfc/tags/block/ancient_logs.json and item/ancient_logs.json include the four Ancient log variants, and recipe references use #tfc:ancient_logs.",
-                "at": "2026-12-11T17:22:24.832Z"
+                "note": "The registration condition now checks only containsKey(cleanState) and no longer performs the containsValue(mossyState) scan, so existing clean-state keys are preserved without the extra silent-skip behavior.",
+                "at": "2026-12-11T18:41:31.598Z"
               },
               {
                 "status": "resolved",
                 "by": "claude",
-                "note": "WoodTags creates both block and item keys with ResourceLocation.fromNamespaceAndPath(\"tfc\", \"ancient_logs\"); src/generated/resources/data/tfc/tags/block/ancient_logs.json and item/ancient_logs.json list the four Ancient log variants, no stale tfaura:ancient_logs tag remains, and the log fence recipe references tag tfc:ancient_logs.",
-                "at": "2026-12-11T17:26:52.776Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "WoodTags lines 13-16 create both block and item TagKeys as tfc:ancient_logs. src/generated/resources/data/tfc/tags/block/ancient_logs.json and item/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag remains, and the log fence recipe/advancement reference #tfc:ancient_logs.",
-                "at": "2026-12-11T17:32:01.680Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "WoodTags lines 13-16 create both block and item keys as tfc:ancient_logs; src/generated/resources/data/tfc/tags/{block,item}/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag remains, and the log fence/lumber recipes and advancement reference #tfc:ancient_logs.",
-                "at": "2026-12-11T18:10:54.169Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "WoodTags.java:13-16 still creates both block and item keys as tfc:ancient_logs. src/generated/resources/data/tfc/tags/{block,item}/ancient_logs.json list the four Ancient log variants, no tfaura:ancient_logs tag exists, and the log fence and lumber recipes plus the log fence advancement reference #tfc:ancient_logs.",
-                "at": "2026-12-11T18:21:55.139Z"
-              }
-            ]
-          },
-          {
-            "target": "src/main/java/net/claustra01/tfaura/wood/TFAuraWoodBlocks.java:9",
-            "acId": null,
-            "problem": "The BlockItem import is unused.",
-            "reason": "Unused code should be removed to keep the source clean and consistent with the code style.",
-            "fix": "Remove the net.minecraft.world.item.BlockItem import.",
-            "id": "CR-005",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: Removed the unused BlockItem import from TFAuraWoodBlocks.",
-                "at": "2026-12-11T17:21:30.010Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The unused net.minecraft.world.item.BlockItem import was removed from TFAuraWoodBlocks; the remaining BlockItem text is only the createBlockItem method call.",
-                "at": "2026-12-11T17:22:24.832Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraWoodBlocks imports no longer include net.minecraft.world.item.BlockItem; remaining BlockItem text is only the Wood.BlockType.createBlockItem call.",
-                "at": "2026-12-11T17:26:52.776Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraWoodBlocks.java no longer imports net.minecraft.world.item.BlockItem; the only BlockItem occurrence is type.createBlockItem(...) at line 80.",
-                "at": "2026-12-11T17:32:01.680Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraWoodBlocks.java no longer imports net.minecraft.world.item.BlockItem; the only occurrence is type.createBlockItem(...) at line 80.",
-                "at": "2026-12-11T18:10:54.169Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "TFAuraWoodBlocks.java imports no net.minecraft.world.item.BlockItem; the only BlockItem occurrence is type.createBlockItem(...) at line 80. The merge-conflict resolution preserved the cleanup.",
-                "at": "2026-12-11T18:21:55.139Z"
+                "note": "AuraDeviceCompat.registerMossConversion still checks only containsKey(cleanState) before put; the containsValue(mossyState) scan has been removed.",
+                "at": "2026-12-11T18:45:41.697Z"
               }
             ]
           }
         ]
       },
-      "codeReviewTree": "4ed7eaa235c76528452d6329195aaa8a82967431",
-      "e2eReview": {
-        "kind": "e2e",
-        "issues": [
-          {
-            "target": ".harness-state/runs/2026-12-11T17-22-52-403Z-046-M02-e2e/scenarios/tests-e2e-ancient-wood.mjs/screenshots/AC-F001-001-blocks.png",
-            "acId": "AC-F001-001",
-            "problem": "The placed-shapes screenshot shows only sky and the flat stone ground; none of the 14 Ancient Wood forms (Log, Stripped Log, Wood, Stripped Wood, Planks, Lumber, Stairs, Slab, Fence, Log Fence, Fence Gate, Leaves, Sapling, Potted Sapling) is visible in frame, so placement, connection, transparency and pot display are not demonstrated.",
-            "reason": "The block-setup step of the scenario did not leave any placed blocks in the camera's view (the previous frame's command feedback reports that nothing was filled), so the captured image does not contain the structures the criterion requires to be shown.",
-            "fix": "Make the scenario place all 14 shapes successfully (use valid in-bounds coordinates in loaded chunks and assert the command succeeds), arrange them side by side, and aim the camera at the arrangement (without the hotbar covering it) before capturing the screenshot.",
-            "id": "ER-001",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: Repositioned the placed-shape scene into two rows at valid in-bounds coordinates and changed the camera yaw from 0 to 180 so it looks toward the blocks; the scene now shows all placed Ancient Wood shapes, fence connections, leaves transparency, sapling and potted sapling, with the lumber item covered by the item screenshot.",
-                "at": "2026-12-11T17:26:17.532Z"
-              },
-              {
-                "status": "open",
-                "by": "claude",
-                "note": "The new AC-F001-001 blocks screenshot still shows only sky and empty grass terrain: no Ancient Wood Log, Stripped Log, Wood, Stripped Wood, Planks, Lumber, Stairs, Slab, Fence, Log Fence, Fence Gate, Leaves, Sapling or Potted Sapling is in frame. Placement, fence connections, leaf transparency and pot display are therefore still not demonstrated, and the camera appears aimed at the horizon rather than at a block arrangement.",
-                "at": "2026-12-11T17:28:36.848Z"
-              },
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: Replaced absolute placement coordinates with camera-relative fill and setblock commands, added command-settle delays, and arranged all placed Ancient Wood shapes in two compact rows directly in front of the camera so the screenshot demonstrates placement, fence connection, leaf transparency and the potted sapling.",
-                "at": "2026-12-11T17:30:30.710Z"
-              },
-              {
-                "status": "open",
-                "by": "claude",
-                "note": "The new AC-F001-001 blocks screenshot still does not show the placed Ancient Wood arrangement. The frame contains only a large grey flat ground/terrain, sky, a brick wall with three small item frames, and a death screen; none of the 14 forms (Log, Stripped Log, Wood, Stripped Wood, Planks, Lumber, Stairs, Slab, Fence, Log Fence, Fence Gate, Leaves, Sapling, Potted Sapling) appears as a placed structure, so placement, fence connections, leaf transparency and pot display remain undemonstrated. Only the death-overlay/command feedback text is out of scope, not the missing blocks.",
-                "at": "2026-12-11T17:33:58.424Z"
-              },
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: The prior capture came from a run where the client was still in survival, fell from the camera height and was stuck on the death screen, so the setblock commands never produced a visible row (run 062 even shows \"fell from a high place\" and \"Could not set the block\"). The scenario now sets spectator before any teleport, so the player cannot fall and the HUD is hidden; it clears the volume and builds a stone floor at y=199 with all 14 Ancient Wood forms (including two connected fence pairs, log fences, the leaf block next to a log, sapling on grass and the potted sapling) at y=200 in one row centred in front of the camera at (1, 201.6, 12) yaw 180 pitch 10, and the lumber item is shown in the item-wall screenshot.",
-                "at": "2026-12-11T18:10:24.808Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The new AC-F001-001 blocks screenshot now shows the Ancient Wood arrangement clearly in frame on the stone platform: log, leaves, stripped log, wood, stripped wood, planks, stairs and slab in the left cluster, connected fences, fence gate and log fences in the middle, and sapling plus potted sapling at the right; lumber is covered by the items screenshot. The camera is aimed at the blocks, the hotbar/player view no longer covers them, and placement/connection/pot display are demonstrated. The remaining 'No blocks were filled' line is command feedback, which is outside the review scope.",
-                "at": "2026-12-11T18:14:57.643Z"
-              }
-            ]
-          }
-        ]
-      },
+      "codeReviewTree": "848e8f3c6038c1238a845a88c545658b77671b2e",
+      "e2eReview": null,
       "failure": null,
       "conflicts": [],
       "reviewConflicts": [
         "AGENTS.md",
-        "src/generated/resources/assets/tfaura/lang/en_us.json",
-        "src/generated/resources/assets/tfaura/lang/ja_jp.json",
         "src/main/java/net/claustra01/tfaura/TerraFirmaAura.java",
-        "src/main/java/net/claustra01/tfaura/datagen/TFAuraBlockStates.java",
-        "src/main/java/net/claustra01/tfaura/datagen/TFAuraDataGen.java",
-        "src/main/java/net/claustra01/tfaura/datagen/TFAuraItemModels.java",
-        "src/main/java/net/claustra01/tfaura/datagen/TFAuraLang.java",
-        "src/main/java/net/claustra01/tfaura/datagen/TFAuraRecipes.java",
-        "src/main/java/net/claustra01/tfaura/gametest/MetalIndependenceGameTest.java",
-        "src/main/java/net/claustra01/tfaura/registry/TFAuraBlockEntities.java",
         "tests/acceptance.json"
       ],
-      "session": "ses_d9a242144ffejE1t2qFEj6N8an"
-    },
-    {
-      "id": "M06",
-      "phase": "code_review",
-      "baseCommit": "983208224d2eaacef79276e585fd504d43ec7d84",
-      "failures": {
-        "build": 0,
-        "gametest": 0,
-        "e2e": 0
-      },
-      "recoveries": 0,
-      "codeReview": null,
-      "codeReviewTree": null,
-      "e2eReview": null,
-      "failure": null,
-      "conflicts": [],
-      "reviewConflicts": [],
       "session": "ses_d99cf81c5ffeUKqER8EpsdYaoG"
     }
   ],
@@ -345,8 +148,9 @@
     "M01",
     "M05",
     "M03",
-    "M08"
+    "M08",
+    "M02"
   ],
-  "lastCheckpoint": "983208224d2eaacef79276e585fd504d43ec7d84",
+  "lastCheckpoint": "6db416d9774ba16e83790ef27538d4bd1d3219d0",
   "fatal": null
 }

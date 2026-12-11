@@ -4,7 +4,6 @@ import net.claustra01.tfaura.TerraFirmaAura;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.minecraft.core.HolderLookup;
@@ -29,15 +28,16 @@ public final class TFAuraDataGen {
         final CompletableFuture<HolderLookup.Provider> lookup = event.getLookupProvider();
         final ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        final BlockTagsProvider blockTags = new BlockTagsProvider(output, lookup, TerraFirmaAura.MOD_ID, existingFileHelper) {
-            @Override
-            protected void addTags(HolderLookup.Provider provider) {
-            }
-        };
+        final TFAuraBlockTags blockTags = new TFAuraBlockTags(output, lookup, existingFileHelper);
         generator.addProvider(event.includeServer(), blockTags);
+        generator.addProvider(event.includeServer(), new NaturesAuraBlockTags(output, lookup, existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraRecipes(output, lookup));
+        generator.addProvider(event.includeServer(), new TFAuraNaturesAuraRecipes(output));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Set.of(),
-            List.of(new LootTableProvider.SubProviderEntry(TFAuraLootTables::new, LootContextParamSets.BLOCK)), lookup));
+            List.of(
+                new LootTableProvider.SubProviderEntry(TFAuraLootTables::new, LootContextParamSets.BLOCK),
+                new LootTableProvider.SubProviderEntry(TFAuraBlockLoot::new, LootContextParamSets.BLOCK)
+            ), lookup));
         generator.addProvider(event.includeServer(), new TFAuraItemTags(output, lookup, blockTags.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraFluidTags(output, lookup, existingFileHelper));
         generator.addProvider(event.includeServer(), new TFAuraItemHeat(output, lookup, existingFileHelper));

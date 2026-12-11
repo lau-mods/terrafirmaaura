@@ -7,19 +7,27 @@ import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.claustra01.tfaura.registry.TFAuraFluids;
 import net.claustra01.tfaura.registry.TFAuraItems;
+import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
+import net.claustra01.tfaura.wood.WoodTags;
+import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.common.component.forge.ForgeRule;
 import net.dries007.tfc.common.recipes.AdvancedShapedRecipe;
+import net.dries007.tfc.common.recipes.AdvancedShapelessRecipe;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.WeldingRecipe;
 import net.dries007.tfc.common.recipes.outputs.CopyForgingBonusModifier;
+import net.dries007.tfc.common.recipes.outputs.DamageCraftingRemainderModifier;
 import net.dries007.tfc.common.recipes.outputs.ItemStackProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -94,6 +102,8 @@ public class TFAuraRecipes extends RecipeProvider {
             }
         }
 
+        woodRecipes(output);
+
         for (InfusedIronPart part : InfusedIronPart.values()) {
             final ItemStack result = new ItemStack(TFAuraItems.infusedIronPart(part).get());
             final Ingredient input = switch (part) {
@@ -155,6 +165,71 @@ public class TFAuraRecipes extends RecipeProvider {
                 ), null);
             }
         }
+    }
+
+    private static void woodRecipes(RecipeOutput output) {
+        final Ingredient saw = Ingredient.of(TFCTags.Items.TOOLS_SAW);
+        final Ingredient ancientLogs = Ingredient.of(WoodTags.ANCIENT_LOGS_ITEM);
+        final Ingredient planks = Ingredient.of(TFAuraWoodBlocks.ANCIENT_PLANKS.get());
+        final Ingredient lumber = Ingredient.of(TFAuraWoodBlocks.ANCIENT_LUMBER.get());
+        final ItemStackProvider damagedSaw = ItemStackProvider.of(DamageCraftingRemainderModifier.INSTANCE);
+
+        sawing(output, "crafting/wood/lumber/ancient_from_logs", saw, ancientLogs, TFAuraWoodBlocks.ANCIENT_LUMBER.get(), 8, damagedSaw);
+        sawing(output, "crafting/wood/lumber/ancient_from_planks", saw, planks, TFAuraWoodBlocks.ANCIENT_LUMBER.get(), 4, damagedSaw);
+        sawing(output, "crafting/wood/lumber/ancient_from_slabs", saw, Ingredient.of(TFAuraWoodBlocks.ANCIENT_SLAB.get()),
+            TFAuraWoodBlocks.ANCIENT_LUMBER.get(), 2, damagedSaw);
+        sawing(output, "crafting/wood/lumber/ancient_from_stairs", saw, Ingredient.of(TFAuraWoodBlocks.ANCIENT_STAIRS.get()),
+            TFAuraWoodBlocks.ANCIENT_LUMBER.get(), 3, damagedSaw);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_PLANKS.get(), 1)
+            .define('X', lumber)
+            .pattern("XX")
+            .pattern("XX")
+            .unlockedBy("has_lumber", has(TFAuraWoodBlocks.ANCIENT_LUMBER.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/planks/ancient"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_STAIRS.get(), 8)
+            .define('#', planks)
+            .pattern("#  ")
+            .pattern("## ")
+            .pattern("###")
+            .unlockedBy("has_planks", has(TFAuraWoodBlocks.ANCIENT_PLANKS.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/planks/ancient_stairs"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_SLAB.get(), 6)
+            .define('#', planks)
+            .pattern("###")
+            .unlockedBy("has_planks", has(TFAuraWoodBlocks.ANCIENT_PLANKS.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/planks/ancient_slab"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_FENCE.get(), 8)
+            .define('L', lumber)
+            .define('P', planks)
+            .pattern("PLP")
+            .pattern("PLP")
+            .unlockedBy("has_lumber", has(TFAuraWoodBlocks.ANCIENT_LUMBER.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/fence/ancient"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_LOG_FENCE.get(), 8)
+            .define('L', lumber)
+            .define('P', ancientLogs)
+            .pattern("PLP")
+            .pattern("PLP")
+            .unlockedBy("has_logs", has(WoodTags.ANCIENT_LOGS_ITEM))
+            .save(output, TerraFirmaAura.id("crafting/wood/log_fence/ancient"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get(), 2)
+            .define('L', lumber)
+            .define('P', planks)
+            .pattern("LPL")
+            .pattern("LPL")
+            .unlockedBy("has_lumber", has(TFAuraWoodBlocks.ANCIENT_LUMBER.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/fence_gate/ancient"));
+    }
+
+    private static void sawing(RecipeOutput output, String path, Ingredient saw, Ingredient input,
+                               net.minecraft.world.level.ItemLike result, int count, ItemStackProvider remainder) {
+        output.accept(TerraFirmaAura.id(path), new AdvancedShapelessRecipe(
+            NonNullList.of(Ingredient.EMPTY, saw, input),
+            ItemStackProvider.of(result, count),
+            Optional.of(remainder),
+            Optional.of(saw)
+        ), null);
     }
 
     private static void disableDirectArmorRecipe(RecipeOutput output, InfusedIronEquipment equipment) {

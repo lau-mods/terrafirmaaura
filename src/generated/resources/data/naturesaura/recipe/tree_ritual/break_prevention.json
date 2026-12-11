@@ -1,0 +1,24 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "naturesaura:tainted_gold"
+    },
+    {
+      "item": "naturesaura:sky_ingot"
+    },
+    {
+      "item": "naturesaura:token_fear"
+    }
+  ],
+  "output": {
+    "id": "naturesaura:break_prevention"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 200
+}

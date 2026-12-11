@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "tfaura:block/wood/leaves/ancient"
+  }
+}

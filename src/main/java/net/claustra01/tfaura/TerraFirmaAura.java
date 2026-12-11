@@ -1,14 +1,20 @@
 package net.claustra01.tfaura;
 
+import net.claustra01.tfaura.registry.ModWoods;
 import net.claustra01.tfaura.registry.TFAuraAuraEffects;
 import net.claustra01.tfaura.registry.TFAuraBlockEntities;
 import net.claustra01.tfaura.registry.TFAuraBlocks;
 import net.claustra01.tfaura.registry.TFAuraFeatures;
 import net.claustra01.tfaura.registry.TFAuraFluids;
 import net.claustra01.tfaura.registry.TFAuraItems;
+import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.minecraft.gametest.framework.GlobalTestReporter;
 import net.minecraft.gametest.framework.JUnitLikeTestReporter;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -21,6 +27,8 @@ public final class TerraFirmaAura {
     public static final String MOD_ID = "tfaura";
 
     public TerraFirmaAura(IEventBus modEventBus) {
+        TFAuraWoodBlocks.BLOCKS.register(modEventBus);
+        TFAuraWoodBlocks.ITEMS.register(modEventBus);
         TFAuraItems.ITEMS.register(modEventBus);
         TFAuraBlocks.BLOCKS.register(modEventBus);
         TFAuraBlockEntities.BLOCK_ENTITIES.register(modEventBus);
@@ -30,16 +38,25 @@ public final class TerraFirmaAura {
         TFAuraFluids.BLOCKS.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
-
         installGameTestReporter();
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (ModWoods wood : ModWoods.VALUES) {
+                BlockSetType.register(wood.getBlockSet());
+                WoodType.register(wood.getVanillaWoodType());
+            }
+
+            final FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
+            pot.addPlant(TFAuraWoodBlocks.ANCIENT_SAPLING.getId(), TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING);
+
+            TFAuraAuraEffects.register();
+        });
     }
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(TFAuraAuraEffects::register);
     }
 
     private static void installGameTestReporter() {

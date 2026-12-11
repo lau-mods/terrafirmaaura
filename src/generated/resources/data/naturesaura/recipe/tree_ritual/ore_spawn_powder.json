@@ -1,0 +1,30 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "tag": "c:ores/diamond"
+    },
+    {
+      "tag": "c:ores/redstone"
+    }
+  ],
+  "output": {
+    "components": {
+      "naturesaura:effect_powder_data": {
+        "effect": "naturesaura:ore_spawn"
+      }
+    },
+    "count": 4,
+    "id": "naturesaura:effect_powder"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 400
+}

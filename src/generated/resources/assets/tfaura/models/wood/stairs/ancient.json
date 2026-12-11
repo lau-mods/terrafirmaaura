@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "tfaura:block/wood/planks/ancient",
+    "side": "tfaura:block/wood/planks/ancient",
+    "top": "tfaura:block/wood/planks/ancient"
+  }
+}

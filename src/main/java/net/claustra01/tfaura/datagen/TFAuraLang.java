@@ -28,6 +28,7 @@ public class TFAuraLang extends LanguageProvider {
             }
             add("fluid.tfc.metal." + metal.getSerializedName(), (japanese ? "溶融" : "Molten ") + metalName);
         }
+        final String wood = japanese ? "古代" : "Ancient";
         for (AuraPlant plant : AuraPlant.VALUES) {
             add(TFAuraBlocks.plant(plant).get(), japanese ? japanesePlantName(plant) : englishPlantName(plant));
         }
@@ -35,6 +36,20 @@ public class TFAuraLang extends LanguageProvider {
             add("item.tfaura.metal." + part.path() + ".infused_iron",
                 japanese ? japanesePartName(part) : englishPartName(part));
         }
+        add("block.tfaura.wood.log.ancient", wood + (japanese ? "の原木" : " Log"));
+        add("block.tfaura.wood.stripped_log.ancient", wood + (japanese ? "の樹皮を剥いだ原木" : " Stripped Log"));
+        add("block.tfaura.wood.wood.ancient", wood + (japanese ? "の木材" : " Wood"));
+        add("block.tfaura.wood.stripped_wood.ancient", wood + (japanese ? "の樹皮を剥いだ木材" : " Stripped Wood"));
+        add("block.tfaura.wood.planks.ancient", wood + (japanese ? "の板材" : " Planks"));
+        add("block.tfaura.wood.stairs.ancient", wood + (japanese ? "の階段" : " Stairs"));
+        add("block.tfaura.wood.slab.ancient", wood + (japanese ? "のハーフブロック" : " Slab"));
+        add("block.tfaura.wood.fence.ancient", wood + (japanese ? "のフェンス" : " Fence"));
+        add("block.tfaura.wood.log_fence.ancient", wood + (japanese ? "の丸太フェンス" : " Log Fence"));
+        add("block.tfaura.wood.fence_gate.ancient", wood + (japanese ? "のフェンスゲート" : " Fence Gate"));
+        add("block.tfaura.wood.leaves.ancient", wood + (japanese ? "の葉" : " Leaves"));
+        add("block.tfaura.wood.sapling.ancient", wood + (japanese ? "の苗木" : " Sapling"));
+        add("block.tfaura.wood.potted_sapling.ancient", (japanese ? "植木鉢入りの" : "Potted ") + wood + (japanese ? "の苗木" : " Sapling"));
+        add("item.tfaura.wood.lumber.ancient", wood + (japanese ? "の木材" : " Lumber"));
     }
 
     private static String englishMetalName(TFAuraMetal metal) {

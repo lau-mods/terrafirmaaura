@@ -1,6 +1,30 @@
 {
   "gameTests": [
     {
+      "acId": "AC-F001-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientwoodformsandassetsareregistered"
+    },
+    {
+      "acId": "AC-F001-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "woodprocessingandfellingmatchtfc"
+    },
+    {
+      "acId": "AC-F001-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientsaplinggrowsaftereighttfcdays"
+    },
+    {
+      "acId": "AC-F001-004",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "treeritualacceptseligiblesaplingsonly"
+    },
+    {
       "acId": "AC-F005-001",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
@@ -23,6 +47,30 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "naturesauraingotsstayindependent"
+    },
+    {
+      "acId": "AC-F007-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "altarconvertstfcmetalstotfauraingots"
+    },
+    {
+      "acId": "AC-F007-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "compressionanddecompressionroundtriptfaurametals"
+    },
+    {
+      "acId": "AC-F010-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "treeritualacceptseligiblesaplingsonly"
+    },
+    {
+      "acId": "AC-F010-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "altaracceptstfcconstructionmaterials"
     },
     {
       "acId": "AC-F003-001",
@@ -86,6 +134,10 @@
     }
   ],
   "e2e": [
+    {
+      "acId": "AC-F001-001",
+      "scenario": "tests/e2e/ancient-wood.mjs"
+    },
     {
       "acId": "AC-F005-002",
       "scenario": "tests/e2e/metal-display.mjs"

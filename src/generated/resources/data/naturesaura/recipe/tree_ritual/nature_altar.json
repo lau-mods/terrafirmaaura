@@ -1,0 +1,30 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "naturesaura:gold_leaf"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "naturesaura:token_joy"
+    }
+  ],
+  "output": {
+    "id": "naturesaura:nature_altar"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 500
+}

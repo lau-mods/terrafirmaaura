@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 135000,
+  "input": {
+    "tag": "c:storage_blocks/wrought_iron"
+  },
+  "output": {
+    "id": "naturesaura:infused_iron_block"
+  },
+  "time": 700
+}

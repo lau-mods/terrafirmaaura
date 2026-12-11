@@ -1,0 +1,30 @@
+{
+  "type": "naturesaura:tree_ritual",
+  "ingredients": [
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "naturesaura:sky_ingot"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "output": {
+    "components": {
+      "naturesaura:effect_powder_data": {
+        "effect": "naturesaura:plant_boost"
+      }
+    },
+    "count": 24,
+    "id": "naturesaura:effect_powder"
+  },
+  "sapling": {
+    "tag": "tfaura:tree_ritual_saplings"
+  },
+  "time": 400
+}

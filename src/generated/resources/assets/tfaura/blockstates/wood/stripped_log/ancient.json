@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "tfaura:wood/stripped_log/ancient_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "tfaura:wood/stripped_log/ancient"
+    },
+    "axis=z": {
+      "model": "tfaura:wood/stripped_log/ancient_horizontal",
+      "x": 90
+    }
+  }
+}

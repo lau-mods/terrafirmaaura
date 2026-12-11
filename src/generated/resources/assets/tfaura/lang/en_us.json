@@ -4,6 +4,19 @@
   "block.tfaura.plant.aura_mushroom": "Aura Mushroom",
   "block.tfaura.plant.crimson_aura_mushroom": "Crimson Aura Fungus",
   "block.tfaura.plant.warped_aura_mushroom": "Warped Aura Fungus",
+  "block.tfaura.wood.fence.ancient": "Ancient Fence",
+  "block.tfaura.wood.fence_gate.ancient": "Ancient Fence Gate",
+  "block.tfaura.wood.leaves.ancient": "Ancient Leaves",
+  "block.tfaura.wood.log.ancient": "Ancient Log",
+  "block.tfaura.wood.log_fence.ancient": "Ancient Log Fence",
+  "block.tfaura.wood.planks.ancient": "Ancient Planks",
+  "block.tfaura.wood.potted_sapling.ancient": "Potted Ancient Sapling",
+  "block.tfaura.wood.sapling.ancient": "Ancient Sapling",
+  "block.tfaura.wood.slab.ancient": "Ancient Slab",
+  "block.tfaura.wood.stairs.ancient": "Ancient Stairs",
+  "block.tfaura.wood.stripped_log.ancient": "Ancient Stripped Log",
+  "block.tfaura.wood.stripped_wood.ancient": "Ancient Stripped Wood",
+  "block.tfaura.wood.wood.ancient": "Ancient Wood",
   "fluid.tfc.metal.depth": "Molten Depth",
   "fluid.tfc.metal.infused_iron": "Molten Infused Iron",
   "fluid.tfc.metal.sky": "Molten Sky",
@@ -36,5 +49,6 @@
   "item.tfaura.metal.unfinished_boots.infused_iron": "Unfinished Infused Iron Boots",
   "item.tfaura.metal.unfinished_chestplate.infused_iron": "Unfinished Infused Iron Chestplate",
   "item.tfaura.metal.unfinished_greaves.infused_iron": "Unfinished Infused Iron Greaves",
-  "item.tfaura.metal.unfinished_helmet.infused_iron": "Unfinished Infused Iron Helmet"
+  "item.tfaura.metal.unfinished_helmet.infused_iron": "Unfinished Infused Iron Helmet",
+  "item.tfaura.wood.lumber.ancient": "Ancient Lumber"
 }
