@@ -12,6 +12,8 @@ public final class TFAuraTags {
     public static final class Blocks {
         public static final TagKey<Block> ABSORBER_FLOWERS = TagKey.create(Registries.BLOCK,
             TerraFirmaAura.id("absorber_flowers"));
+        public static final TagKey<Block> AURA_NATURE_EFFECTS = TagKey.create(Registries.BLOCK,
+            TerraFirmaAura.id("aura_nature_effects"));
 
         private Blocks() {
         }

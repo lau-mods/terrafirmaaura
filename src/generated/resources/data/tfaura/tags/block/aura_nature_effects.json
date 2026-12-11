@@ -1,0 +1,83 @@
+{
+  "values": [
+    {
+      "id": "#tfc:natural_regrowing_plants",
+      "required": false
+    },
+    {
+      "id": "#tfc:spreading_bushes",
+      "required": false
+    },
+    {
+      "id": "#tfc:spreading_bushes/living",
+      "required": false
+    },
+    {
+      "id": "#tfc:thorny_bushes",
+      "required": false
+    },
+    {
+      "id": "#tfc:fruit_tree_saplings",
+      "required": false
+    },
+    {
+      "id": "#tfc:bamboo_sapling",
+      "required": false
+    },
+    {
+      "id": "#tfc:grass",
+      "required": false
+    },
+    "#minecraft:saplings",
+    "#minecraft:flowers",
+    "#minecraft:small_flowers",
+    {
+      "id": "#beneath:plants",
+      "required": false
+    },
+    {
+      "id": "#beneath:saplings",
+      "required": false
+    },
+    {
+      "id": "#beneath:leaves",
+      "required": false
+    },
+    {
+      "id": "#arborfirmacraft:plants",
+      "required": false
+    },
+    {
+      "id": "#arborfirmacraft:saplings",
+      "required": false
+    },
+    {
+      "id": "#arborfirmacraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#arbor_firmacraft:plants",
+      "required": false
+    },
+    {
+      "id": "#arbor_firmacraft:saplings",
+      "required": false
+    },
+    {
+      "id": "#arbor_firmacraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#afc:plants",
+      "required": false
+    },
+    {
+      "id": "#afc:saplings",
+      "required": false
+    },
+    {
+      "id": "#afc:leaves",
+      "required": false
+    }
+  ]
+}

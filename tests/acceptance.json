@@ -151,6 +151,42 @@
       "name": "shootingmarkrewardstfcprojectiles"
     },
     {
+      "acId": "AC-F013-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostthresholdsandcosts"
+    },
+    {
+      "acId": "AC-F013-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostadvancestfcplants"
+    },
+    {
+      "acId": "AC-F013-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostgrassifiesandseparatestargets"
+    },
+    {
+      "acId": "AC-F014-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecaythresholdsandtargets"
+    },
+    {
+      "acId": "AC-F014-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecaywitherstfcplants"
+    },
+    {
+      "acId": "AC-F014-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecayconvertsleavesandkeepsnether"
+    },
+    {
       "acId": "AC-F015-001",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",

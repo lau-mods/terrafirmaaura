@@ -108,6 +108,18 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 - Swamp Homi は同じ `BOTANIST_PICKAXE_CONVERSIONS` の逆変換を使うため、Cobble/Bricks と Slab/Stairs/Wall の全状態が苔付きから通常へ戻り、成功1回につき NA 本来の5,000 Aura を生成する。`MOSSY_LOOSE` など未登録形状は変換しない。
 - Shooting Mark は `NaturesAuraAPI.PROJECTILE_GENERATIONS` に `TFCEntities.THROWN_JAVELIN`=30,000、`TFCEntities.GLOW_ARROW`=45,000 を追加する。NA 既存の投射物値は維持し、TFC Loose Rock は投射物 Entity ではないため追加せず、独自の無限生成経路も追加しない。
 - GameTest は `BotanistGameTest`（全 rock・全形状の苔化と状態保持、3×3/スニークの土壌変換と耐久、Hoe の25%と除外条件）と `AuraDeviceGameTest`（Absorber の対象花・非対象植物・共有 tag 非拡張、Homi の全形状逆変換と5,000 Aura、Javelin/Glow Arrow/NA 既存投射物）を実行する。表示要件のない AC のため E2E シナリオは追加しない。
+## F-013 TFC 植物のオーラ成長促進と F-014 植物の衰退
+
+- `tfaura:tfc_plant_boost` と `tfaura:tfc_plant_decay` を `TFAuraAuraEffects` で NA の `DRAIN_SPOT_EFFECTS` に登録し、Overworld の Aura type だけに適用する。効果色は boost が `0x7BE65A`、decay が `0x72624D`。
+- 強度は `intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000 以上。
+- boost は spotAura が正かつ半径30の差分250,000以上で、`ceil(abs(delta)/80,000/spotCount)`（最大160）回、距離 `clamp(abs(delta)/100,000,4,45)` で探索する。成功ごとに Tier 1/2/3 = 2,500/4,000/5,500 Aura を消費する。NA 本体の PlantBoost と同様、Effect Powder は表示を `INHIBITED` にする。
+- decay は spotAura が負かつ半径50の負差分の絶対値250,000以上で、`ceil(abs(delta)/90,000/spotCount)`（最大400）回、距離 `clamp(abs(delta)/70,000,4,85)` で探索する。
+- 対象は namespaces `tfc`、`tfaura`、`beneath`、`arborfirmacraft`、`arbor_firmacraft`、`afc` で、`#tfaura:aura_nature_effects`、`#minecraft:leaves`、`#minecraft:saplings`、`#minecraft:flowers`、`#minecraft:small_flowers`、TFC の natural regrowing plants、spreading/thorny bushes、fruit tree sapling、bamboo sapling、grass、seasonal/fruit tree leaves に一致するブロック。Golden Leaves と Decayed Leaves は常に対象外。タグは Datagen で生成し、Beneath/ArborFirmaCraft/AFC は optional tag とする。
+- NA 本体の `naturesaura:plant_boost` は TFC/TFAura 系 namespace の全ブロックを `PlantBoostEffect.EXCEPTIONS` に追加し、同一対象を処理しない。Overworld の `naturesaura:grass_die` は `NaturesAuraGrassDieWrapper` に差し替え、TFC/TFAura の葉・草・植物をスキップし、Vanilla と Nether の挙動を維持する。decay の `isActiveHere` は `displayType(player, spot, NAME, naturesaura:grass_die)` を使い、距離と Effect Powder の表示条件を boost と揃える。
+- boost は TFC 通常苗木の tick counter を `clamp(24,000*intensity,6,000,240,000)` 進め、`clamp(staged+tier,1,12)` 回 random tick する。果樹苗は同じ tick を TickingPlant へ加える。竹苗・汎用植物は staged random tick、草は staged+1 回。Dirt は Tier 2 以上で隣接 Grass と TFC propagation 条件を満たす場合だけ対応 Grass に変換する。作物は lastGrowthTick を `clamp(18,000*intensity,6,000,336,000)` 以上前にし、TFC growth tick 後に成長しなかった DefaultCrop へ `clamp(0.04*intensity,0.02,0.35)` を加え、growth/yield/age を揃える。staged は Tier 1/2/3 = 1/3/`6+floor(intensity*2)`。
+- decay は Tier 1 で作物 growth -0.015、苗木 counter reset。Tier 2 は作物 `clamp(0.05*intensity,0.03,0.12)` 減と枯死 `clamp(0.04*intensity,0.03,0.12)`、苗木消滅2%、草枯死3%、汎用非葉植物消滅2%。Tier 3 は作物 `clamp(0.12*intensity,0.08,0.35)` 減と枯死 `clamp(0.18*intensity,0.12,0.75)`、苗木消滅 `clamp(0.12*intensity,0.08,0.65)`、草枯死 `clamp(0.25*intensity,0.25,0.85)`、汎用非葉植物消滅 `clamp(0.1*intensity,0.08,0.55)`。葉は直接消さず `tfaura:wood/leaves/decayed` へ変換し、作物は TFC の dead crop へ変換して通常 loot を出さない。Calendar、土壌・気候条件、Nether 効果は変更しない。
+- GameTest は `PlantBoostGameTest`（境界・探索係数・距離上限・Powder 表示・消費量・苗木/果樹/竹/作物/草/Dirt・対象分離）と `PlantDecayGameTest`（境界・探索係数・対象外地形・作物/苗木/草/汎用植物・葉変換・Nether 分離）を実行する。
+
 ## F-015 TFC 動物の繁殖促進と敵対化
 
 - `naturesaura:animal` と `naturesaura:anger` の ID を維持し、FMLCommonSetupEvent の enqueueWork で `NaturesAuraAPI.DRAIN_SPOT_EFFECTS` の登録を NA 本体の初期化後に差し替える（`TFAuraAuraEffects`）。Mixin は使わない。
