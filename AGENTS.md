@@ -87,6 +87,16 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 - レシピ、item heat、モデル、lang は Datagen で生成し、テクスチャは旧版の9中間素材 PNG を `src/main/resources/assets/tfaura/textures/item/metal/` に配置する。
 - GameTest は `InfusedIronToolGameTest`（鍛造・組立・旧直接レシピ不在）、`InfusedIronArmorGameTest`（鍛造・溶接・装備枠・全装備効果）、`InfusedIronRecyclingGameTest`（heating 量・耐久比例・熱容量・資源増殖なし）を実行する。表示は `tests/e2e/infused-iron-equipment.mjs` で中間素材と完成品のスプライト、防具一式の装備表示を撮影する。
 
+## F-009 Botanist 装備と F-012 オーラ生成装置の TFC 対応
+
+- Botanist 装備は NA 本体の `naturesaura:infused_iron_pickaxe`、`infused_iron_shovel`、`infused_iron_hoe` を使用し、独自装備を登録しない。`AuraDeviceCompat` を `FMLCommonSetupEvent` の `enqueueWork` で実行し、NA の初期化後に互換データを追加する。
+- Botanist's Pickaxe は `NaturesAuraAPI.BOTANIST_PICKAXE_CONVERSIONS` に全 TFC rock の Cobble/Bricks と Slab/Stairs/Wall を登録する。`Block#getStateDefinition().getPossibleStates()` の全状態を `Block#withPropertiesOf` で対応付け、向き・形状・waterlogged 等の共通状態を保持する。Smooth、Cracked Bricks、Gravel、Loose、苔付き状態は登録しない。
+- Botanist's Shovel は `UseItemOnBlockEvent` の `ITEM_BEFORE_BLOCK` で TFC soil のみを扱う。`SoilBlockType.DIRT` の各 Variant を `GRASS`、`GRASS` を `GRASS_PATH` へ変換し、Variant を保持する。通常は3×3、スニークは1×1。上空が空気の地点のみ変換し、道化は下面を除外する。草地化は5、道化は変換数によらず1の耐久を消費し、Creative では消費しない。
+- Botanist's Hoe は `BlockDropsEvent` で、`naturesaura:infused_iron_hoe` による成熟した `TFCBlocks.CROPS` の破壊時のみ `level.random.nextInt(4) == 0` で `TFCItems.CROP_SEEDS` の同種 Seed を1個追加する。未成熟、Wild/Dead Crop、Double Crop の上段、Creative、通常工具は対象外とし、通常 loot は変更しない。
+- Herbivorous Absorber は専用 block tag `#tfaura:absorber_flowers` を使用する。tag には旧版の TFC 小型花リスト（Goldenrod、Rose、Allium、Anthurium、Blood Lily、Blue Ginger、Blue Orchid、Buttercup、Butterfly Milkweed、Black Orchid、Calendula、Cornflower、Dandelion、Desert Flame、Edelweiss、Field Horsetail、Grape Hyacinth、Heliconia、Heather、Houstonia、Nasturtium、Oxeye Daisy、Poppy、Pulsatilla、Silver Spurflower、Snapdragon 4色、Trillium、Tropical Milkweed、Tulip 4色、Yellow Saxifrage）と `tfaura:plant/aura_bloom`、`aura_mushroom`、`crimson_aura_mushroom`、`warped_aura_mushroom` を入れる。`BlockEntityFlowerGeneratorMixin` は Absorber の `tick` 内の `BlockState#is(TagKey)` 呼び出しだけを tag 判定へ置換し、`#minecraft:small_flowers` や Offering Table の判定は変更しない。TFC 自身が TFC 花を `#minecraft:small_flowers` に追加する挙動はそのまま利用する。
+- Swamp Homi は同じ `BOTANIST_PICKAXE_CONVERSIONS` の逆変換を使うため、Cobble/Bricks と Slab/Stairs/Wall の全状態が苔付きから通常へ戻り、成功1回につき NA 本来の5,000 Aura を生成する。`MOSSY_LOOSE` など未登録形状は変換しない。
+- Shooting Mark は `NaturesAuraAPI.PROJECTILE_GENERATIONS` に `TFCEntities.THROWN_JAVELIN`=30,000、`TFCEntities.GLOW_ARROW`=45,000 を追加する。NA 既存の投射物値は維持し、TFC Loose Rock は投射物 Entity ではないため追加せず、独自の無限生成経路も追加しない。
+- GameTest は `BotanistGameTest`（全 rock・全形状の苔化と状態保持、3×3/スニークの土壌変換と耐久、Hoe の25%と除外条件）と `AuraDeviceGameTest`（Absorber の対象花・非対象植物・共有 tag 非拡張、Homi の全形状逆変換と5,000 Aura、Javelin/Glow Arrow/NA 既存投射物）を実行する。表示要件のない AC のため E2E シナリオは追加しない。
 ## F-015 TFC 動物の繁殖促進と敵対化
 
 - `naturesaura:animal` と `naturesaura:anger` の ID を維持し、FMLCommonSetupEvent の enqueueWork で `NaturesAuraAPI.DRAIN_SPOT_EFFECTS` の登録を NA 本体の初期化後に差し替える（`TFAuraAuraEffects`）。Mixin は使わない。

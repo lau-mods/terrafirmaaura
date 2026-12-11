@@ -115,6 +115,42 @@
       "name": "equipmentheatingusesmetalanddurability"
     },
     {
+      "acId": "AC-F009-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "mossyrocksconvertandkeepsharedstate"
+    },
+    {
+      "acId": "AC-F009-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "shovelgrassifiesandpavestfcsoil"
+    },
+    {
+      "acId": "AC-F009-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "hoeaddscropseedonlyunderrules"
+    },
+    {
+      "acId": "AC-F012-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "absorberconsumesdedicatedflowers"
+    },
+    {
+      "acId": "AC-F012-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "swamphomirevertsmossyrocks"
+    },
+    {
+      "acId": "AC-F012-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "shootingmarkrewardstfcprojectiles"
+    },
+    {
       "acId": "AC-F015-001",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",

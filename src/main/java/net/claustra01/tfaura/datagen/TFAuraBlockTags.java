@@ -1,8 +1,13 @@
 package net.claustra01.tfaura.datagen;
 
 import net.claustra01.tfaura.TerraFirmaAura;
+import net.claustra01.tfaura.plant.AuraPlant;
+import net.claustra01.tfaura.registry.TFAuraBlocks;
+import net.claustra01.tfaura.registry.TFAuraTags;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.claustra01.tfaura.wood.WoodTags;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.plant.Plant;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -12,6 +17,17 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import java.util.concurrent.CompletableFuture;
 
 public class TFAuraBlockTags extends BlockTagsProvider {
+    private static final Plant[] TFC_ABSORBER_FLOWERS = {
+        Plant.GOLDENROD, Plant.ROSE, Plant.ALLIUM, Plant.ANTHURIUM, Plant.BLOOD_LILY, Plant.BLUE_GINGER,
+        Plant.BLUE_ORCHID, Plant.BUTTERCUP, Plant.BUTTERFLY_MILKWEED, Plant.BLACK_ORCHID, Plant.CALENDULA,
+        Plant.CORNFLOWER, Plant.DANDELION, Plant.DESERT_FLAME, Plant.EDELWEISS, Plant.FIELD_HORSETAIL,
+        Plant.GRAPE_HYACINTH, Plant.HELICONIA, Plant.HEATHER, Plant.HOUSTONIA, Plant.NASTURTIUM,
+        Plant.OXEYE_DAISY, Plant.POPPY, Plant.PULSATILLA, Plant.SILVER_SPURFLOWER, Plant.SNAPDRAGON_PINK,
+        Plant.SNAPDRAGON_RED, Plant.SNAPDRAGON_WHITE, Plant.SNAPDRAGON_YELLOW, Plant.TRILLIUM,
+        Plant.TROPICAL_MILKWEED, Plant.TULIP_ORANGE, Plant.TULIP_RED, Plant.TULIP_PINK, Plant.TULIP_WHITE,
+        Plant.YELLOW_SAXIFRAGE
+    };
+
     public TFAuraBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                            ExistingFileHelper existingFileHelper) {
         super(output, lookup, TerraFirmaAura.MOD_ID, existingFileHelper);
@@ -60,6 +76,17 @@ public class TFAuraBlockTags extends BlockTagsProvider {
             TFAuraWoodBlocks.ANCIENT_FENCE.get(),
             TFAuraWoodBlocks.ANCIENT_LOG_FENCE.get(),
             TFAuraWoodBlocks.ANCIENT_FENCE_GATE.get()
+        );
+
+        final var flowers = tag(TFAuraTags.Blocks.ABSORBER_FLOWERS);
+        for (Plant plant : TFC_ABSORBER_FLOWERS) {
+            flowers.add(TFCBlocks.PLANTS.get(plant).get());
+        }
+        flowers.add(
+            TFAuraBlocks.plant(AuraPlant.AURA_BLOOM).get(),
+            TFAuraBlocks.plant(AuraPlant.AURA_MUSHROOM).get(),
+            TFAuraBlocks.plant(AuraPlant.CRIMSON_AURA_MUSHROOM).get(),
+            TFAuraBlocks.plant(AuraPlant.WARPED_AURA_MUSHROOM).get()
         );
     }
 }

@@ -1,0 +1,19 @@
+package net.claustra01.tfaura.registry;
+
+import net.claustra01.tfaura.TerraFirmaAura;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+
+public final class TFAuraTags {
+    private TFAuraTags() {
+    }
+
+    public static final class Blocks {
+        public static final TagKey<Block> ABSORBER_FLOWERS = TagKey.create(Registries.BLOCK,
+            TerraFirmaAura.id("absorber_flowers"));
+
+        private Blocks() {
+        }
+    }
+}

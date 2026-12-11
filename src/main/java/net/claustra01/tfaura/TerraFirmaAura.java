@@ -1,5 +1,6 @@
 package net.claustra01.tfaura;
 
+import net.claustra01.tfaura.compat.aura.AuraDeviceCompat;
 import net.claustra01.tfaura.registry.ModWoods;
 import net.claustra01.tfaura.registry.TFAuraAuraEffects;
 import net.claustra01.tfaura.registry.TFAuraBlockEntities;
@@ -37,11 +38,11 @@ public final class TerraFirmaAura {
         TFAuraFluids.FLUIDS.register(modEventBus);
         TFAuraFluids.BLOCKS.register(modEventBus);
 
-        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(TerraFirmaAura::commonSetup);
         installGameTestReporter();
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
+    private static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             for (ModWoods wood : ModWoods.VALUES) {
                 BlockSetType.register(wood.getBlockSet());
@@ -51,6 +52,7 @@ public final class TerraFirmaAura {
             final FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
             pot.addPlant(TFAuraWoodBlocks.ANCIENT_SAPLING.getId(), TFAuraWoodBlocks.POTTED_ANCIENT_SAPLING);
 
+            AuraDeviceCompat.register();
             TFAuraAuraEffects.register();
         });
     }

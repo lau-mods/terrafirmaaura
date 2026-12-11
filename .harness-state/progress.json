@@ -2,146 +2,22 @@
   "status": "running",
   "active": [
     {
-      "id": "M06",
-      "phase": "code_review",
-      "baseCommit": "6db416d9774ba16e83790ef27538d4bd1d3219d0",
+      "id": "M04",
+      "phase": "implementation",
+      "baseCommit": "d8dff1b651d4e176ad3f11af3b4513454710915b",
       "failures": {
         "build": 0,
         "gametest": 0,
         "e2e": 0
       },
       "recoveries": 0,
-      "codeReview": {
-        "kind": "code",
-        "issues": [
-          {
-            "target": "src/main/java/net/claustra01/tfaura/gametest/BotanistGameTest.java:94-99,251-260",
-            "acId": "AC-F009-001",
-            "problem": "The pickaxe conversion helper uses NaturesAuraAPI.BOTANIST_PICKAXE_CONVERSIONS as the expected value, so the test only proves that the pickaxe returns whatever the map contains. For slabs, stairs, and walls it never compares against the known mossy block or verifies that TYPE, FACING, HALF, SHAPE, wall connection, and WATERLOGGED values are retained. The unsupported checks only cover Smooth and Cracked Bricks, not Gravel, Loose, or a mossy state.",
-            "reason": "AC-F009-001 requires the correct mossy form and preserved shared BlockState, and the GameTest must assert that expected result independently. With the current oracle, a wrong destination block or a conversion that drops shared properties would still pass, and an accidental registration of Gravel, Loose, or mossy blocks would not be detected.",
-            "fix": "Pass the known mossy block (or its expected state) into assertPickaxeConversion, compute the expected state from the mossy block with the clean state's shared properties, and assert both the actual state and the map value against it. Also add negative checks for Gravel, Loose, and mossy states.",
-            "id": "CR-001",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: The pickaxe helper now receives the known mossy block, derives the expected state with `withPropertiesOf`, and asserts both the real conversion and the registered map value against it. The test also checks Gravel, Loose, Mossy Cobble and Mossy Bricks as unregistered and unchanged.",
-                "at": "2026-12-11T18:36:56.312Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "assertPickaxeConversion now takes the known mossy block, derives the expected state via mossyBlock.withPropertiesOf(cleanState), and asserts both the registered map entry and the actual conversion against it. Negative checks now cover Smooth, Cracked Bricks, Gravel, Loose, Mossy Cobble, and Mossy Bricks, including unchanged block and zero durability.",
-                "at": "2026-12-11T18:41:31.598Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "BotanistGameTest.assertPickaxeConversion still takes the explicitly known mossy block, derives the expected state with mossyBlock.withPropertiesOf(cleanState), and asserts both the registered map value and the actual converted state against it. Slab/stairs/wall cases set TYPE, FACING, HALF, SHAPE, wall connections, and WATERLOGGED, and the negative list covers Smooth, Cracked Bricks, Gravel, Loose, Mossy Cobble, and Mossy Bricks with unchanged-block and zero-durability assertions.",
-                "at": "2026-12-11T18:45:41.697Z"
-              }
-            ]
-          },
-          {
-            "target": "src/main/java/net/claustra01/tfaura/gametest/BotanistGameTest.java:112-176",
-            "acId": "AC-F009-002",
-            "problem": "The shovel test fills the entire 3x3 area with one convertible soil type and tests blocked/unsupported blocks only outside or after that area setup. It does not prepare the AC's mixed 3x3 area containing eligible and ineligible positions, and it does not test the bottom-face paving exclusion or Creative durability behavior.",
-            "reason": "Without a mixed area, a regression that converts non-soil or covered blocks inside the 3x3 would still pass. The bottom-face exclusion and no-durability-in-Creative behavior are also specified in the target behavior but are never exercised.",
-            "fix": "Build one 3x3 area mixing dirt/grass variants with stone and covered soil, use the shovel normally and while sneaking, and assert that only eligible positions change and variants are retained. Add a Direction.DOWN paving attempt and a Creative player case asserting no paving and no durability loss.",
-            "id": "CR-002",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: The shovel test now builds mixed 3x3 areas containing eligible dirt/grass, different variants, stone and covered soil, executes normal and sneaking conversions, and verifies only eligible positions change while variants are retained. It also tests a `Direction.DOWN` paving attempt and Creative use without durability loss.",
-                "at": "2026-12-11T18:36:56.312Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The shovel test now prepares mixed 3x3 dirt and grass areas containing eligible and ineligible positions (other variants, stone, covered soil), verifies only eligible positions change while variants are retained, and adds sneak 1x1 checks, a Direction.DOWN paving exclusion check, and a Creative use check with no durability loss.",
-                "at": "2026-12-11T18:41:31.598Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The shovel test still builds mixed 3x3 dirt and grass areas containing eligible positions, other variants, stone, and covered soil, then asserts only eligible positions change and variants are retained. It also checks sneak 1x1 behavior, a Direction.DOWN paving attempt with no change/durability, and a Creative use case with no durability loss.",
-                "at": "2026-12-11T18:45:41.697Z"
-              }
-            ]
-          },
-          {
-            "target": "src/main/java/net/claustra01/tfaura/mixin/BlockEntityFlowerGeneratorMixin.java:18-21",
-            "acId": "AC-F012-001",
-            "problem": "The @Redirect matches every BlockState.is(TagKey) call in BlockEntityFlowerGenerator.tick and ignores the tag argument, so the dedicated absorber tag is OR-ed into every tag check in that method, not just the small-flower check.",
-            "reason": "The target behavior requires widening only the Herbivorous Absorber's flower test while leaving other tag semantics untouched. If the Absorber's tick performs another tag check, that check would incorrectly accept the dedicated absorber tag, changing unrelated behavior.",
-            "fix": "Guard the redirect with the flower tag, for example return state.is(tag) || (tag == BlockTags.SMALL_FLOWERS && state.is(TFAuraTags.Blocks.ABSORBER_FLOWERS)); adjust the tag comparison to the actual flower tag used by NA.",
-            "id": "CR-003",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: The redirect now applies the dedicated tag only when the original tag is `BlockTags.SMALL_FLOWERS`; any other tag check in Absorber tick retains its original semantics.",
-                "at": "2026-12-11T18:36:56.312Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The redirect now only widens checks whose tag is BlockTags.SMALL_FLOWERS, so other BlockState.is(TagKey) calls in Absorber tick keep their original semantics. This is the tag Nature's Aura uses for Absorber flowers.",
-                "at": "2026-12-11T18:41:31.598Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The BlockEntityFlowerGenerator redirect still guards the dedicated absorber tag behind tag == BlockTags.SMALL_FLOWERS, so other BlockState.is(TagKey) checks in tick retain their original semantics.",
-                "at": "2026-12-11T18:45:41.697Z"
-              }
-            ]
-          },
-          {
-            "target": "src/main/java/net/claustra01/tfaura/compat/aura/AuraDeviceCompat.java:66-68",
-            "acId": null,
-            "problem": "The registration rejects a clean state when the destination mossy state already appears as a map value. This containsValue scan is unnecessary, can silently skip a valid clean-to-mossy mapping if the destination was registered from another source, and validates a state the game does not produce with the TFC pair data.",
-            "reason": "The requirement only needs existing combinations to be registered without overwriting an existing clean-state key. The containsValue check adds unrelated behavior and O(n) work for every state.",
-            "fix": "Use putIfAbsent(cleanState, mossyState) or check only containsKey(cleanState), and remove the containsValue condition.",
-            "id": "CR-004",
-            "status": "resolved",
-            "history": [
-              {
-                "status": "open",
-                "by": "codex",
-                "note": "fixed: The registration now checks only whether the clean state is already a key, removing the unnecessary `containsValue` scan and its silent-skip behavior.",
-                "at": "2026-12-11T18:36:56.312Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "The registration condition now checks only containsKey(cleanState) and no longer performs the containsValue(mossyState) scan, so existing clean-state keys are preserved without the extra silent-skip behavior.",
-                "at": "2026-12-11T18:41:31.598Z"
-              },
-              {
-                "status": "resolved",
-                "by": "claude",
-                "note": "AuraDeviceCompat.registerMossConversion still checks only containsKey(cleanState) before put; the containsValue(mossyState) scan has been removed.",
-                "at": "2026-12-11T18:45:41.697Z"
-              }
-            ]
-          }
-        ]
-      },
-      "codeReviewTree": "848e8f3c6038c1238a845a88c545658b77671b2e",
+      "codeReview": null,
+      "codeReviewTree": null,
       "e2eReview": null,
       "failure": null,
       "conflicts": [],
-      "reviewConflicts": [
-        "AGENTS.md",
-        "src/main/java/net/claustra01/tfaura/TerraFirmaAura.java",
-        "tests/acceptance.json"
-      ],
-      "session": "ses_d99cf81c5ffeUKqER8EpsdYaoG"
+      "reviewConflicts": [],
+      "session": null
     }
   ],
   "completed": [
@@ -149,8 +25,9 @@
     "M05",
     "M03",
     "M08",
-    "M02"
+    "M02",
+    "M06"
   ],
-  "lastCheckpoint": "6db416d9774ba16e83790ef27538d4bd1d3219d0",
+  "lastCheckpoint": "d8dff1b651d4e176ad3f11af3b4513454710915b",
   "fatal": null
 }
