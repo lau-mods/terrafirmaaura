@@ -1,0 +1,234 @@
+{
+  "milestones": [
+    {
+      "id": "M01",
+      "features": [
+        "F-005",
+        "F-006"
+      ],
+      "dependsOn": [],
+      "approach": "Global Requirements に従い、examplemod のサンプル実装を撤去して tfaura 0.1.0 の新規 NeoForge ワークスペースを構築する。開始時点で 1.21.1 対応の NeoForge、TFC、NA、Patchouli の最新安定版を公式配布元で確認し、Gradle 設定、依存解決、Mod metadata を同一バージョンに固定する。net.claustra01.tfaura の Mod クラス、DeferredRegister、Datagen、GameTest/E2E の基盤を用意する。F-005 は TFC の metal/heat データ形式と RegistryMetal 相当の仕組みに 4 金属を組み込み、20 アイテムと tfc:metal/<metal>・tfc:metal/flowing_<metal> の Fluid を登録する。F-006 は各フォームの heating、インゴットから rod、double_ingot から sheet、ingot/sheet の溶接を tfaura 名前空間のレシピで追加し、TFC タグへ接続する。Sky/Depth の NA 本体レシピは変更しない。TFC 固定参照パスに合うインゴット積み、金属色の Fluid、モデル、テクスチャ、lang を用意し、登録・加熱・鍛造・溶接の GameTest とクライアント表示の E2E を追加する。",
+      "scope": [
+        "gradle.properties, build.gradle, settings.gradle, gradle/wrapper/, .github/workflows/build.yml",
+        "src/main/templates/META-INF/neoforge.mods.toml, src/main/resources/META-INF/",
+        "src/main/java/net/claustra01/tfaura/TerraFirmaAura.java, TFAuraClient.java, registry/, metal/, datagen/, gametest/",
+        "src/main/resources/assets/tfaura/, data/tfaura/, data/tfc/, data/minecraft/tags/",
+        "src/generated/resources/",
+        "tests/acceptance.json, tests/e2e/",
+        "README.md, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M02",
+      "features": [
+        "F-001",
+        "F-007",
+        "F-010"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "approach": "F-001 は TFC の RegistryWood と木材 factory を利用し、Log、Stripped Log、Wood、Stripped Wood、Planks、Lumber、Stairs、Slab、Fence、Log Fence、Fence Gate、Leaves、Sapling、Potted Sapling の14形態を tfaura:wood/<type>/ancient に登録する。非針葉樹、TERRACOTTA_GREEN、COLOR_GREEN、autumn index 3、苗木の成長待ち8 TFC日、支持距離10を設定し、旧 tfaura:tree/ancient を基に branch_direction=down の成長木を定義する。自然生成 feature は追加せず、斧・鋸・一括伐採・フェンス接続・植木鉢・葉支持・loot・モデル・翻訳を TFC と同形にする。NA の Ancient Wood 6 クラフトだけを無効化し、Ancient Wood 固有の対象レシピ入力は TFAura 材へ置換する。一般素材の一括置換は F-011 の担当として切り分ける。F-010 は #tfaura:tree_ritual_saplings に TFC の通常1本植え苗木と Ancient Sapling を入れ、果樹・竹・2x2 成長前提を除外して NA の Tree Ritual を接続する。Natural Altar の構造タグを TFC Planks、通常 Rock Bricks、Chiseled Rock、Ancient Planks、存在する場合の ArborFirmaCraft 系木材へ限定拡張し、NA の Aura、処理時間、触媒、構造判定は維持する。F-007 は同じ祭壇データ作業の中で、Wrought Iron から Infused Iron を15,000 Aura・80 ticks、Gold から Tainted Gold を3,000 Aura・300 ticksで生成する altar recipe を同名上書きし、対象内レシピの入出力を TFAura インゴットへ置換する。NA 金属ブロック ID を維持した9:1圧縮・1:9展開を追加し、Offering Table 以降と Sky/Depth には触れない。F-016 の最終監査に備えて変更 ID と根拠を記録する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/wood/, block/, registry/ModWoods.java, worldgen/tree/, ritual/, altar/, recipe/, gametest/",
+        "src/main/resources/assets/tfaura/ (blockstates, models, textures, lang)",
+        "src/main/resources/data/tfaura/ (tags, recipes, loot, worldgen/structure, potted sapling)",
+        "src/main/resources/data/tfc/tags/ (wood, lumber, fence, leaves など)",
+        "src/main/resources/data/naturesaura/recipe/ (tree_ritual, altar, Ancient Wood 6種の無効化・対象上書き)",
+        "src/main/resources/data/minecraft/tags/",
+        "src/generated/resources/, tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M03",
+      "features": [
+        "F-003"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "approach": "5植物を Block と BlockItem として tfaura:plant/<name> に登録する。Aura Bloom と Aura Mushroom は TFC の BUSH_PLANTABLE_ON、Aura Cactus は DRY_PLANT_PLANTABLE_ON に従い、Crimson Aura Mushroom と Warped Aura Mushroom は対応 Nylium のみを設置・生成地とする。参照リビジョンの形状、採取 loot、光量、描画を移植し、植物ごとの独立した item sprite を用意する。Overworld 3種は in_square、WORLD_SURFACE_WG、TFC climate filter、min/max elevation -64/320、rain_variance_absolute=false を使い、表の温度・地下水量・降水変動・森林度と rarity を設定した configured/placed feature を作成して #tfc:feature/land_plants に接続する。Nether 2種は NA の同種 feature と biome modifier を必要範囲だけ置換し、1/10 の生成確率、3〜8回の試行、水平±5、上下64の探索、Nylium 限定を維持する。自然生成個体を識別する保存フラグ付き BlockEntity または保存データを追加し、最初の server tick にのみ周囲へ150,000 Auraを供給する。手置き、回収・再設置、チャンク再読込、隣接更新では再供給しない。NA 同種植物の二重生成を除去し、他の地形・鉱脈 feature は変更しない。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/plant/, block/, blockentity/, registry/, worldgen/, gametest/",
+        "src/main/resources/assets/tfaura/ (blockstates, models, textures, lang)",
+        "src/main/resources/data/tfaura/ (worldgen/configured_feature, placed_feature, biome_modifier, tags, loot)",
+        "src/main/resources/data/naturesaura/ (同種 feature/biome modifier の必要置換)",
+        "src/main/resources/data/tfc/tags/ (land_plants, plantable_on)",
+        "src/generated/resources/, tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M04",
+      "features": [
+        "F-002"
+      ],
+      "dependsOn": [
+        "M02"
+      ],
+      "approach": "Ancient Leaves に専用 BlockEntity と NA の Aura Capability を実装し、NaturalAuraContainer(TYPE_OVERWORLD, 2000, 500) 相当、オーラ色13522057、NBT 保存とクライアント同期、枯渇時のみ Decayed Leaves への変換を持たせる。初期残量は新規設置時だけ生成し、保存・再読込で復元・再生成しない。TFC の支持距離10、fluidlogging、移動減速、採取条件、原木支持喪失による decay を維持し、Twig と Fallen Leaves は生成しない。Golden Leaves は naturesaura:gold_fiber の使用で対象葉を stage 0〜3 に変換し、stage 2以降の隣接伝播、stage 3の金色粒子、75%の gold_leaf loot を実装する。変換対象は TFC の季節葉・果樹葉、TFAura の対象葉、#tfaura:golden_leaves_convertible、任意導入時の ArborFirmaCraft/Beneath 系適格葉とし、自身と Decayed Leaves は除外する。Golden/Decayed Leaves の Block、BlockItem、blockstate、モデル、loot、粒子を用意し、Decayed Leaves は random tick で空気へ変化して資源を出さない。表示・透明部分・粒子の E2E と Aura 保存・変換・枯死の GameTest を追加する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/leaves/, block/, blockentity/, aura/, event/, registry/, gametest/",
+        "src/main/resources/assets/tfaura/ (blockstates, models, textures, particles, lang)",
+        "src/main/resources/data/tfaura/tags/block/golden_leaves_convertible.json, data/tfaura/loot/, data/tfaura/recipe/ (必要時)",
+        "src/main/resources/data/tfc/tags/ (leaves, support, tool requirements)",
+        "src/main/resources/data/naturesaura/ (gold_fiber 接続に必要なタグのみ)",
+        "src/generated/resources/, tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M05",
+      "features": [
+        "F-008"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "approach": "Infused Iron の中間素材として Pickaxe Head、Axe Head、Shovel Head、Hoe Head、Sword Blade、Unfinished Helmet、Unfinished Chestplate、Unfinished Greaves、Unfinished Boots の9種を tfaura:metal/<form>/infused_iron に登録する。完成品は NA 本体の Infused Iron 工具5種と防具4種をそのまま使用し、独自完成品は追加しない。TFC 金床の Tier 3 と hit_last、hit_second_last、hit_third_last による中間素材の鍛造、木製 rod による工具組立、Sheet との溶接による防具完成を旧版の数量・温度・条件で追加する。旧作業台の直接クラフト経路は無効化または置換し、鍛造ボーナスを完成品へ引き継ぐ。中間素材には実際の金属投入量に応じた heating を付け、完成品は use_durability 相当で残存耐久値に比例した回収量にする。Sky/Depth の工具・防具レシピは一切変更しない。F-008 の旧直接レシピ無効化は infused iron 装備専用ファイルに限定し、M02 の祭壇・古代木レシピとファイルを分ける。モデル、lang、鍛造・溶接・加熱回収の GameTest と表示 E2E を追加する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/item/, metal/, recipe/, event/, registry/, gametest/",
+        "src/main/resources/data/tfaura/recipe/ (anvil, welding, heating, crafting disable)",
+        "src/main/resources/data/tfc/ (heating/heat data, tags)",
+        "src/main/resources/data/naturesaura/recipe/ (infused iron 装備の旧直接レシピ無効化)",
+        "src/main/resources/assets/tfaura/ (models, textures, lang)",
+        "src/generated/resources/, tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M06",
+      "features": [
+        "F-009",
+        "F-012"
+      ],
+      "dependsOn": [
+        "M01",
+        "M03"
+      ],
+      "approach": "TFC の全 rock について Cobble/Bricks と Slab/Stairs/Wall の clean から mossy への対応表を実データから構築し、存在する組合せだけを登録する。向き、形状、waterlogged 等の共有 BlockState を保持する。F-009 の Botanist's Pickaxe はこの表で苔化し、Botanist's Shovel は TFC soil variant を保持して Dirt から Grass、Grass から Grass Path へ変換する。通常3x3、スニーク1x1、草地化の耐久5、道化の耐久1を実装する。Botanist's Hoe は成熟した TFC 栽培作物の破壊時のみ25%で同種 Seed を追加し、未成熟、Wild/Dead Crop、Double Crop 上部、Creative 破壊を除外する。F-012 は同じ対応表を Swamp Homi の逆変換に使い、成功1回につき5,000 Aura を生成する。Herbivorous Absorber には Offering Table と共有しない専用花タグ・判定を追加し、NA 本来の花、TFC 小型花、適格な TFAura 植物だけを対象にする。Shooting Mark に TFC Thrown Javelin=30,000、Glow Arrow=45,000 Aura を追加し、NA 既存投射物は維持、TFC Loose Rock は対象外、独自の無限生成経路は追加しない。イベント駆動で NA 装備・装置本体を変更せず、固定乱数を含む GameTest と必要な E2E を追加する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/compat/botanist/, compat/aura/, event/, registry/, gametest/",
+        "src/main/resources/data/tfaura/tags/ (Absorber 専用花、対象植物)",
+        "src/main/resources/data/tfc/tags/ (rock, soil, crop 参照)",
+        "src/main/resources/data/naturesaura/ (device 接続タグのみ)",
+        "tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M07",
+      "features": [
+        "F-013",
+        "F-014"
+      ],
+      "dependsOn": [
+        "M01",
+        "M02",
+        "M03",
+        "M04"
+      ],
+      "approach": "NA の drain spot effect として tfaura:tfc_plant_boost と tfaura:tfc_plant_decay を登録し、TFC/TFAura の苗木、果樹苗、竹苗、栽培作物、草、葉、小型花、再生植物を種別・タグで判定する共通分類と、#tfaura:aura_nature_effects による拡張を実装する。Golden Leaves と Decayed Leaves は除外し、NA 本体効果と同一対象を二重処理しない。F-013 は spotAura が正、半径30の周辺差分250,000以上、Effect Powder 有効時のみ発動し、Tier 1/2/3 の250,000/600,000/1,000,000境界、intensity=clamp(abs(delta)/1,000,000,0.25,2.0)、探索回数 ceil(abs(delta)/80,000/spotCount) 最大160、探索距離 clamp(abs(delta)/100,000,4,45) を適用する。苗木 counter、果樹・竹の random tick、作物の最終成長時刻・growth/yield/age、草の spread を表どおり処理し、成功時は Tier ごとに2,500/4,000/5,500 Aura を消費する。F-014 は spotAura が負、半径50の負差分の絶対値250,000以上で発動し、探索回数 ceil(abs(delta)/90,000/spotCount) 最大400、探索距離 clamp(abs(delta)/70,000,4,85)、Tier 別の growth 減少・枯死・消滅確率を旧 TFAuraTFCPlantDecayEffect と TFAuraTFCPlantEffect から移植する。葉は Decayed Leaves 経由、作物は Dead Crop へ変換し、通常採取 loot を出さない。Calendar 全体や土壌・気候条件は変更せず、Nether 向け追加処理も行わない。境界値と固定シードの GameTest を追加する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/aura/effect/, plant/, crop/, registry/, gametest/",
+        "src/main/resources/data/tfaura/tags/ (aura_nature_effects, 対象分類)",
+        "src/main/resources/data/naturesaura/ (effect 登録用接続)",
+        "docs/aura_content.md, AGENTS.md",
+        "tests/acceptance.json, tests/e2e/"
+      ]
+    },
+    {
+      "id": "M08",
+      "features": [
+        "F-015"
+      ],
+      "dependsOn": [
+        "M01"
+      ],
+      "approach": "NA の naturesaura:animal と naturesaura:anger の ID を維持しつつ、旧版の TFAuraTFCAngerEffect と同等の TFC 家畜・野生動物向け効果へ差し替える。Increase of Fertility は正の spot、半径30の delta 1,500,000以上、Effect Powder 有効時のみ動作し、200 game ticks 間隔、chance=ceil(abs(delta)/500,000/spotCount) 最大50、探索半径 clamp(abs(delta)/150,000,5,35) を適用する。Animal かつ TFCAnimalProperties を持ち、TFC 本体の ready/mate 条件（成体、親密度0.3以上、空腹でない、未受精、交配間隔、同種・異性）を満たすペアだけに、メスの妊娠・遺伝情報または卵生家畜の受精を成立させ、オスの最終交配時刻を更新する。成功1回につき3,500 Aura を消費し、成長・妊娠・孵化期間は変更しない。Inexplicable Anger は NA 本来の NeutralMob 対象を維持し、TFC 家畜・野生動物・捕食動物へ拡張する。捕食動物は Brain の攻撃対象と戦闘 Activity に状態を伝達し、他の AI へ恒久的な変更を加えない。野生動物の自然繁殖や新規 Nether Mob 対応は追加しない。イベント/API と必要最小限の Mixin/accessor で実装し、固定条件の GameTest を追加する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/aura/effect/animal/, compat/tfc/animal/, mixin/, registry/, gametest/",
+        "src/main/resources/data/naturesaura/ (naturesaura:animal/anger の差し替え・接続)",
+        "src/main/resources/tfaura.mixins.json, src/main/templates/META-INF/neoforge.mods.toml (Mixin 登録時)",
+        "docs/aura_content.md, AGENTS.md",
+        "tests/acceptance.json, tests/e2e/"
+      ]
+    },
+    {
+      "id": "M09",
+      "features": [
+        "F-004",
+        "F-011",
+        "F-016"
+      ],
+      "dependsOn": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08"
+      ],
+      "approach": "F-016 を先頭に、解決済み NA 41.10 の全 recipe ID を REPLACE、DISABLE、KEEP、OUT_OF_SCOPE に分類し、Offering Table 自身と全 offering recipe、Sky/Depth の生成・圧縮・展開・装備、FE 発電、後続装置への直接・間接依存を追跡して docs/recipe-scope.md に根拠を記録する。既存の F-001、F-007、F-008 のレシピ変更を分類と突合し、KEEP/OUT_OF_SCOPE の同名上書きを置かず、同一内容の再収録や重複 ID を作らない。DISABLE 対象の oak_generator、animal_generator、animal_spawner 系、furnace_heater、blast_furnace_booster、snow_creator、weather_changer、ore_spawn_powder は neoforge:false で無効化し、完成品を持つ装置には [Disabled] tooltip を付けるがレジストリからは削除しない。Mineral Amassing は入手レシピのみ無効化し、Powder のランタイム制限は追加しない。F-011 は分類表に従い、Gold Leaf 1個を TFC Quern で Gold Powder 2個にするレシピ、旧 Natural Altar 経路の無効化、NA gold_fiber と #tfaura:tfc_stone_bricks による Gold Brick、TFC 相当素材・タグへの置換、#tfc:lumber、Ancient Lumber、#minecraft:wooden_buttons の利用を実装する。タグには TFC の通常 Rock Bricks のみを含め、Cracked/Mossy/Chiseled、Vanilla Bricks、Fire Bricks を除外する。F-004 は Brilliant Grass と独自 Fiber の登録・生成・資産・レシピ・翻訳が存在しないことを確認し、外部データパックが出力する NA gold_fiber で Golden Leaves 変換と Gold Brick が動作し、TFAura 側の取得制限や競合上書きがないことを検証する。Overdims と KubeJS への依存・API 使用は追加せず、F-005/F-006 の金属素材だけを明示的な例外として扱う。",
+      "scope": [
+        "docs/recipe-scope.md, docs/item_size.md",
+        "src/main/resources/data/naturesaura/recipe/ (DISABLE/REPLACE の同名上書きのみ)",
+        "src/main/resources/data/tfaura/recipe/ (Gold Powder, Gold Brick, 材料互換, 初期素材)",
+        "src/main/resources/data/tfaura/tags/, data/tfc/tags/, data/minecraft/tags/",
+        "src/main/java/net/claustra01/tfaura/recipe/, client/tooltip/, gametest/",
+        "src/main/resources/assets/tfaura/lang/ (Disabled tooltip, F-004 検査用)",
+        "tests/acceptance.json, tests/e2e/, AGENTS.md"
+      ]
+    },
+    {
+      "id": "M10",
+      "features": [
+        "F-017"
+      ],
+      "dependsOn": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "approach": "F-016 の分類と全 Feature の登録内容を入力に、TFC の実際の Size/Weight 解決結果と適用タグを確認し、TFAura アイテムと対象範囲内の NA アイテムだけに不足分を追加する。金属フォームは TFC の共通タグによる定義を優先し、木材、植物、建材、工具、防具は TFC の同等品に合わせる。OUT_OF_SCOPE の NA アイテムには独自の item_size 定義を追加せず、TFC 既定値で足りる場合は重複定義しない。Creative Tab を Ancient Lumber アイコンで最終化し、全登録アイテムを過不足なく一度ずつ表示する。en_us と ja_jp のブロック、アイテム、独自効果、tooltip を揃え、植物・苗木は独立した minecraft:item/generated のスプライトを使う。blockstate、モデル、テクスチャ、描画タイプ、粒子、金属色、Fluid 色を各機能に整合させ、Datagen と手動リソースの同一パス重複を排除する。全 JSON の構文、タグ、loot、recipe、モデル参照を検査し、英語・日本語クライアントの E2E で Creative Tab と表示を確認する。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/registry/ (Creative Tab), client/ (render types, colors, particles)",
+        "src/main/resources/assets/tfaura/ (lang/en_us.json, lang/ja_jp.json, models, blockstates, textures, particles)",
+        "src/main/resources/data/ (item size/weight tags, TFC/common tags, loot/recipe 参照)",
+        "src/generated/resources/",
+        "docs/item_size.md, AGENTS.md",
+        "tests/acceptance.json, tests/e2e/"
+      ]
+    },
+    {
+      "id": "M11",
+      "features": [
+        "F-018"
+      ],
+      "dependsOn": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "approach": "確定済みの同一バージョンで Gradle ビルド、専用サーバー、MC Pilot クライアントを起動し、必須依存だけの新規ワールドへ接続してデータパックのロード・再ロードを確認する。Gradle の解決済み依存、Mod metadata、クライアント・サーバーの実バージョンを照合し、依存不足時は MOD ローダーの通常の依存エラーで拒否されることを確認する。外部データパックで NA gold_fiber を供給し、Golden Leaves、Gold Leaf、Gold Powder、Tree Ritual、Ancient Wood、Natural Altar、Infused Iron、Tainted Gold、Infused Iron 装備、オーラ生成装置、環境効果の順に統合シナリオを実行する。Sky と Depth は外部供給した TFAura 素材で基本加工のみ確認し、Offering Table 以降のサバイバル進行は要求しない。チャンクの unload/reload、サーバー停止・再起動、クライアント再接続を行い、Ancient Leaves の Aura、植物の初回供給フラグ、成長途中の苗木・作物、加工素材が保存・同期され、処理済み植物の再供給や古代葉の Aura 再生成がないことを確認する。検出した不具合は各 Feature の担当範囲で修正し、README、AGENTS.md、tests/acceptance.json を最終状態へ更新して build、GameTest、E2E の証跡を揃える。",
+      "scope": [
+        "src/main/java/net/claustra01/tfaura/** (統合時に見つかった不具合の修正)",
+        "src/main/resources/** (データ・資産の統合修正)",
+        "tests/e2e/, tests/acceptance.json",
+        "README.md, AGENTS.md, docs/",
+        "build.gradle, gradle.properties (必要な場合のみ)"
+      ]
+    }
+  ]
+}
