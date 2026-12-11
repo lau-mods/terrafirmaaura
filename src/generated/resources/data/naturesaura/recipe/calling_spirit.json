@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "G": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "H": {
+      "item": "tfaura:metal/ingot/tainted_gold"
+    },
+    "N": {
+      "type": "neoforge:components",
+      "components": {
+        "naturesaura:aura_bottle_data": {
+          "aura_type": "naturesaura:nether"
+        }
+      },
+      "items": "naturesaura:aura_bottle"
+    },
+    "O": {
+      "type": "neoforge:components",
+      "components": {
+        "naturesaura:aura_bottle_data": {
+          "aura_type": "naturesaura:overworld"
+        }
+      },
+      "items": "naturesaura:aura_bottle"
+    }
+  },
+  "pattern": [
+    " O ",
+    "GDH",
+    " N "
+  ],
+  "result": {
+    "count": 3,
+    "id": "naturesaura:calling_spirit"
+  }
+}

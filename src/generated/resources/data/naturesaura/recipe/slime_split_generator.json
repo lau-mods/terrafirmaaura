@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "item": "tfaura:metal/ingot/tainted_gold"
+    },
+    "J": {
+      "item": "naturesaura:token_joy"
+    },
+    "N": {
+      "type": "neoforge:components",
+      "components": {
+        "naturesaura:aura_bottle_data": {
+          "aura_type": "naturesaura:nether"
+        }
+      },
+      "items": "naturesaura:aura_bottle"
+    },
+    "S": {
+      "item": "minecraft:slime_block"
+    },
+    "W": {
+      "item": "naturesaura:token_sorrow"
+    }
+  },
+  "pattern": [
+    "NJS",
+    "ISI",
+    "SWN"
+  ],
+  "result": {
+    "id": "naturesaura:slime_split_generator"
+  }
+}

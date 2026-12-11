@@ -1,36 +1,7 @@
 {
-  "type": "naturesaura:tree_ritual",
-  "ingredients": [
+  "neoforge:conditions": [
     {
-      "item": "naturesaura:infused_stone"
-    },
-    {
-      "item": "naturesaura:infused_stone"
-    },
-    {
-      "item": "naturesaura:tainted_gold"
-    },
-    {
-      "item": "naturesaura:infused_iron"
-    },
-    {
-      "item": "minecraft:fire_charge"
-    },
-    {
-      "item": "minecraft:flint"
-    },
-    {
-      "item": "minecraft:magma_block"
-    },
-    {
-      "item": "naturesaura:token_fear"
+      "type": "neoforge:false"
     }
-  ],
-  "output": {
-    "id": "naturesaura:furnace_heater"
-  },
-  "sapling": {
-    "tag": "tfaura:tree_ritual_saplings"
-  },
-  "time": 600
+  ]
 }

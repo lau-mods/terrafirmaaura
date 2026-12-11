@@ -221,6 +221,54 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "decayedleavesvanishwithoutresources"
+    },
+    {
+      "acId": "AC-F004-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "brilliantgrassassetsareabsent"
+    },
+    {
+      "acId": "AC-F004-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "externalfiberworkswithtfaurarecipes"
+    },
+    {
+      "acId": "AC-F011-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "goldpowderandbrickusetfcmaterials"
+    },
+    {
+      "acId": "AC-F011-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "replacementrecipesuseavailabletfcmaterials"
+    },
+    {
+      "acId": "AC-F016-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturesaurarecipesarefullyclassified"
+    },
+    {
+      "acId": "AC-F016-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "offeringtablechainisuntouched"
+    },
+    {
+      "acId": "AC-F016-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "disabledrecipesandtooltipsarescoped"
+    },
+    {
+      "acId": "AC-F016-004",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "dependencysystemsstayunmodified"
     }
   ],
   "e2e": [
@@ -243,6 +291,10 @@
     {
       "acId": "AC-F002-003",
       "scenario": "tests/e2e/ancient-leaves.mjs"
+    },
+    {
+      "acId": "AC-F016-003",
+      "scenario": "tests/e2e/disabled-content.mjs"
     }
   ]
 }

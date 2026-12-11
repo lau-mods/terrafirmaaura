@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones/normal"
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    }
+  },
+  "pattern": [
+    "CHC",
+    "CDC",
+    "CIC"
+  ],
+  "result": {
+    "id": "naturesaura:placer"
+  }
+}

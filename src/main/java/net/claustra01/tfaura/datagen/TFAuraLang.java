@@ -52,6 +52,7 @@ public class TFAuraLang extends LanguageProvider {
         add("block.tfaura.wood.sapling.ancient", wood + (japanese ? "の苗木" : " Sapling"));
         add("block.tfaura.wood.potted_sapling.ancient", (japanese ? "植木鉢入りの" : "Potted ") + wood + (japanese ? "の苗木" : " Sapling"));
         add("item.tfaura.wood.lumber.ancient", wood + (japanese ? "の木材" : " Lumber"));
+        add("tooltip.tfaura.disabled", japanese ? "[無効]" : "[Disabled]");
     }
 
     private static String englishMetalName(TFAuraMetal metal) {

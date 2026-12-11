@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/tainted_gold"
+    },
+    "L": {
+      "item": "minecraft:flint"
+    },
+    "S": {
+      "item": "naturesaura:infused_stone"
+    },
+    "T": {
+      "item": "naturesaura:token_anger"
+    },
+    "X": {
+      "item": "minecraft:compass"
+    }
+  },
+  "pattern": [
+    "SFI",
+    "TXT",
+    "ILS"
+  ],
+  "result": {
+    "id": "naturesaura:projectile_generator"
+  }
+}

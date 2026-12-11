@@ -52,5 +52,6 @@
   "item.tfaura.metal.unfinished_chestplate.infused_iron": "Unfinished Infused Iron Chestplate",
   "item.tfaura.metal.unfinished_greaves.infused_iron": "Unfinished Infused Iron Greaves",
   "item.tfaura.metal.unfinished_helmet.infused_iron": "Unfinished Infused Iron Helmet",
-  "item.tfaura.wood.lumber.ancient": "Ancient Lumber"
+  "item.tfaura.wood.lumber.ancient": "Ancient Lumber",
+  "tooltip.tfaura.disabled": "[Disabled]"
 }

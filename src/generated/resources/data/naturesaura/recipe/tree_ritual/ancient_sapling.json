@@ -5,16 +5,16 @@
       "tag": "tfaura:tree_ritual_saplings"
     },
     {
-      "item": "minecraft:dandelion"
+      "tag": "minecraft:small_flowers"
     },
     {
-      "item": "minecraft:poppy"
+      "tag": "minecraft:small_flowers"
     },
     {
-      "item": "minecraft:wheat_seeds"
+      "tag": "c:seeds"
     },
     {
-      "item": "minecraft:sugar_cane"
+      "tag": "tfaura:tree_ritual_sugarcanes"
     },
     {
       "item": "naturesaura:gold_leaf"

@@ -1,0 +1,14 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 5000,
+  "catalyst": {
+    "item": "naturesaura:conversion_catalyst"
+  },
+  "input": {
+    "item": "tfc:food/red_apple"
+  },
+  "output": {
+    "id": "minecraft:egg"
+  },
+  "time": 50
+}

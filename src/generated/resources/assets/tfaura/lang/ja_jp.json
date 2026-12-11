@@ -52,5 +52,6 @@
   "item.tfaura.metal.unfinished_chestplate.infused_iron": "未完成の魔力を帯びた鉄の胸甲",
   "item.tfaura.metal.unfinished_greaves.infused_iron": "未完成の魔力を帯びた鉄の脚甲",
   "item.tfaura.metal.unfinished_helmet.infused_iron": "未完成の魔力を帯びた鉄の兜",
-  "item.tfaura.wood.lumber.ancient": "古代の木材"
+  "item.tfaura.wood.lumber.ancient": "古代の木材",
+  "tooltip.tfaura.disabled": "[無効]"
 }

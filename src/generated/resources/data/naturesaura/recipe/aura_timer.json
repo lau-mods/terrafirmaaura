@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "S": {
+      "tag": "c:stones/smooth"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GIG",
+    "SSS"
+  ],
+  "result": {
+    "id": "naturesaura:aura_timer"
+  }
+}

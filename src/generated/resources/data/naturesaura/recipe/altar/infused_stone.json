@@ -1,0 +1,11 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 7500,
+  "input": {
+    "tag": "c:stones/raw"
+  },
+  "output": {
+    "id": "naturesaura:infused_stone"
+  },
+  "time": 40
+}

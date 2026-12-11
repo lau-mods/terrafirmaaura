@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones/normal"
+    },
+    "D": {
+      "item": "minecraft:slime_ball"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "CDC",
+    "CIC"
+  ],
+  "result": {
+    "id": "naturesaura:pickup_stopper"
+  }
+}

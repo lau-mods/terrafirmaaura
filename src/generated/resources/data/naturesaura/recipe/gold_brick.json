@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "tfaura:tfc_stone_bricks"
+    },
+    {
+      "item": "naturesaura:gold_fiber"
+    }
+  ],
+  "result": {
+    "id": "naturesaura:gold_brick"
+  }
+}

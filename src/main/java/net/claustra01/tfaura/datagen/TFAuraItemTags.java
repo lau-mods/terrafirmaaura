@@ -4,9 +4,11 @@ import net.claustra01.tfaura.TerraFirmaAura;
 import net.claustra01.tfaura.metal.MetalForm;
 import net.claustra01.tfaura.metal.TFAuraMetal;
 import net.claustra01.tfaura.registry.TFAuraItems;
+import net.claustra01.tfaura.registry.TFAuraTags;
 import net.claustra01.tfaura.ritual.TreeRitualTags;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.claustra01.tfaura.wood.WoodTags;
+import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.wood.Wood;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +18,7 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -87,5 +90,17 @@ public class TFAuraItemTags extends ItemTagsProvider {
         }
         ritualSaplings.add(TFAuraWoodBlocks.ANCIENT_SAPLING.get().asItem());
         tag(TreeRitualTags.SAPLINGS).add(ritualSaplings.toArray(Item[]::new));
+
+        final var stoneBricks = tag(TFAuraTags.Items.TFC_STONE_BRICKS);
+        for (Rock rock : Rock.VALUES) {
+            stoneBricks.add(rock.getBlock(Rock.BlockType.BRICKS).get().asItem());
+        }
+        tag(TreeRitualTags.SUGARCANES).add(BuiltInRegistries.ITEM.get(
+            ResourceLocation.fromNamespaceAndPath("tfc", "food/sugarcane")));
+        final var magmaRocks = tag(TreeRitualTags.MAGMA_ROCKS);
+        magmaRocks.add(Items.MAGMA_BLOCK);
+        for (String rock : List.of("rhyolite", "gabbro", "diorite", "basalt", "andesite", "granite", "dacite")) {
+            magmaRocks.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tfc", "rock/magma/" + rock)));
+        }
     }
 }

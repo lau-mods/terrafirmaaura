@@ -17,13 +17,13 @@
       "tag": "minecraft:small_flowers"
     },
     {
-      "item": "minecraft:apple"
+      "tag": "c:foods/fruit"
     },
     {
-      "item": "minecraft:torch"
+      "item": "tfc:torch"
     },
     {
-      "item": "minecraft:iron_ingot"
+      "tag": "c:ingots/wrought_iron"
     }
   ],
   "output": {

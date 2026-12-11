@@ -14,7 +14,7 @@
       "item": "naturesaura:gold_leaf"
     },
     {
-      "item": "minecraft:magma_block"
+      "tag": "tfaura:tree_ritual_magma_rocks"
     },
     {
       "item": "minecraft:blaze_powder"

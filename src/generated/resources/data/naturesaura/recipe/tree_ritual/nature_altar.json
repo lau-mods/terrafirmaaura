@@ -2,19 +2,19 @@
   "type": "naturesaura:tree_ritual",
   "ingredients": [
     {
-      "item": "minecraft:stone"
+      "tag": "c:stones"
     },
     {
-      "item": "minecraft:stone"
+      "tag": "c:stones"
     },
     {
-      "item": "minecraft:stone"
+      "tag": "c:stones"
     },
     {
       "item": "naturesaura:gold_leaf"
     },
     {
-      "item": "minecraft:gold_ingot"
+      "tag": "c:ingots/gold"
     },
     {
       "item": "naturesaura:token_joy"

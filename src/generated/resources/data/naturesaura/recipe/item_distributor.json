@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "S": {
+      "item": "naturesaura:infused_stone"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "I I",
+    "SSS"
+  ],
+  "result": {
+    "id": "naturesaura:item_distributor"
+  }
+}

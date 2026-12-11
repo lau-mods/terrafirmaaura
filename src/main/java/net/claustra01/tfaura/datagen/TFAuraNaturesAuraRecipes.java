@@ -1,36 +1,60 @@
 package net.claustra01.tfaura.datagen;
 
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.claustra01.tfaura.recipe.RecipePatches;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Writes the Nature's Aura recipes whose sapling or metal references are replaced by TerraFirmaAura content.
- * Recipes are read from the Nature's Aura jar so the untouched fields stay identical to the dependency.
+ * Writes the Nature's Aura recipes that TerraFirmaAura replaces or disables.
+ * The unchanged fields are copied from the Nature's Aura jar so KEEP and OUT_OF_SCOPE recipes stay untouched.
  */
 public class TFAuraNaturesAuraRecipes implements DataProvider {
-    private static final List<String> TREE_RITUALS = List.of(
-        "ancient_sapling", "animal_powder", "break_prevention", "cache_powder", "conversion_catalyst",
-        "crushing_catalyst", "eye", "eye_improved", "furnace_heater", "nature_altar", "nether_grass_powder",
-        "ore_spawn_powder", "plant_powder", "token_anger", "token_fear", "token_joy", "token_sorrow"
+    private static final List<String> IN_SCOPE_RITUALS = List.of(
+        "ancient_sapling", "crushing_catalyst", "eye", "nature_altar", "nether_grass_powder",
+        "token_anger", "token_fear", "token_joy", "token_sorrow"
     );
-    private static final List<String> DISABLED_ANCIENT_WOOD_RECIPES = List.of(
-        "ancient_bark", "ancient_planks", "ancient_planks_from_bark", "ancient_slab", "ancient_stairs", "ancient_stick"
+    private static final List<String> DISABLED_RECIPES = List.of(
+        "altar/gold_powder",
+        "ancient_bark", "ancient_planks", "ancient_planks_from_bark", "ancient_slab", "ancient_stairs", "ancient_stick",
+        "animal_generator", "animal_spawner", "blast_furnace_booster", "oak_generator", "snow_creator", "weather_changer",
+        "tree_ritual/furnace_heater", "tree_ritual/ore_spawn_powder",
+        "animal_spawner/armadillo", "animal_spawner/axolotl", "animal_spawner/bat", "animal_spawner/bee",
+        "animal_spawner/blaze", "animal_spawner/bogged", "animal_spawner/breeze", "animal_spawner/camel",
+        "animal_spawner/cat", "animal_spawner/cave_spider", "animal_spawner/chicken", "animal_spawner/cow",
+        "animal_spawner/creeper", "animal_spawner/dolphin", "animal_spawner/donkey", "animal_spawner/enderman",
+        "animal_spawner/endermite", "animal_spawner/fox", "animal_spawner/frog", "animal_spawner/ghast",
+        "animal_spawner/glow_squid", "animal_spawner/goat", "animal_spawner/guardian", "animal_spawner/hoglin",
+        "animal_spawner/horse", "animal_spawner/husk", "animal_spawner/llama", "animal_spawner/magma_cube",
+        "animal_spawner/mooshroom", "animal_spawner/mule", "animal_spawner/ocelot", "animal_spawner/panda",
+        "animal_spawner/parrot", "animal_spawner/phantom", "animal_spawner/pig", "animal_spawner/piglin",
+        "animal_spawner/piglin_brute", "animal_spawner/polar_bear", "animal_spawner/rabbit", "animal_spawner/sheep_black",
+        "animal_spawner/sheep_blue", "animal_spawner/sheep_brown", "animal_spawner/sheep_cyan",
+        "animal_spawner/sheep_gray", "animal_spawner/sheep_green", "animal_spawner/sheep_light_blue",
+        "animal_spawner/sheep_light_gray", "animal_spawner/sheep_lime", "animal_spawner/sheep_magenta",
+        "animal_spawner/sheep_orange", "animal_spawner/sheep_pink", "animal_spawner/sheep_purple",
+        "animal_spawner/sheep_red", "animal_spawner/sheep_white", "animal_spawner/sheep_yellow",
+        "animal_spawner/shulker", "animal_spawner/silverfish", "animal_spawner/skeleton", "animal_spawner/slime",
+        "animal_spawner/sniffer", "animal_spawner/spider", "animal_spawner/squid", "animal_spawner/stray",
+        "animal_spawner/strider", "animal_spawner/tadpole", "animal_spawner/turtle", "animal_spawner/witch",
+        "animal_spawner/wither_skeleton", "animal_spawner/wolf", "animal_spawner/zoglin", "animal_spawner/zombie",
+        "animal_spawner/zombified_piglin"
     );
-
     private final PackOutput.PathProvider recipes;
 
     public TFAuraNaturesAuraRecipes(PackOutput output) {
@@ -41,26 +65,19 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         final List<CompletableFuture<?>> writes = new ArrayList<>();
 
-        for (String name : TREE_RITUALS) {
+        for (String name : IN_SCOPE_RITUALS) {
             final JsonObject recipe = readRecipe("tree_ritual/" + name);
-            recipe.add("sapling", saplingTag());
-            final JsonArray ingredients = recipe.getAsJsonArray("ingredients");
-            for (int i = 0; i < ingredients.size(); i++) {
-                final JsonElement ingredient = ingredients.get(i);
-                if (ingredient.isJsonObject()
-                    && ingredient.getAsJsonObject().has("item")
-                    && ingredient.getAsJsonObject().get("item").getAsString().equals("minecraft:oak_sapling")) {
-                    ingredients.set(i, saplingTag());
-                }
-            }
-            if (name.equals("ancient_sapling")) {
-                final JsonObject output = new JsonObject();
-                output.addProperty("id", "tfaura:wood/sapling/ancient");
-                output.addProperty("count", 2);
-                recipe.add("output", output);
-            }
+            RecipePatches.applyRitual(recipe, name);
             save(cache, "tree_ritual/" + name, recipe, writes);
         }
+
+        RecipePatches.RECIPES.forEach((path, patch) -> {
+            final JsonObject recipe = readRecipe(path);
+            RecipePatches.apply(recipe, patch);
+            save(cache, path, recipe, writes);
+        });
+
+        save(cache, "gold_powder", goldPowder(), writes);
 
         save(cache, "altar/infused_iron", altar("item", "tfc:metal/ingot/wrought_iron",
             "tfaura:metal/ingot/infused_iron", 15000, 80), writes);
@@ -78,8 +95,8 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
 
         final JsonObject disabled = JsonParser.parseString(
             "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}]}").getAsJsonObject();
-        for (String name : DISABLED_ANCIENT_WOOD_RECIPES) {
-            save(cache, name, disabled.deepCopy(), writes);
+        for (String path : DISABLED_RECIPES) {
+            save(cache, path, disabled.deepCopy(), writes);
         }
 
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
@@ -92,17 +109,26 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
 
     private JsonObject readRecipe(String path) {
         final String resource = "data/naturesaura/recipe/" + path + ".json";
-        final InputStream stream = getClass().getClassLoader().getResourceAsStream(resource);
-        if (stream == null) {
-            throw new IllegalStateException("Missing Nature's Aura recipe resource: " + resource);
+        final Path file = ModList.get().getModFileById("naturesaura").getFile()
+            .getSecureJar().getRootPath().resolve(resource);
+        try (InputStream stream = Files.newInputStream(file)) {
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException e) {
+            throw new IllegalStateException("Missing Nature's Aura recipe resource: " + resource, e);
         }
-        return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
     }
 
-    private static JsonObject saplingTag() {
+    private static JsonObject goldPowder() {
         final JsonObject ingredient = new JsonObject();
-        ingredient.addProperty("tag", "tfaura:tree_ritual_saplings");
-        return ingredient;
+        ingredient.addProperty("item", "naturesaura:gold_leaf");
+        final JsonObject result = new JsonObject();
+        result.addProperty("id", "naturesaura:gold_powder");
+        result.addProperty("count", 2);
+        final JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", "tfc:quern");
+        recipe.add("ingredient", ingredient);
+        recipe.add("result", result);
+        return recipe;
     }
 
     private static JsonObject altar(String inputKey, String input, String output, int aura, int time) {
@@ -120,8 +146,7 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
     }
 
     private static JsonObject compression(String ingot, String block) {
-        final JsonObject recipe = shaped(ingot, block, 1, new String[]{"III", "III", "III"});
-        return recipe;
+        return shaped(ingot, block, 1, new String[]{"III", "III", "III"});
     }
 
     private static JsonObject decompression(String block, String ingot) {

@@ -1,0 +1,14 @@
+{
+  "type": "naturesaura:altar",
+  "aura": 3000,
+  "catalyst": {
+    "item": "naturesaura:crushing_catalyst"
+  },
+  "input": {
+    "tag": "c:cobblestones/normal"
+  },
+  "output": {
+    "id": "minecraft:sand"
+  },
+  "time": 40
+}
