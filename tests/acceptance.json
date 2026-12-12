@@ -287,6 +287,30 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "resourcesresolveandmatchfeatures"
+    },
+    {
+      "acId": "AC-F018-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "requireddependenciesboot"
+    },
+    {
+      "acId": "AC-F018-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "inscopeintegrationprogresses"
+    },
+    {
+      "acId": "AC-F018-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "statespersistandsync"
+    },
+    {
+      "acId": "AC-F018-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "chunkunloadkeepstfaurastate"
     }
   ],
   "e2e": [
@@ -321,6 +345,18 @@
     {
       "acId": "AC-F017-003",
       "scenario": "tests/e2e/item-size-display.mjs"
+    },
+    {
+      "acId": "AC-F018-001",
+      "scenario": "tests/e2e/new-world-integration.mjs"
+    },
+    {
+      "acId": "AC-F018-002",
+      "scenario": "tests/e2e/new-world-integration.mjs"
+    },
+    {
+      "acId": "AC-F018-003",
+      "scenario": "tests/e2e/new-world-integration.mjs"
     }
   ]
 }
