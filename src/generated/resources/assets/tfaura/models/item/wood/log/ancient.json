@@ -1,3 +1,6 @@
 {
-  "parent": "tfaura:wood/log/ancient"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfaura:item/wood/log/ancient"
+  }
 }

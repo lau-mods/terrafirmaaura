@@ -18,6 +18,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 public final class TFAuraClient {
     private static final ResourceLocation MOLTEN_STILL = ResourceLocation.fromNamespaceAndPath("tfc", "block/molten_still");
     private static final ResourceLocation MOLTEN_FLOW = ResourceLocation.fromNamespaceAndPath("tfc", "block/molten_flow");
+    private static final int ANCIENT_LEAF_COLOR = 15031191;
     private static final int GOLDEN_LEAF_COLOR = 15924992;
 
     private TFAuraClient() {
@@ -38,6 +39,7 @@ public final class TFAuraClient {
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tintIndex) -> ANCIENT_LEAF_COLOR, TFAuraWoodBlocks.ANCIENT_LEAVES.get());
         event.register((state, level, pos, tintIndex) -> {
             if (level == null || pos == null) {
                 return GOLDEN_LEAF_COLOR;
@@ -50,6 +52,7 @@ public final class TFAuraClient {
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> ANCIENT_LEAF_COLOR, TFAuraWoodBlocks.ANCIENT_LEAVES.get().asItem());
         event.register((stack, tintIndex) -> GOLDEN_LEAF_COLOR, TFAuraWoodBlocks.GOLDEN_LEAVES.get().asItem());
     }
 }

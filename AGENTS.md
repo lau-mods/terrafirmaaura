@@ -6,6 +6,7 @@
 
 - Ancient Wood は `net.claustra01.tfaura.registry.ModWoods` の `RegistryWood` として登録する。非針葉樹、木材色 `TERRACOTTA_GREEN`、樹皮色 `COLOR_GREEN`、autumn index 3、苗木の成長待ち 8 TFC 日とする。
 - 形状は Log、Stripped Log、Wood、Stripped Wood、Planks、Lumber、Stairs、Slab、Fence、Log Fence、Fence Gate、Leaves、Sapling、Potted Sapling の 14 種。ブロック ID は `tfaura:wood/<type>/ancient`、Lumber は `tfaura:wood/lumber/ancient`。Stairs/Slab は `tfaura:wood/stairs/ancient` と `tfaura:wood/slab/ancient` を使う。
+- Log、Stripped Log、Wood、Stripped Wood の BlockItem は旧版の `textures/item/wood/<type>/ancient.png` を使う平面モデル `minecraft:item/generated` とする。配置時は各ブロックの立体モデルを使う。
 - TFC の `Wood.BlockType` factory と `BlockItem` を使い、斧の樹皮除去、一括伐採、フェンス接続、葉の支持判定を TFC 実装へ委譲する。Sapling は `TFCSaplingBlock` 派生と `tfaura:tick_counter` BlockEntity を使い、成長カウンタの保存と植木鉢を TFC と同じ経路で扱う。Leaves は `TFCLeavesBlock` 派生で Twig/Fallen Leaves を生成しない。
 - 成長木は `tfaura:tree/ancient` configured feature とし、成長した幹は `branch_direction=down`、手置き Log は `none` を使う。自然生成用 placed feature は追加しない。
 - `tfaura:wood/lumber/ancient` は `#tfc:lumber`、Ancient の各木材は `#minecraft:logs`、`#minecraft:planks`、`#tfc:logs_that_log`、`#tfc:ancient_logs` へ接続する。木材加工レシピは TFC の木種レシピと同形（丸太 8 Lumber、板材 4、Slab 2、Stairs 3、Planks/Stairs/Slab/Fence/Log Fence/Fence Gate の数量）で `tfaura` 名前空間に生成する。
@@ -24,7 +25,7 @@
 - Golden Leaves は `stage` 0～3 を持ち、gold fiber 使用時に `GoldenLeavesTags.CONVERTIBLE` の葉だけを stage 0 へ変換する。変換元の共通 state（distance、persistent、fluid）を保持し、自身・Decayed Leaves は除外する。random tick で段階を進め、旧 stage が2以上なら隣接葉へ伝播する。stage 3 の `animateTick` は NA の魔法粒子を出し、出現確率は25%とする。
 - `#tfaura:golden_leaves_convertible` は `tfaura:wood/leaves/ancient`、`#tfc:seasonal_leaves`、`#tfc:fruit_tree_leaves` と ArborFirmaCraft/Beneath 系の任意タグを含む。TFC の葉は `minecraft:leaves`、`minecraft:mineable/hoe`、item の `minecraft:leaves` に接続する。
 - 葉の loot はハサミまたは Silk Touch のとき自身を落とす。Golden Leaves は stage 3 のとき、加えて 75% で `naturesaura:gold_leaf` を落とす。Decayed Leaves は random tick で空気へ変わり、通常資源を落とさない。
-- 3種の葉モデルは `minecraft:cutout_mipped` を明示し、透明 texel が背景を透かす。Golden Leaves の block tint は stage 0 の foliage 色から stage 3 の金色へ補間し、item tint は金色固定とする。
+- 3種の葉モデルは `minecraft:cutout_mipped` を明示し、透明 texel が背景を透かす。Ancient Leaves の block / item tint は旧版と同じ `15031191` とする。Golden Leaves の block tint は stage 0 の foliage 色から stage 3 の金色へ補間し、item tint は金色固定とする。
 - gold fiber は NA の `ItemGoldFiber` が TFC 葉を判定できないため、`PlayerInteractEvent.RightClickBlock` で TFAura 側の変換を先に行い、成功時だけ1個消費して item use を止める。
 - GameTest は `AncientLeavesAuraGameTest`（容量・色・型・500転送・保存/再読込・枯渇変換）、`GoldenLeavesGameTest`（Fiber 変換対象、stage 遷移、stage 2以降の伝播、stage 3 の75% loot、工具条件）、`DecayedLeavesGameTest`（原木支持喪失、random tick 消滅、資源なし、Twig/Fallen Leaves なし）を実行する。E2E は `tests/e2e/ancient-leaves.mjs` で stage 0～3、Decayed、透明部分、stage 3 粒子を撮影する。
 
@@ -106,8 +107,13 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 - 旧作業台の防具直接レシピ `naturesaura:infused_helmet`、`infused_chest`、`infused_pants`、`infused_shoes` は `neoforge:false` で無効化する。工具の直接レシピは上記の組立レシピへ置換し、Infused Iron Ingot と Ancient Stick では完成品を作れない。
 - 中間素材の heating は 100/200/400/200 mB、完成品は工具 100、Sword 200、Helmet 600、Chestplate 800、Greaves(Pants) 600、Boots 400 mB。いずれも融点 1535°C で `tfc:metal/infused_iron` を返し、完成品のみ `use_durability` を有効にして残存耐久値へ比例させる。
 - item heat は金属投入量に比例させ、工具頭 2.857143、Sword Blade 5.714286、Unfinished Helmet/Chestplate/Greaves 11.428572、Unfinished Boots 5.714286、完成品は対応する投入量の値を与える。鍛造温度 921.00006°C、溶接温度 1228°C は Infused Iron の TFC heat データと一致させる。
-- レシピ、item heat、モデル、lang は Datagen で生成し、テクスチャは旧版の9中間素材 PNG を `src/main/resources/assets/tfaura/textures/item/metal/` に配置する。
+- レシピ、item heat、モデル、lang は Datagen で生成する。9中間素材のテクスチャは下記の金属テクスチャ生成に含める。
 - GameTest は `InfusedIronToolGameTest`（鍛造・組立・旧直接レシピ不在）、`InfusedIronArmorGameTest`（鍛造・溶接・装備枠・全装備効果）、`InfusedIronRecyclingGameTest`（heating 量・耐久比例・熱容量・資源増殖なし）を実行する。表示は `tests/e2e/infused-iron-equipment.mjs` で中間素材と完成品のスプライト、防具一式の装備表示を撮影する。
+
+## 金属テクスチャ
+
+- TFC 4.2.16 の形状元は Infused Iron が Wrought Iron、Tainted Gold が Gold、Sky が Blue Steel、Depth が Black Steel。Nature's Aura 41.10 の各インゴットを色見本にする。
+- TFCM の `tools/textures/palette_transfer.py` (`4d9f6032b9e21d608f7efc4ed228d61c67eadd10`) の `normalize` と `recolor` に従い、NA のパレットを形状ごとの TFC の OKLab 明度範囲へ合わせてから明度順位で転写する。基本5形状 × 4金属と Infused Iron 中間素材9形状が対象。Ingot Pile 用の `assets/tfc/textures/block/metal/smooth/` の4枚は同じ形状元に `recolor_smooth` を適用する。PNG の寸法とアルファは形状元と一致させる。
 
 ## F-009 Botanist 装備と F-012 オーラ生成装置の TFC 対応
 

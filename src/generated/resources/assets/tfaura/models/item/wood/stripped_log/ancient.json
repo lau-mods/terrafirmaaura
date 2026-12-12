@@ -1,3 +1,6 @@
 {
-  "parent": "tfaura:wood/stripped_log/ancient"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfaura:item/wood/stripped_log/ancient"
+  }
 }

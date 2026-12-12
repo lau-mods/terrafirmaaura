@@ -27,10 +27,10 @@ public class TFAuraItemModels extends ItemModelProvider {
             }
         }
 
-        blockItem(TFAuraWoodBlocks.ANCIENT_LOG.get());
-        blockItem(TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get());
-        blockItem(TFAuraWoodBlocks.ANCIENT_WOOD.get());
-        blockItem(TFAuraWoodBlocks.STRIPPED_ANCIENT_WOOD.get());
+        generated(BuiltInRegistries.BLOCK.getKey(TFAuraWoodBlocks.ANCIENT_LOG.get()));
+        generated(BuiltInRegistries.BLOCK.getKey(TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get()));
+        generated(BuiltInRegistries.BLOCK.getKey(TFAuraWoodBlocks.ANCIENT_WOOD.get()));
+        generated(BuiltInRegistries.BLOCK.getKey(TFAuraWoodBlocks.STRIPPED_ANCIENT_WOOD.get()));
         blockItem(TFAuraWoodBlocks.ANCIENT_PLANKS.get());
         blockItem(TFAuraWoodBlocks.ANCIENT_STAIRS.get());
         blockItem(TFAuraWoodBlocks.ANCIENT_SLAB.get());
