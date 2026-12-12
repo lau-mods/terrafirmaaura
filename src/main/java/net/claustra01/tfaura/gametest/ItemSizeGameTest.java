@@ -13,6 +13,9 @@ import net.claustra01.tfaura.registry.TFAuraBlocks;
 import net.claustra01.tfaura.registry.TFAuraCreativeTab;
 import net.claustra01.tfaura.registry.TFAuraItems;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
+import net.dries007.tfc.common.blocks.TFCBlocks;
+import net.dries007.tfc.common.blocks.wood.Wood;
+import net.dries007.tfc.common.blocks.wood.Wood.BlockType;
 import net.dries007.tfc.common.component.item.ItemContainerInfo;
 import net.dries007.tfc.common.component.size.ItemSizeManager;
 import net.dries007.tfc.common.component.size.Size;
@@ -77,7 +80,14 @@ public final class ItemSizeGameTest {
         assertSize(helper, "naturesaura:aura_cache", Size.NORMAL, Weight.HEAVY);
         assertSize(helper, "naturesaura:aura_bloom", Size.TINY, Weight.VERY_LIGHT);
 
-        assertSize(helper, "tfc:wood/log/oak", Size.VERY_LARGE, Weight.MEDIUM);
+        for (BlockType form : List.of(BlockType.LOG, BlockType.STRIPPED_LOG, BlockType.WOOD, BlockType.STRIPPED_WOOD,
+            BlockType.PLANKS, BlockType.STAIRS, BlockType.SLAB, BlockType.FENCE, BlockType.LOG_FENCE,
+            BlockType.FENCE_GATE, BlockType.LEAVES, BlockType.SAPLING)) {
+            final ItemStack oak = new ItemStack(TFCBlocks.WOODS.get(Wood.OAK).get(form).get());
+            final var size = ItemSizeManager.get(oak);
+            assertSize(helper, "tfaura:wood/" + form.name().toLowerCase(Locale.ROOT) + "/ancient", size.getSize(oak), size.getWeight(oak));
+        }
+        assertSize(helper, "tfc:wood/lumber/oak", Size.VERY_SMALL, Weight.VERY_LIGHT);
         assertSize(helper, "tfc:metal/ingot/wrought_iron", Size.LARGE, Weight.MEDIUM);
         assertSize(helper, "tfc:metal/rod/wrought_iron", Size.NORMAL, Weight.LIGHT);
         assertSize(helper, "tfc:rock/raw/granite_slab", Size.SMALL, Weight.VERY_LIGHT);

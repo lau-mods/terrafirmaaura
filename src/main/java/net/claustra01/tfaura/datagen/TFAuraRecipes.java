@@ -181,6 +181,12 @@ public class TFAuraRecipes extends RecipeProvider {
         sawing(output, "crafting/wood/lumber/ancient_from_stairs", saw, Ingredient.of(TFAuraWoodBlocks.ANCIENT_STAIRS.get()),
             TFAuraWoodBlocks.ANCIENT_LUMBER.get(), 3, damagedSaw);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_WOOD.get(), 3)
+            .define('X', TFAuraWoodBlocks.ANCIENT_LOG.get())
+            .pattern("XX")
+            .pattern("XX")
+            .unlockedBy("has_log", has(TFAuraWoodBlocks.ANCIENT_LOG.get()))
+            .save(output, TerraFirmaAura.id("crafting/wood/wood/ancient"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, TFAuraWoodBlocks.ANCIENT_PLANKS.get(), 1)
             .define('X', lumber)
             .pattern("XX")

@@ -20,9 +20,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -79,6 +81,15 @@ public final class AncientWoodProcessingGameTest {
         assertSawRecipe(helper, level, "crafting/wood/lumber/ancient_from_slabs", 2);
         assertSawRecipe(helper, level, "crafting/wood/lumber/ancient_from_stairs", 3);
 
+        assertShapedRecipe(helper, level, "crafting/wood/wood/ancient", TFAuraWoodBlocks.ANCIENT_WOOD.get().asItem(), 3);
+        final ShapedRecipe woodRecipe = (ShapedRecipe) level.getRecipeManager()
+            .byKey(TerraFirmaAura.id("crafting/wood/wood/ancient")).orElseThrow().value();
+        final ItemStack ancientLog = new ItemStack(log);
+        helper.assertTrue(woodRecipe.matches(CraftingInput.of(2, 2, List.of(ancientLog, ancientLog, ancientLog, ancientLog)), level),
+            "Ancient Wood did not accept four Ancient Logs");
+        final ItemStack strippedLog = new ItemStack(TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get());
+        helper.assertFalse(woodRecipe.matches(CraftingInput.of(2, 2, List.of(ancientLog, ancientLog, ancientLog, strippedLog)), level),
+            "Ancient Wood accepted a stripped log");
         assertShapedRecipe(helper, level, "crafting/wood/planks/ancient", TFAuraWoodBlocks.ANCIENT_PLANKS.get().asItem(), 1);
         assertShapedRecipe(helper, level, "crafting/wood/planks/ancient_stairs", TFAuraWoodBlocks.ANCIENT_STAIRS.get().asItem(), 8);
         assertShapedRecipe(helper, level, "crafting/wood/planks/ancient_slab", TFAuraWoodBlocks.ANCIENT_SLAB.get().asItem(), 6);

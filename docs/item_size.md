@@ -12,6 +12,7 @@ instead of receiving a duplicate TFAura entry.
 | Block item fallback | small | light |
 | `#minecraft:logs` | very large | medium |
 | `#minecraft:slabs` | small | very light |
+| `#minecraft:stairs` | small | light |
 | `#c:ingots`, `#c:double_ingots`, `#c:sheets`, `#c:double_sheets` | large | medium |
 | `#c:rods` | normal | light |
 | TFC tools definition | very large | very heavy |
@@ -24,12 +25,13 @@ instead of receiving a duplicate TFAura entry.
 | --- | --- | --- | --- |
 | TFAura plants, Nature's Aura plants, Gold Leaf/Powder, Effect Powder, Spirit of Calling, Crimson Meal | tiny | very light | explicit |
 | Brilliant Fiber | small | very light | explicit |
-| Ancient Lumber | normal | light | explicit |
+| Ancient Lumber | normal | light | explicit per F-017. TFC Oak Lumber uses the general item fallback |
 | TFAura metal ingot, double ingot, sheet, double sheet | large | medium | TFC common tags |
 | TFAura metal rod | normal | light | TFC common tag |
 | TFAura Infused Iron tool heads and unfinished armor | very small | very light | TFC fallback, same as TFC intermediates |
 | Ancient log, wood, stripped log, stripped wood | very large | medium | `#minecraft:logs` |
-| Ancient planks, stairs, fences, fence gate, leaves, sapling | small | light | block item fallback |
+| Ancient planks, fences, fence gate, leaves, sapling | small | light | block item fallback |
+| Ancient stairs | small | light | `#minecraft:stairs` |
 | Ancient slab | small | very light | `#minecraft:slabs` (includes `#minecraft:wooden_slabs`) |
 | Infused Iron completed tools, including axe and sword | very large | very heavy | TFC tools definition plus explicit axe/sword |
 | Infused Iron completed armor | large | very heavy | armor fallback |
@@ -45,7 +47,7 @@ instead of receiving a duplicate TFAura entry.
 | large / medium | Tainted Gold Ingot (Infused Iron Ingot is covered by `#c:ingots`) |
 | very large / very heavy | Infused Iron Axe, Infused Iron Sword |
 | large / heavy | Animal Container, Aura Detector, Aura Timer, Crumbling Catalyst, Herbivorous Absorber, Adept Hopper, Hopper Enhancement, Item Distributor, Swamp Homi, Item Grounder, Imperceptible Builder, Powder Manipulator, Shooting Mark, Offshoot Observer |
-| large / very heavy | Disentangler of Mortals, Altar of Birthing, Armorer's Aid, World Eye, Extraneous Firestarter, Canopy Diminisher, Winter's Calling, Cloudshifter |
+| large / very heavy | Disentangler of Mortals, World Eye, Extraneous Firestarter, Canopy Diminisher |
 | large / light | Natural Altar, Wooden Stand, Ender Crate |
 | normal / heavy | Aura Cache |
 | normal / medium | Aura Bottle, Bottle and Cork, Bottled Vacuum, Eye of the Shulker, Eye of the Blaze, Eye of the Pillager |
