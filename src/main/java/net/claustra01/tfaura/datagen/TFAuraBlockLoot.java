@@ -3,6 +3,7 @@ package net.claustra01.tfaura.datagen;
 import de.ellpeck.naturesaura.items.ModItems;
 import net.claustra01.tfaura.leaves.GoldenLeavesBlock;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -14,7 +15,9 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.neoforged.neoforge.common.Tags;
 
 import java.util.Set;
 import java.util.stream.Stream;
@@ -56,7 +59,8 @@ public class TFAuraBlockLoot extends BlockLootSubProvider {
         return LootTable.lootTable()
             .withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
-                .add(LootItem.lootTableItem(leaf).when(HAS_SHEARS.or(hasSilkTouch()))));
+                .add(LootItem.lootTableItem(leaf).when(
+                    MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR)).or(hasSilkTouch()))));
     }
 
     @Override

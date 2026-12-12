@@ -91,7 +91,7 @@ public final class TFCAnimalBreedingEffect implements IDrainSpotEffect {
         }
 
         Pair<Integer, Integer> aura = IAuraChunk.getAuraAndSpotAmountInArea(level, spot, 30);
-        int auraDeltaInArea = aura.getLeft();
+        int auraDeltaInArea = aura.getLeft() - IAuraChunk.DEFAULT_AURA;
         if (auraDeltaInArea < REQUIRED_AURA_DELTA) {
             return false;
         }

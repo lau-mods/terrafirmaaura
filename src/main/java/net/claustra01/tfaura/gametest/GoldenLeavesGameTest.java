@@ -136,6 +136,8 @@ public final class GoldenLeavesGameTest {
             "Stage three golden leaves did not drop gold leaves at 75 percent: " + stageThreeGold);
 
         assertLeafToolRule(helper, level, TFAuraWoodBlocks.ANCIENT_LEAVES.get(), stagePos);
+        assertLeafToolRule(helper, level, TFAuraWoodBlocks.GOLDEN_LEAVES.get(), stagePos);
+        assertLeafToolRule(helper, level, TFAuraWoodBlocks.DECAYED_LEAVES.get(), stagePos);
         helper.succeed();
     }
 
@@ -202,6 +204,10 @@ public final class GoldenLeavesGameTest {
             "Leaves dropped themselves without shears or silk touch");
         helper.assertTrue(countItems(table, lootParams(level, pos, state, new ItemStack(Items.SHEARS)), leaf.asItem(), 1) == 1,
             "Leaves did not drop themselves when sheared");
+        final ItemStack tfcShears = new ItemStack(BuiltInRegistries.ITEM.getOptional(
+            ResourceLocation.fromNamespaceAndPath("tfc", "metal/shears/copper")).orElseThrow());
+        helper.assertTrue(countItems(table, lootParams(level, pos, state, tfcShears), leaf.asItem(), 1) == 1,
+            "Leaves did not drop themselves when sheared with TFC copper shears");
 
         final ItemStack silkTouch = new ItemStack(Items.DIAMOND_PICKAXE);
         final var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);

@@ -1,5 +1,6 @@
 package net.claustra01.tfaura.gametest;
 
+import de.ellpeck.naturesaura.api.NaturesAuraAPI;
 import de.ellpeck.naturesaura.api.aura.chunk.IAuraChunk;
 import de.ellpeck.naturesaura.api.aura.chunk.IDrainSpotEffect;
 import de.ellpeck.naturesaura.chunk.effect.PlantBoostEffect;
@@ -69,11 +70,6 @@ public final class PlantBoostGameTest {
             helper.assertTrue(effect.isActiveHere(player, level.getChunkAt(spot), IAuraChunk.getAuraChunk(level, spot), spot, 250_000)
                 == IDrainSpotEffect.ActiveType.INACTIVE, "Plant boost stayed active outside its radius");
 
-            PlantEffectTestSupport.activatePowder(level, TFCPlantBoostEffect.NAME, spot);
-            player.moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D);
-            helper.assertTrue(effect.isActiveHere(player, level.getChunkAt(spot), IAuraChunk.getAuraChunk(level, spot), spot, 250_000)
-                == IDrainSpotEffect.ActiveType.INHIBITED, "Effect Powder did not inhibit the plant boost display");
-
             final TestBoost successful = new TestBoost();
             successful.target = spot.above();
             successful.success = true;
@@ -92,6 +88,12 @@ public final class PlantBoostGameTest {
                 IAuraChunk.getAuraChunk(level, spot).getActualDrainSpot(spot, false));
             helper.assertTrue(IAuraChunk.getAuraChunk(level, spot).getDrainSpot(spot) == beforeFailure,
                 "A failed boost consumed aura");
+
+            PlantEffectTestSupport.setAura(level, spot, 250_000);
+            PlantEffectTestSupport.activatePowder(level, TFCPlantBoostEffect.NAME, spot);
+            player.moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D);
+            helper.assertTrue(effect.isActiveHere(player, level.getChunkAt(spot), IAuraChunk.getAuraChunk(level, spot), spot, 250_000)
+                == IDrainSpotEffect.ActiveType.INHIBITED, "Effect Powder did not inhibit the plant boost display");
         } finally {
             PlantEffectTestSupport.release(helper, spot);
         }
@@ -114,12 +116,22 @@ public final class PlantBoostGameTest {
                 PlantEffectTestSupport.setAura(level, spot, deltas[tier]);
                 final ExposedBoost effect = new ExposedBoost();
                 helper.assertTrue(effect.calc(level, spot, deltas[tier]), "Sapling tier " + (tier + 1) + " did not activate");
-                final BlockPos saplingPos = spot.offset(0, 0, tier * 2).above();
+                final BlockPos saplingPos = spot.offset(0, 2, tier * 2);
                 level.setBlockAndUpdate(saplingPos.below(), dirt);
                 level.setBlockAndUpdate(saplingPos, TFCBlocks.WOODS.get(Wood.OAK).get(Wood.BlockType.SAPLING).get().defaultBlockState());
                 TickCounterBlockEntity.reset(level, saplingPos);
                 final TickCounterBlockEntity counter = level.getBlockEntity(saplingPos, net.dries007.tfc.common.blockentities.TFCBlockEntities.TICK_COUNTER.get()).orElseThrow();
                 final long before = counter.getLastUpdateTick();
+                if (tier == 0) {
+                    // The target is in range of the 24-powder stack, but the aura spot is outside it.
+                    PlantEffectTestSupport.activatePowder(level, TFCPlantBoostEffect.NAME, saplingPos.above(23));
+                    final var hooks = NaturesAuraAPI.instance();
+                    helper.assertTrue(hooks.isEffectPowderActive(level, saplingPos, TFCPlantBoostEffect.NAME)
+                        && !hooks.isEffectPowderActive(level, spot, TFCPlantBoostEffect.NAME),
+                        "Powder must cover the sapling but not the aura spot");
+                    assertPowderPreventsUpdate(helper, level, spot, saplingPos);
+                    helper.assertTrue(counter.getLastUpdateTick() == before, "Powdered sapling counter advanced");
+                }
                 effect.applyBoost(level, saplingPos, spot, RandomSource.create(41L + tier));
                 helper.assertTrue(before - counter.getLastUpdateTick() == expectedTicks[tier],
                     "Tier " + (tier + 1) + " advanced the sapling counter by " + (before - counter.getLastUpdateTick()));
@@ -187,6 +199,21 @@ public final class PlantBoostGameTest {
             cropEntity.setYield(0.0F);
             cropEntity.setLastGrowthTick(Calendars.get(level).getTicks());
             final long now = Calendars.get(level).getTicks();
+            PlantEffectTestSupport.activatePowder(level, PlantBoostEffect.NAME, cropPos);
+            final var hooks = NaturesAuraAPI.instance();
+            helper.assertTrue(hooks.isEffectPowderActive(level, cropPos, PlantBoostEffect.NAME)
+                && !hooks.isEffectPowderActive(level, cropPos, TFCPlantBoostEffect.NAME),
+                "The crop must be covered by Nature's Aura powder alone");
+            final IAuraChunk cropAura = IAuraChunk.getAuraChunk(level, cropPos);
+            final int originalCropAura = cropAura.getDrainSpot(cropPos);
+            try {
+                PlantEffectTestSupport.setAura(level, cropPos, 250_000);
+                assertPowderPreventsUpdate(helper, level, cropPos, cropPos);
+                helper.assertTrue(cropEntity.getGrowth() == 0.0F && cropEntity.getYield() == 0.0F
+                    && cropEntity.getLastGrowthTick() == now, "Powdered crop growth data changed");
+            } finally {
+                PlantEffectTestSupport.setAura(level, cropPos, originalCropAura);
+            }
             final long adjusted = cropEffect.adjustCropGrowthTime(cropEntity, now);
             helper.assertTrue(adjusted == now - 6_000L,
                 "The crop growth time was not moved back by the tier 1 window");
@@ -289,6 +316,18 @@ public final class PlantBoostGameTest {
         helper.assertTrue(effect.cost() == cost, "Unexpected aura cost " + effect.cost() + " at " + delta);
     }
 
+    private static void assertPowderPreventsUpdate(GameTestHelper helper, ServerLevel level, BlockPos spot, BlockPos target) {
+        final TestBoost effect = new TestBoost();
+        final IAuraChunk aura = IAuraChunk.getAuraChunk(level, spot);
+        final int before = aura.getDrainSpot(spot);
+        final BlockState state = level.getBlockState(target);
+        helper.assertTrue(effect.calc(level, spot, before), "Powder test is below the aura threshold");
+        effect.target = target;
+        effect.update(level, level.getChunkAt(spot), aura, spot, before, aura.getActualDrainSpot(spot, false));
+        helper.assertTrue(level.getBlockState(target).equals(state), "Powdered plant block state changed");
+        helper.assertTrue(aura.getDrainSpot(spot) == before, "Powdered plant consumed aura");
+    }
+
     private static BlockState soil(SoilBlockType type) {
         return TFCBlocks.SOIL.get(type).get(SoilBlockType.Variant.MOLLISOL).get().defaultBlockState();
     }
@@ -318,7 +357,7 @@ public final class PlantBoostGameTest {
 
     private static final class TestBoost extends TFCPlantBoostEffect {
         private BlockPos target;
-        private boolean success;
+        private Boolean success;
 
         @Override
         protected int randomAttempts(net.minecraft.world.level.Level level) {
@@ -333,7 +372,7 @@ public final class PlantBoostGameTest {
 
         @Override
         protected boolean boost(ServerLevel level, BlockPos pos, BlockPos spot, RandomSource random) {
-            return success;
+            return success == null ? super.boost(level, pos, spot, random) : success;
         }
 
         private boolean calc(ServerLevel level, BlockPos spot, int aura) {

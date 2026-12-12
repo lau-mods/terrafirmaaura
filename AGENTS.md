@@ -24,7 +24,7 @@
 - Ancient Leaves は `AncientLeavesBlockEntity` を持ち、`NaturalAuraContainer(TYPE_OVERWORLD, 2000, 500)` の派生で容量2,000、passive 転送500、オーラ色13,522,057 を提供する。Capability は `NaturesAuraAPI.AURA_CONTAINER_BLOCK_CAPABILITY` に登録する。新規設置時は満タンで開始し、NBT の `aura` を保存・再読込し、`getUpdateTag`/`getUpdatePacket` でクライアントへ同期する。枯渇時のみ server tick で Decayed Leaves へ置換する。
 - Golden Leaves は `stage` 0～3 を持ち、gold fiber 使用時に `GoldenLeavesTags.CONVERTIBLE` の葉だけを stage 0 へ変換する。変換元の共通 state（distance、persistent、fluid）を保持し、自身・Decayed Leaves は除外する。random tick で段階を進め、旧 stage が2以上なら隣接葉へ伝播する。stage 3 の `animateTick` は NA の魔法粒子を出し、出現確率は25%とする。
 - `#tfaura:golden_leaves_convertible` は `tfaura:wood/leaves/ancient`、`#tfc:seasonal_leaves`、`#tfc:fruit_tree_leaves` と ArborFirmaCraft/Beneath 系の任意タグを含む。TFC の葉は `minecraft:leaves`、`minecraft:mineable/hoe`、item の `minecraft:leaves` に接続する。
-- 葉の loot はハサミまたは Silk Touch のとき自身を落とす。Golden Leaves は stage 3 のとき、加えて 75% で `naturesaura:gold_leaf` を落とす。Decayed Leaves は random tick で空気へ変わり、通常資源を落とさない。
+- 葉の loot は `#c:tools/shear` に含まれるハサミまたは Silk Touch のとき自身を落とす。Golden Leaves は stage 3 のとき、加えて 75% で `naturesaura:gold_leaf` を落とす。Decayed Leaves は random tick で空気へ変わり、通常資源を落とさない。
 - 3種の葉モデルは `minecraft:cutout_mipped` を明示し、透明 texel が背景を透かす。Ancient Leaves の block / item tint は旧版と同じ `15031191` とする。Golden Leaves の block tint は stage 0 の foliage 色から stage 3 の金色へ補間し、item tint は金色固定とする。
 - gold fiber は NA の `ItemGoldFiber` が TFC 葉を判定できないため、`PlayerInteractEvent.RightClickBlock` で TFAura 側の変換を先に行い、成功時だけ1個消費して item use を止める。
 - GameTest は `AncientLeavesAuraGameTest`（容量・色・型・500転送・保存/再読込・枯渇変換）、`GoldenLeavesGameTest`（Fiber 変換対象、stage 遷移、stage 2以降の伝播、stage 3 の75% loot、工具条件）、`DecayedLeavesGameTest`（原木支持喪失、random tick 消滅、資源なし、Twig/Fallen Leaves なし）を実行する。E2E は `tests/e2e/ancient-leaves.mjs` で stage 0～3、Decayed、透明部分、stage 3 粒子を撮影する。
@@ -86,6 +86,8 @@ node .harness/dist/cli/main.js validate
 
 E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/acceptance.json` で管理する。
 
+`./gradlew runGameTestServer` は開発時のクラスと検証用構造 `tfaura:empty3x3x3` を読み込む。配布 JAR では `net.claustra01.tfaura.gametest` 以下とこの検証用構造を除外する。
+
 ## F-004 Brilliant Grass の廃止と F-011/F-016 レシピ対応範囲
 
 - Brilliant Grass は登録しない。`tfaura:plant/brilliant_grass` の Block/BlockItem、feature、レシピ、タグ、loot、モデル、テクスチャ、翻訳を追加せず、独自 Fiber アイテムも登録しない。Fiber は NA 本体の `naturesaura:gold_fiber` をそのまま使用し、NA の `gold_fiber` レシピを上書きしない。
@@ -130,18 +132,18 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 
 - `tfaura:tfc_plant_boost` と `tfaura:tfc_plant_decay` を `TFAuraAuraEffects` で NA の `DRAIN_SPOT_EFFECTS` に登録し、Overworld の Aura type だけに適用する。効果色は boost が `0x7BE65A`、decay が `0x72624D`。
 - 強度は `intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000 以上。
-- boost は spotAura が正かつ半径30の差分250,000以上で、`ceil(abs(delta)/80,000/spotCount)`（最大160）回、距離 `clamp(abs(delta)/100,000,4,45)` で探索する。成功ごとに Tier 1/2/3 = 2,500/4,000/5,500 Aura を消費する。NA 本体の PlantBoost と同様、Effect Powder は表示を `INHIBITED` にする。
+- boost は spotAura が正かつ半径30の差分250,000以上で、`ceil(abs(delta)/80,000/spotCount)`（最大160）回、距離 `clamp(abs(delta)/100,000,4,45)` で探索する。成功ごとに Tier 1/2/3 = 2,500/4,000/5,500 Aura を消費する。`tfaura:tfc_plant_boost` または `naturesaura:plant_boost` の Effect Powder が対象位置で有効な場合、その対象を処理せず Aura も消費しない。表示はプレイヤー位置で同じ判定を行い `INHIBITED` にする。
 - decay は spotAura が負かつ半径50の負差分の絶対値250,000以上で、`ceil(abs(delta)/90,000/spotCount)`（最大400）回、距離 `clamp(abs(delta)/70,000,4,85)` で探索する。
 - 対象は namespaces `tfc`、`tfaura`、`beneath`、`arborfirmacraft`、`arbor_firmacraft`、`afc` で、`#tfaura:aura_nature_effects`、`#minecraft:leaves`、`#minecraft:saplings`、`#minecraft:flowers`、`#minecraft:small_flowers`、TFC の natural regrowing plants、spreading/thorny bushes、fruit tree sapling、bamboo sapling、grass、seasonal/fruit tree leaves に一致するブロック。Golden Leaves と Decayed Leaves は常に対象外。タグは Datagen で生成し、Beneath/ArborFirmaCraft/AFC は optional tag とする。
 - NA 本体の `naturesaura:plant_boost` は TFC/TFAura 系 namespace の全ブロックを `PlantBoostEffect.EXCEPTIONS` に追加し、同一対象を処理しない。Overworld の `naturesaura:grass_die` は `NaturesAuraGrassDieWrapper` に差し替え、TFC/TFAura の葉・草・植物をスキップし、Vanilla と Nether の挙動を維持する。decay の `isActiveHere` は `displayType(player, spot, NAME, naturesaura:grass_die)` を使い、距離と Effect Powder の表示条件を boost と揃える。
 - boost は TFC 通常苗木の tick counter を `clamp(24,000*intensity,6,000,240,000)` 進め、`clamp(staged+tier,1,12)` 回 random tick する。果樹苗は同じ tick を TickingPlant へ加える。竹苗・汎用植物は staged random tick、草は staged+1 回。Dirt は Tier 2 以上で隣接 Grass と TFC propagation 条件を満たす場合だけ対応 Grass に変換する。作物は lastGrowthTick を `clamp(18,000*intensity,6,000,336,000)` 以上前にし、TFC growth tick 後に成長しなかった DefaultCrop へ `clamp(0.04*intensity,0.02,0.35)` を加え、growth/yield/age を揃える。staged は Tier 1/2/3 = 1/3/`6+floor(intensity*2)`。
 - decay は Tier 1 で作物 growth -0.015、苗木 counter reset。Tier 2 は作物 `clamp(0.05*intensity,0.03,0.12)` 減と枯死 `clamp(0.04*intensity,0.03,0.12)`、苗木消滅2%、草枯死3%、汎用非葉植物消滅2%。Tier 3 は作物 `clamp(0.12*intensity,0.08,0.35)` 減と枯死 `clamp(0.18*intensity,0.12,0.75)`、苗木消滅 `clamp(0.12*intensity,0.08,0.65)`、草枯死 `clamp(0.25*intensity,0.25,0.85)`、汎用非葉植物消滅 `clamp(0.1*intensity,0.08,0.55)`。葉は直接消さず `tfaura:wood/leaves/decayed` へ変換し、作物は TFC の dead crop へ変換して通常 loot を出さない。Calendar、土壌・気候条件、Nether 効果は変更しない。
-- GameTest は `PlantBoostGameTest`（境界・探索係数・距離上限・Powder 表示・消費量・苗木/果樹/竹/作物/草/Dirt・対象分離）と `PlantDecayGameTest`（境界・探索係数・対象外地形・作物/苗木/草/汎用植物・葉変換・Nether 分離）を実行する。
+- GameTest は `PlantBoostGameTest`（境界・探索係数・距離上限・Powder 表示・苗木と作物の実抑制・消費量・苗木/果樹/竹/作物/草/Dirt・対象分離）と `PlantDecayGameTest`（境界・探索係数・対象外地形・作物/苗木/草/汎用植物・葉変換・Nether 分離）を実行する。
 
 ## F-015 TFC 動物の繁殖促進と敵対化
 
 - `naturesaura:animal` と `naturesaura:anger` の ID を維持し、FMLCommonSetupEvent の enqueueWork で `NaturesAuraAPI.DRAIN_SPOT_EFFECTS` の登録を NA 本体の初期化後に差し替える（`TFAuraAuraEffects`）。Mixin は使わない。
-- Increase of Fertility は spot が正、半径30の Aura 差分が 1,500,000 以上、Effect Powder が有効な場合だけ動く。更新は 200 game ticks 間隔。`chance = min(50, ceil(abs(delta) / 500,000 / spotCount))`、探索半径は `clamp(abs(delta) / 150,000, 5, 35)`。
+- Increase of Fertility は spot が正、半径30の Aura 差分が 1,500,000 以上、Effect Powder が有効な場合だけ動く。NA API の総量から `IAuraChunk.DEFAULT_AURA`（1,000,000）を引いた差分を閾値・確率・探索半径に使う。更新は 200 game ticks 間隔。`chance = min(50, ceil(abs(delta) / 500,000 / spotCount))`、探索半径は `clamp(abs(delta) / 150,000, 5, 35)`。
 - 対象は `Animal` かつ `TFCAnimalProperties`。TFC 本体の `Animal#canMate` / `isReadyToMate` により、成体、親密度0.3以上、空腹でない、未受精、交配間隔終了、同 class 異性のペアだけを選ぶ。近距離上限は25平方ブロック。
 - 成功処理はメスの `getBreedOffspring(serverLevel, male)` を呼ぶ。哺乳類は TFC が妊娠日・遺伝子を設定し、卵生家畜は受精フラグを設定する。オスは `setLastMatedNow()` で交配時刻を更新する。成功1回につき最寄り spot から3,500 Aura を消費する。
 - 成長 tick、birth tick、妊娠日数、hatchDays は変更しない。野生動物の自然繁殖は追加しない。

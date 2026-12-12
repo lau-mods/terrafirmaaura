@@ -57,7 +57,8 @@ public class TFCPlantBoostEffect extends TFCPlantEffect {
         int attempts = randomAttempts(level);
         while (attempts-- >= 0) {
             final BlockPos target = findNearbyTarget(level, spot, random, (state, pos) -> isBoostTarget(level, state, pos));
-            if (target != null && boost(serverLevel, target, spot, random)) {
+            if (target != null && !isInhibitedByPowder(level, target, NAME, NATURES_AURA_PLANT_BOOST)
+                && boost(serverLevel, target, spot, random)) {
                 drainAura(level, target, spot, auraCost());
             }
         }

@@ -21,7 +21,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class AnimalBreedingGameTest {
     private static final int POWDER_AND_AURA = 100_000_000;
-    private static final int BELOW_THRESHOLD_AURA = 400_000;
+    private static final int BREEDING_THRESHOLD_AURA = 1_500_000;
     private static final int BREEDING_AURA_COST = 3_500;
 
     private AnimalBreedingGameTest() {
@@ -56,12 +56,13 @@ public final class AnimalBreedingGameTest {
         discard(powderlessFemale, powderlessMale);
 
         auraChunk.drainAura(spot, auraChunk.getDrainSpot(spot));
-        auraChunk.storeAura(spot, BELOW_THRESHOLD_AURA);
+        auraChunk.storeAura(spot, BREEDING_THRESHOLD_AURA - 1);
         AnimalEffectTestSupport.activatePowder(level, TFCAnimalBreedingEffect.NAME, spot);
         DairyAnimal weakAuraFemale = spawnCow(level, spot, Gender.FEMALE, true, 0.5F, true);
         DairyAnimal weakAuraMale = spawnCow(level, spot.east(), Gender.MALE, true, 0.5F, true);
         helper.assertTrue(weakAuraFemale.isReadyToMate() && weakAuraMale.isReadyToMate(), "The weak aura pair was not ready");
         spotBefore = auraChunk.getDrainSpot(spot);
+        level.random.setSeed(0L);
         update(effect, level, auraChunk, spot);
         helper.assertTrue(!weakAuraFemale.isFertilized(), "A ready pair was bred below the aura threshold");
         helper.assertTrue(weakAuraMale.getLastMateTick() == Long.MIN_VALUE, "A male below the aura threshold was marked as mated");
@@ -133,6 +134,7 @@ public final class AnimalBreedingGameTest {
         discard(cow, sheep);
 
         AnimalEffectTestSupport.activatePowder(level, TFCAnimalBreedingEffect.NAME, spot);
+        auraChunk.drainAura(spot, auraChunk.getDrainSpot(spot) - BREEDING_THRESHOLD_AURA);
 
         DairyAnimal female = spawnCow(level, spot, Gender.FEMALE, true, 0.5F, true);
         DairyAnimal male = spawnCow(level, spot.east(), Gender.MALE, true, 0.5F, true);
@@ -143,6 +145,7 @@ public final class AnimalBreedingGameTest {
         long calendarTick = Calendars.get(level).getTicks();
         spotBefore = auraChunk.getDrainSpot(spot);
 
+        level.random.setSeed(0L);
         update(effect, level, auraChunk, spot);
 
         helper.assertTrue(female.isFertilized(), "The ready female was not fertilized");

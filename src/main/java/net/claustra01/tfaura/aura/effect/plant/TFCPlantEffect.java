@@ -175,14 +175,16 @@ public abstract class TFCPlantEffect implements IDrainSpotEffect {
             return IDrainSpotEffect.ActiveType.INACTIVE;
         }
 
-        final Level level = player.level();
-        final BlockPos playerPos = player.blockPosition();
-        if (NaturesAuraAPI.instance().isEffectPowderActive(level, playerPos, ownName)
-            || NaturesAuraAPI.instance().isEffectPowderActive(level, playerPos, parentName)) {
+        if (isInhibitedByPowder(player.level(), player.blockPosition(), ownName, parentName)) {
             return IDrainSpotEffect.ActiveType.INHIBITED;
         }
 
         return IDrainSpotEffect.ActiveType.ACTIVE;
+    }
+
+    protected static boolean isInhibitedByPowder(Level level, BlockPos pos, ResourceLocation ownName, ResourceLocation parentName) {
+        final var hooks = NaturesAuraAPI.instance();
+        return hooks.isEffectPowderActive(level, pos, ownName) || hooks.isEffectPowderActive(level, pos, parentName);
     }
 
     @Override
