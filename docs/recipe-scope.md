@@ -1,13 +1,13 @@
 # Nature's Aura Recipe Scope
 
-Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. Precedence follows the milestone: the explicit DISABLE devices and REPLACE entries are applied first, then the Offering Table chain is marked OUT_OF_SCOPE, and every remaining recipe stays KEEP.
+Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. The order is OUT_OF_SCOPE, explicit KEEP, DISABLE, REPLACE, then default KEEP, as specified in F-016.
 
 | Class | Count |
 | --- | ---: |
-| REPLACE | 48 |
-| DISABLE | 87 |
-| KEEP | 45 |
-| OUT_OF_SCOPE | 61 |
+| REPLACE | 46 |
+| DISABLE | 11 |
+| KEEP | 26 |
+| OUT_OF_SCOPE | 158 |
 
 ## Boundaries
 
@@ -17,49 +17,50 @@ Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. Pr
 - OUT_OF_SCOPE: the Offering Table itself, every offering recipe, Sky/Depth generation, equipment and
   compression, Energetic Aura Forge, Everlasting Spring, and recipes that consume their outputs.
 - `naturesaura:gold_fiber` stays KEEP: F-004 leaves the Nature's Aura fiber recipe untouched.
-- The Altar of Birthing recipes are DISABLE even though they consume Sky Ingots, because the milestone
-  names the device as a target conflict.
+- The Altar of Birthing requires Sky Ingot and Token of Euphoria. The device and its entity recipes are OUT_OF_SCOPE.
+- Conversion Catalyst requires Sky Ingot. Altar recipes that use this catalyst are OUT_OF_SCOPE, including the egg and water recipes.
+- Winter's Calling requires Sky Ingot, Armorer's Aid requires Token of Terror, and Cloudshifter requires Token of Euphoria and Token of Terror. All three devices are OUT_OF_SCOPE.
 
 ## Classification
 
 | Recipe ID | Class | Reason |
 | --- | --- | --- |
 | `naturesaura:altar/amethyst` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/arrow` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/arrow` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/blaze` | KEEP | Nature's Aura definition retained |
 | `naturesaura:altar/bone` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/breath` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/chorus` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/coal` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/crimson_fungus` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/egg` | REPLACE | TFC material compatibility (F-011) |
-| `naturesaura:altar/ender_pearl` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/fermented` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/ghast_tear` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/gilded_blackstone` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/breath` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/chorus` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/coal` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/crimson_fungus` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/egg` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/ender_pearl` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/fermented` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/ghast_tear` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/gilded_blackstone` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/glowstone` | KEEP | Nature's Aura definition retained |
 | `naturesaura:altar/gold_powder` | DISABLE | Gold powder moved to the TFC quern (F-011) |
 | `naturesaura:altar/infused_iron` | REPLACE | TFAura altar metals and compression (F-007) |
 | `naturesaura:altar/infused_iron_block` | REPLACE | TFAura altar metals and compression (F-007) |
 | `naturesaura:altar/infused_stone` | REPLACE | TFC material compatibility (F-011) |
-| `naturesaura:altar/lead` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/leather` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/milk` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/lead` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/leather` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/milk` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/mud` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/nether_wart` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/nether_wart` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/nether_wart_crushing` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/potato` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/prismarine` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/prismarine_crystal` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/rabbit_foot` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/potato` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/prismarine` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/prismarine_crystal` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/rabbit_foot` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/sand` | REPLACE | TFC material compatibility (F-011) |
-| `naturesaura:altar/soul_sand` | KEEP | Nature's Aura definition retained |
+| `naturesaura:altar/soul_sand` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:altar/soul_sand_crushing` | KEEP | Nature's Aura definition retained |
 | `naturesaura:altar/sugar` | KEEP | Nature's Aura definition retained |
 | `naturesaura:altar/tainted_gold` | REPLACE | TFAura altar metals and compression (F-007) |
 | `naturesaura:altar/tainted_gold_block` | REPLACE | TFAura altar metals and compression (F-007) |
-| `naturesaura:altar/warped_fungus` | KEEP | Nature's Aura definition retained |
-| `naturesaura:altar/water` | REPLACE | TFC material compatibility (F-011) |
+| `naturesaura:altar/warped_fungus` | OUT_OF_SCOPE | Requires conversion_catalyst |
+| `naturesaura:altar/water` | OUT_OF_SCOPE | Requires conversion_catalyst |
 | `naturesaura:ancient_bark` | DISABLE | Ancient Wood replaced by TFAura wood (F-001) |
 | `naturesaura:ancient_planks` | DISABLE | Ancient Wood replaced by TFAura wood (F-001) |
 | `naturesaura:ancient_planks_from_bark` | DISABLE | Ancient Wood replaced by TFAura wood (F-001) |
@@ -68,85 +69,85 @@ Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. Pr
 | `naturesaura:ancient_stick` | DISABLE | Ancient Wood replaced by TFAura wood (F-001) |
 | `naturesaura:animal_container` | REPLACE | TFC material compatibility (F-011) |
 | `naturesaura:animal_generator` | DISABLE | TFC animal spawning conflict (F-016) |
-| `naturesaura:animal_spawner` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/armadillo` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/axolotl` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/bat` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/bee` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/blaze` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/bogged` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/breeze` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/camel` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/cat` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/cave_spider` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/chicken` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/cow` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/creeper` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/dolphin` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/donkey` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/enderman` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/endermite` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/fox` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/frog` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/ghast` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/glow_squid` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/goat` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/guardian` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/hoglin` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/horse` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/husk` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/llama` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/magma_cube` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/mooshroom` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/mule` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/ocelot` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/panda` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/parrot` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/phantom` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/pig` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/piglin` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/piglin_brute` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/polar_bear` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/rabbit` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_black` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_blue` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_brown` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_cyan` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_gray` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_green` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_light_blue` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_light_gray` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_lime` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_magenta` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_orange` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_pink` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_purple` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_red` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_white` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sheep_yellow` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/shulker` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/silverfish` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/skeleton` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/slime` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/sniffer` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/spider` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/squid` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/stray` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/strider` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/tadpole` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/turtle` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/witch` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/wither_skeleton` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/wolf` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/zoglin` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/zombie` | DISABLE | TFC animal system conflict (F-016) |
-| `naturesaura:animal_spawner/zombified_piglin` | DISABLE | TFC animal system conflict (F-016) |
+| `naturesaura:animal_spawner` | OUT_OF_SCOPE | Requires sky_ingot, token_euphoria |
+| `naturesaura:animal_spawner/armadillo` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/axolotl` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/bat` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/bee` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/blaze` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/bogged` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/breeze` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/camel` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/cat` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/cave_spider` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/chicken` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/cow` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/creeper` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/dolphin` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/donkey` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/enderman` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/endermite` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/fox` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/frog` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/ghast` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/glow_squid` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/goat` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/guardian` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/hoglin` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/horse` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/husk` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/llama` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/magma_cube` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/mooshroom` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/mule` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/ocelot` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/panda` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/parrot` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/phantom` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/pig` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/piglin` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/piglin_brute` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/polar_bear` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/rabbit` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_black` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_blue` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_brown` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_cyan` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_gray` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_green` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_light_blue` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_light_gray` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_lime` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_magenta` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_orange` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_pink` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_purple` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_red` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_white` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sheep_yellow` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/shulker` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/silverfish` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/skeleton` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/slime` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/sniffer` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/spider` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/squid` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/stray` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/strider` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/tadpole` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/turtle` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/witch` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/wither_skeleton` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/wolf` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/zoglin` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/zombie` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
+| `naturesaura:animal_spawner/zombified_piglin` | OUT_OF_SCOPE | Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria |
 | `naturesaura:aura_cache` | REPLACE | TFC material compatibility (F-011) |
 | `naturesaura:aura_detector` | KEEP | Nature's Aura definition retained |
 | `naturesaura:aura_timer` | REPLACE | TFC material compatibility (F-011) |
 | `naturesaura:aura_trove` | OUT_OF_SCOPE | Depends on Offering Table output |
 | `naturesaura:auto_crafter` | OUT_OF_SCOPE | Depends on Offering Table output |
-| `naturesaura:blast_furnace_booster` | DISABLE | TFC heating conflict (F-016) |
+| `naturesaura:blast_furnace_booster` | OUT_OF_SCOPE | Requires token_terror |
 | `naturesaura:book` | KEEP | Nature's Aura definition retained |
 | `naturesaura:bottle_two_the_rebottling` | REPLACE | TFC material compatibility (F-011) |
 | `naturesaura:calling_spirit` | REPLACE | TFC material compatibility (F-011) |
@@ -240,7 +241,7 @@ Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. Pr
 | `naturesaura:sky_shovel` | OUT_OF_SCOPE | Sky/Depth chain |
 | `naturesaura:sky_sword` | OUT_OF_SCOPE | Sky/Depth chain |
 | `naturesaura:slime_split_generator` | REPLACE | TFC material compatibility (F-011) |
-| `naturesaura:snow_creator` | DISABLE | TFC world and weather system conflict (F-016) |
+| `naturesaura:snow_creator` | OUT_OF_SCOPE | Requires sky_ingot |
 | `naturesaura:spawn_lamp` | OUT_OF_SCOPE | Depends on Offering Table output |
 | `naturesaura:spring` | OUT_OF_SCOPE | Offering Table output dependent device |
 | `naturesaura:tainted_gold` | REPLACE | TFAura altar metals and compression (F-007) |
@@ -263,5 +264,5 @@ Nature's Aura 41.10 contains 241 recipes. Every recipe ID is classified once. Pr
 | `naturesaura:tree_ritual/token_fear` | REPLACE | TFC saplings and materials (F-010, F-011) |
 | `naturesaura:tree_ritual/token_joy` | REPLACE | TFC saplings and materials (F-010, F-011) |
 | `naturesaura:tree_ritual/token_sorrow` | REPLACE | TFC saplings and materials (F-010, F-011) |
-| `naturesaura:weather_changer` | DISABLE | TFC world and weather system conflict (F-016) |
+| `naturesaura:weather_changer` | OUT_OF_SCOPE | Requires token_euphoria, token_terror |
 | `naturesaura:wood_stand` | KEEP | Nature's Aura definition retained |

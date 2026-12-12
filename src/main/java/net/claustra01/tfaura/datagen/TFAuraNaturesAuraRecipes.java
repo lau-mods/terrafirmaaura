@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.claustra01.tfaura.recipe.RecipePatches;
+import net.claustra01.tfaura.recipe.RecipeScope;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -28,32 +29,6 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
     private static final List<String> IN_SCOPE_RITUALS = List.of(
         "ancient_sapling", "crushing_catalyst", "eye", "nature_altar", "nether_grass_powder",
         "token_anger", "token_fear", "token_joy", "token_sorrow"
-    );
-    private static final List<String> DISABLED_RECIPES = List.of(
-        "altar/gold_powder",
-        "ancient_bark", "ancient_planks", "ancient_planks_from_bark", "ancient_slab", "ancient_stairs", "ancient_stick",
-        "animal_generator", "animal_spawner", "blast_furnace_booster", "oak_generator", "snow_creator", "weather_changer",
-        "tree_ritual/furnace_heater", "tree_ritual/ore_spawn_powder",
-        "animal_spawner/armadillo", "animal_spawner/axolotl", "animal_spawner/bat", "animal_spawner/bee",
-        "animal_spawner/blaze", "animal_spawner/bogged", "animal_spawner/breeze", "animal_spawner/camel",
-        "animal_spawner/cat", "animal_spawner/cave_spider", "animal_spawner/chicken", "animal_spawner/cow",
-        "animal_spawner/creeper", "animal_spawner/dolphin", "animal_spawner/donkey", "animal_spawner/enderman",
-        "animal_spawner/endermite", "animal_spawner/fox", "animal_spawner/frog", "animal_spawner/ghast",
-        "animal_spawner/glow_squid", "animal_spawner/goat", "animal_spawner/guardian", "animal_spawner/hoglin",
-        "animal_spawner/horse", "animal_spawner/husk", "animal_spawner/llama", "animal_spawner/magma_cube",
-        "animal_spawner/mooshroom", "animal_spawner/mule", "animal_spawner/ocelot", "animal_spawner/panda",
-        "animal_spawner/parrot", "animal_spawner/phantom", "animal_spawner/pig", "animal_spawner/piglin",
-        "animal_spawner/piglin_brute", "animal_spawner/polar_bear", "animal_spawner/rabbit", "animal_spawner/sheep_black",
-        "animal_spawner/sheep_blue", "animal_spawner/sheep_brown", "animal_spawner/sheep_cyan",
-        "animal_spawner/sheep_gray", "animal_spawner/sheep_green", "animal_spawner/sheep_light_blue",
-        "animal_spawner/sheep_light_gray", "animal_spawner/sheep_lime", "animal_spawner/sheep_magenta",
-        "animal_spawner/sheep_orange", "animal_spawner/sheep_pink", "animal_spawner/sheep_purple",
-        "animal_spawner/sheep_red", "animal_spawner/sheep_white", "animal_spawner/sheep_yellow",
-        "animal_spawner/shulker", "animal_spawner/silverfish", "animal_spawner/skeleton", "animal_spawner/slime",
-        "animal_spawner/sniffer", "animal_spawner/spider", "animal_spawner/squid", "animal_spawner/stray",
-        "animal_spawner/strider", "animal_spawner/tadpole", "animal_spawner/turtle", "animal_spawner/witch",
-        "animal_spawner/wither_skeleton", "animal_spawner/wolf", "animal_spawner/zoglin", "animal_spawner/zombie",
-        "animal_spawner/zombified_piglin"
     );
     private final PackOutput.PathProvider recipes;
 
@@ -95,14 +70,20 @@ public class TFAuraNaturesAuraRecipes implements DataProvider {
 
         final JsonObject disabled = JsonParser.parseString(
             "{\"neoforge:conditions\":[{\"type\":\"neoforge:false\"}]}").getAsJsonObject();
-        for (String path : DISABLED_RECIPES) {
-            save(cache, path, disabled.deepCopy(), writes);
-        }
+        RecipeScope.entries().forEach((path, entry) -> {
+            if (entry.kind() == RecipeScope.Kind.DISABLE) {
+                save(cache, path, disabled.deepCopy(), writes);
+            }
+        });
 
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
     private void save(CachedOutput cache, String path, JsonObject recipe, List<CompletableFuture<?>> writes) {
+        final RecipeScope.Entry entry = RecipeScope.entries().get(path);
+        if (entry == null || entry.kind() == RecipeScope.Kind.KEEP || entry.kind() == RecipeScope.Kind.OUT_OF_SCOPE) {
+            throw new IllegalStateException("Cannot override Nature's Aura recipe outside TFAura scope: " + path);
+        }
         final Path target = recipes.json(ResourceLocation.fromNamespaceAndPath("naturesaura", path));
         writes.add(DataProvider.saveStable(cache, recipe, target));
     }

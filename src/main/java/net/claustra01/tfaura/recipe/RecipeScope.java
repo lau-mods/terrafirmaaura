@@ -13,41 +13,41 @@ public final class RecipeScope {
 
     private static final String CLASSIFICATION = """
 altar/amethyst	KEEP	Nature's Aura definition retained
-altar/arrow	KEEP	Nature's Aura definition retained
+altar/arrow	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/blaze	KEEP	Nature's Aura definition retained
 altar/bone	KEEP	Nature's Aura definition retained
-altar/breath	KEEP	Nature's Aura definition retained
-altar/chorus	KEEP	Nature's Aura definition retained
-altar/coal	KEEP	Nature's Aura definition retained
-altar/crimson_fungus	KEEP	Nature's Aura definition retained
-altar/egg	REPLACE	TFC material compatibility (F-011)
-altar/ender_pearl	KEEP	Nature's Aura definition retained
-altar/fermented	KEEP	Nature's Aura definition retained
-altar/ghast_tear	KEEP	Nature's Aura definition retained
-altar/gilded_blackstone	KEEP	Nature's Aura definition retained
+altar/breath	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/chorus	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/coal	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/crimson_fungus	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/egg	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/ender_pearl	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/fermented	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/ghast_tear	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/gilded_blackstone	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/glowstone	KEEP	Nature's Aura definition retained
 altar/gold_powder	DISABLE	Gold powder moved to the TFC quern (F-011)
 altar/infused_iron	REPLACE	TFAura altar metals and compression (F-007)
 altar/infused_iron_block	REPLACE	TFAura altar metals and compression (F-007)
 altar/infused_stone	REPLACE	TFC material compatibility (F-011)
-altar/lead	KEEP	Nature's Aura definition retained
-altar/leather	KEEP	Nature's Aura definition retained
-altar/milk	KEEP	Nature's Aura definition retained
+altar/lead	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/leather	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/milk	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/mud	KEEP	Nature's Aura definition retained
-altar/nether_wart	KEEP	Nature's Aura definition retained
+altar/nether_wart	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/nether_wart_crushing	KEEP	Nature's Aura definition retained
-altar/potato	KEEP	Nature's Aura definition retained
-altar/prismarine	KEEP	Nature's Aura definition retained
-altar/prismarine_crystal	KEEP	Nature's Aura definition retained
-altar/rabbit_foot	KEEP	Nature's Aura definition retained
+altar/potato	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/prismarine	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/prismarine_crystal	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/rabbit_foot	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/sand	REPLACE	TFC material compatibility (F-011)
-altar/soul_sand	KEEP	Nature's Aura definition retained
+altar/soul_sand	OUT_OF_SCOPE	Requires conversion_catalyst
 altar/soul_sand_crushing	KEEP	Nature's Aura definition retained
 altar/sugar	KEEP	Nature's Aura definition retained
 altar/tainted_gold	REPLACE	TFAura altar metals and compression (F-007)
 altar/tainted_gold_block	REPLACE	TFAura altar metals and compression (F-007)
-altar/warped_fungus	KEEP	Nature's Aura definition retained
-altar/water	REPLACE	TFC material compatibility (F-011)
+altar/warped_fungus	OUT_OF_SCOPE	Requires conversion_catalyst
+altar/water	OUT_OF_SCOPE	Requires conversion_catalyst
 ancient_bark	DISABLE	Ancient Wood replaced by TFAura wood (F-001)
 ancient_planks	DISABLE	Ancient Wood replaced by TFAura wood (F-001)
 ancient_planks_from_bark	DISABLE	Ancient Wood replaced by TFAura wood (F-001)
@@ -56,85 +56,85 @@ ancient_stairs	DISABLE	Ancient Wood replaced by TFAura wood (F-001)
 ancient_stick	DISABLE	Ancient Wood replaced by TFAura wood (F-001)
 animal_container	REPLACE	TFC material compatibility (F-011)
 animal_generator	DISABLE	TFC animal spawning conflict (F-016)
-animal_spawner	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/armadillo	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/axolotl	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/bat	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/bee	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/blaze	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/bogged	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/breeze	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/camel	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/cat	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/cave_spider	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/chicken	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/cow	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/creeper	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/dolphin	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/donkey	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/enderman	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/endermite	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/fox	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/frog	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/ghast	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/glow_squid	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/goat	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/guardian	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/hoglin	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/horse	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/husk	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/llama	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/magma_cube	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/mooshroom	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/mule	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/ocelot	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/panda	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/parrot	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/phantom	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/pig	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/piglin	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/piglin_brute	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/polar_bear	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/rabbit	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_black	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_blue	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_brown	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_cyan	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_gray	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_green	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_light_blue	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_light_gray	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_lime	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_magenta	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_orange	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_pink	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_purple	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_red	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_white	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sheep_yellow	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/shulker	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/silverfish	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/skeleton	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/slime	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/sniffer	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/spider	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/squid	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/stray	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/strider	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/tadpole	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/turtle	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/witch	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/wither_skeleton	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/wolf	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/zoglin	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/zombie	DISABLE	TFC animal system conflict (F-016)
-animal_spawner/zombified_piglin	DISABLE	TFC animal system conflict (F-016)
+animal_spawner	OUT_OF_SCOPE	Requires sky_ingot, token_euphoria
+animal_spawner/armadillo	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/axolotl	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/bat	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/bee	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/blaze	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/bogged	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/breeze	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/camel	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/cat	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/cave_spider	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/chicken	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/cow	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/creeper	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/dolphin	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/donkey	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/enderman	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/endermite	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/fox	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/frog	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/ghast	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/glow_squid	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/goat	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/guardian	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/hoglin	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/horse	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/husk	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/llama	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/magma_cube	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/mooshroom	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/mule	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/ocelot	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/panda	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/parrot	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/phantom	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/pig	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/piglin	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/piglin_brute	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/polar_bear	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/rabbit	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_black	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_blue	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_brown	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_cyan	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_gray	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_green	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_light_blue	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_light_gray	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_lime	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_magenta	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_orange	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_pink	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_purple	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_red	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_white	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sheep_yellow	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/shulker	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/silverfish	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/skeleton	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/slime	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/sniffer	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/spider	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/squid	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/stray	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/strider	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/tadpole	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/turtle	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/witch	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/wither_skeleton	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/wolf	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/zoglin	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/zombie	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
+animal_spawner/zombified_piglin	OUT_OF_SCOPE	Requires the Altar of Birthing, which requires Sky Ingot and Token of Euphoria
 aura_cache	REPLACE	TFC material compatibility (F-011)
 aura_detector	KEEP	Nature's Aura definition retained
 aura_timer	REPLACE	TFC material compatibility (F-011)
 aura_trove	OUT_OF_SCOPE	Depends on Offering Table output
 auto_crafter	OUT_OF_SCOPE	Depends on Offering Table output
-blast_furnace_booster	DISABLE	TFC heating conflict (F-016)
+blast_furnace_booster	OUT_OF_SCOPE	Requires token_terror
 book	KEEP	Nature's Aura definition retained
 bottle_two_the_rebottling	REPLACE	TFC material compatibility (F-011)
 calling_spirit	REPLACE	TFC material compatibility (F-011)
@@ -228,7 +228,7 @@ sky_shoes	OUT_OF_SCOPE	Sky/Depth chain
 sky_shovel	OUT_OF_SCOPE	Sky/Depth chain
 sky_sword	OUT_OF_SCOPE	Sky/Depth chain
 slime_split_generator	REPLACE	TFC material compatibility (F-011)
-snow_creator	DISABLE	TFC world and weather system conflict (F-016)
+snow_creator	OUT_OF_SCOPE	Requires sky_ingot
 spawn_lamp	OUT_OF_SCOPE	Depends on Offering Table output
 spring	OUT_OF_SCOPE	Offering Table output dependent device
 tainted_gold	REPLACE	TFAura altar metals and compression (F-007)
@@ -251,7 +251,7 @@ tree_ritual/token_anger	REPLACE	TFC saplings and materials (F-010, F-011)
 tree_ritual/token_fear	REPLACE	TFC saplings and materials (F-010, F-011)
 tree_ritual/token_joy	REPLACE	TFC saplings and materials (F-010, F-011)
 tree_ritual/token_sorrow	REPLACE	TFC saplings and materials (F-010, F-011)
-weather_changer	DISABLE	TFC world and weather system conflict (F-016)
+weather_changer	OUT_OF_SCOPE	Requires token_euphoria, token_terror
 wood_stand	KEEP	Nature's Aura definition retained
 """;
 

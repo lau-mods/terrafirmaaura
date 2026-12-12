@@ -70,13 +70,9 @@ public class TFAuraItemSizes extends JsonCodecProvider<ItemSizeDefinition> {
             na("slime_split_generator"));
         size("large_very_heavy", Size.LARGE, Weight.VERY_HEAVY,
             na("animal_generator"),
-            na("animal_spawner"),
-            na("blast_furnace_booster"),
             na("chunk_loader"),
             na("furnace_heater"),
-            na("oak_generator"),
-            na("snow_creator"),
-            na("weather_changer"));
+            na("oak_generator"));
         size("large_light", Size.LARGE, Weight.LIGHT,
             na("nature_altar"),
             na("wood_stand"),

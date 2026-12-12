@@ -31,8 +31,7 @@ public final class RecipeScopeGameTest {
     private static final String RECIPE_DIR = "data/naturesaura/recipe/";
     private static final String DISABLED_CONDITION = "neoforge:false";
     private static final Set<String> SUPPLY_DEVICES = Set.of(
-        "oak_generator", "animal_generator", "animal_spawner", "furnace_heater",
-        "blast_furnace_booster", "snow_creator", "weather_changer"
+        "oak_generator", "animal_generator", "furnace_heater"
     );
 
     private RecipeScopeGameTest() {
@@ -88,13 +87,22 @@ public final class RecipeScopeGameTest {
             }
         }
 
-        for (String id : new String[]{"offering_table", "offering/sky_ingot", "sky_pickaxe", "depth_sword"}) {
+        for (String id : new String[]{
+            "offering_table", "offering/sky_ingot", "sky_pickaxe", "depth_sword", "tree_ritual/conversion_catalyst",
+            "altar/egg", "altar/water", "animal_spawner", "animal_spawner/cow", "blast_furnace_booster",
+            "snow_creator", "weather_changer"
+        }) {
+            helper.assertTrue(RecipeScope.entries().get(id).kind() == RecipeScope.Kind.OUT_OF_SCOPE,
+                "Offering Table recipe must remain outside TFAura scope: " + id);
             helper.assertTrue(helper.getLevel().getRecipeManager()
                     .byKey(ResourceLocation.fromNamespaceAndPath("naturesaura", id)).isPresent(),
                 "Nature's Aura recipe is missing: " + id);
         }
 
-        for (String item : new String[]{"sky_pickaxe", "sky_chest", "depth_pickaxe", "depth_chest", "rf_converter", "spring"}) {
+        for (String item : new String[]{
+            "sky_pickaxe", "sky_chest", "depth_pickaxe", "depth_chest", "rf_converter", "spring",
+            "animal_spawner", "blast_furnace_booster", "snow_creator", "weather_changer"
+        }) {
             helper.assertTrue(!DisabledContent.items().contains(item(item)),
                 "Out-of-scope content has a disabled marker: " + item);
         }

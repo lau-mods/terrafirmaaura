@@ -26,8 +26,7 @@ public final class DisabledContent {
     private static Set<Item> build() {
         final Set<Item> items = new LinkedHashSet<>();
         for (String path : new String[]{
-            "oak_generator", "animal_generator", "animal_spawner", "furnace_heater",
-            "blast_furnace_booster", "snow_creator", "weather_changer"
+            "oak_generator", "animal_generator", "furnace_heater"
         }) {
             items.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("naturesaura", path)));
         }

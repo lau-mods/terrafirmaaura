@@ -10,10 +10,8 @@ import java.util.Map;
 /** Material substitutions applied to Nature's Aura recipe JSON by datagen and verified by GameTest. */
 public final class RecipePatches {
     public static final Map<String, Patch> RECIPES = Map.ofEntries(
-        Map.entry("altar/egg", patch(refs("minecraft:apple", "tfc:food/red_apple"), refs())),
         Map.entry("altar/infused_stone", patch(refs("minecraft:stone", "#c:stones/raw"), refs())),
         Map.entry("altar/sand", patch(refs("minecraft:cobblestone", "#c:cobblestones/normal"), refs())),
-        Map.entry("altar/water", patch(refs("minecraft:glass_bottle", "#tfc:glass_bottles"), refs())),
         Map.entry("animal_container", patch(
             refs("minecraft:wheat", "tfc:food/wheat_grain", "minecraft:wheat_seeds", "tfc:seeds/wheat"), refs())),
         Map.entry("aura_cache", patch(refs("naturesaura:infused_iron", "tfaura:metal/ingot/infused_iron"), refs())),
