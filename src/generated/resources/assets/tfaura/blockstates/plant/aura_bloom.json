@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "tfaura:block/plant/aura_bloom"
+    }
+  }
+}

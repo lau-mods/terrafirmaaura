@@ -1,0 +1,58 @@
+{
+  "parallel": 3,
+  "gradle": {
+    "compile": "classes",
+    "build": "build",
+    "gameTest": "runGameTestServer"
+  },
+  "agents": {
+    "plan": {
+      "type": "opencode",
+      "command": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "max"
+    },
+    "implementation": {
+      "type": "opencode",
+      "command": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "high"
+    },
+    "codeReview": {
+      "type": "opencode",
+      "command": "opencode",
+      "initial": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": "high"
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": "high"
+      }
+    },
+    "e2eReview": {
+      "type": "opencode",
+      "command": "opencode",
+      "initial": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": "high"
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": "high"
+      }
+    }
+  },
+  "runtime": {
+    "command": ".harness-state/runtime/pilot/node_modules/.bin/mct",
+    "server": {
+      "directory": ".harness-state/runtime/server",
+      "command": ["./run.sh", "--nogui"],
+      "address": "127.0.0.1:25603",
+      "world": "harness-world"
+    },
+    "clients": ["tfaura-a"],
+    "deploy": [],
+    "logs": []
+  }
+}

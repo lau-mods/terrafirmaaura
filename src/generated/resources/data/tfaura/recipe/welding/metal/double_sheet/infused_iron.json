@@ -1,0 +1,14 @@
+{
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:sheets/infused_iron"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfaura:metal/double_sheet/infused_iron"
+  },
+  "second_input": {
+    "tag": "c:sheets/infused_iron"
+  },
+  "tier": 2
+}

@@ -1,0 +1,11 @@
+{
+  "type": "tfc:heating",
+  "ingredient": {
+    "tag": "c:sheets/sky"
+  },
+  "result_fluid": {
+    "amount": 200,
+    "id": "tfc:metal/sky"
+  },
+  "temperature": 1540.0
+}

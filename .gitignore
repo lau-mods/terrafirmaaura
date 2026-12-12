@@ -34,9 +34,10 @@ bin/
 
 ### Minecraft Modding ###
 run/
+.tmp/
 !**/src/**/run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-
-.tmp/
+.harness-state/runs/
+.harness-state/runtime/

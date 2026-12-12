@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "tfaura:wood/slab/ancient"
+    },
+    "type=double": {
+      "model": "tfaura:wood/planks/ancient"
+    },
+    "type=top": {
+      "model": "tfaura:wood/slab/ancient_top"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "naturesaura:token_joy"
+    },
+    "F": {
+      "item": "minecraft:peony"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "P": {
+      "tag": "tfc:lumber"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "IFI",
+    "PIP"
+  ],
+  "result": {
+    "id": "naturesaura:flower_generator"
+  }
+}

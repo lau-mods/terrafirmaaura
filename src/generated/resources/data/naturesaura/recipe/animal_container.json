@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": {
+      "item": "naturesaura:infused_brick"
+    },
+    "E": {
+      "item": "naturesaura:eye"
+    },
+    "S": {
+      "item": "tfc:seeds/wheat"
+    },
+    "W": {
+      "item": "tfc:food/wheat_grain"
+    }
+  },
+  "pattern": [
+    "SES",
+    "WBW",
+    "BBB"
+  ],
+  "result": {
+    "id": "naturesaura:animal_container"
+  }
+}

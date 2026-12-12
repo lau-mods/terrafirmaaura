@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": {
+      "tag": "tfc:dirt"
+    },
+    "H": {
+      "item": "naturesaura:infused_iron_hoe"
+    },
+    "W": {
+      "tag": "tfc:lumber"
+    }
+  },
+  "pattern": [
+    "WHW",
+    "WDW",
+    "WWW"
+  ],
+  "result": {
+    "id": "naturesaura:farming_stencil"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "A": {
+      "item": "tfaura:wood/lumber/ancient"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "S": {
+      "item": "tfaura:wood/lumber/ancient"
+    }
+  },
+  "pattern": [
+    "IA ",
+    "AGA",
+    " AS"
+  ],
+  "result": {
+    "id": "naturesaura:range_visualizer"
+  }
+}

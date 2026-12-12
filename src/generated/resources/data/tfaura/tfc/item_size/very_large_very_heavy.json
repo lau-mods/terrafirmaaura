@@ -1,0 +1,12 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:infused_iron_axe"
+    },
+    {
+      "item": "naturesaura:infused_iron_sword"
+    }
+  ],
+  "size": "very_large",
+  "weight": "very_heavy"
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "R": {
+      "tag": "c:ingots/wrought_iron"
+    }
+  },
+  "pattern": [
+    "RIR",
+    "IEI",
+    "RHR"
+  ],
+  "result": {
+    "id": "naturesaura:hopper_upgrade"
+  }
+}

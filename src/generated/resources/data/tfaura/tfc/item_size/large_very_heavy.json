@@ -1,0 +1,18 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:animal_generator"
+    },
+    {
+      "item": "naturesaura:chunk_loader"
+    },
+    {
+      "item": "naturesaura:furnace_heater"
+    },
+    {
+      "item": "naturesaura:oak_generator"
+    }
+  ],
+  "size": "large",
+  "weight": "very_heavy"
+}

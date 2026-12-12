@@ -36,25 +36,27 @@ displayName="${mod_name}" #mandatory
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="tfaura.png" #optional
+#logoFile="examplemod.png" #optional
 
 # A text field displayed in the mod UI
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors="claustra01"
+#authors=""
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-TerraFirmaCraft compatibility content for Nature's Aura.
+TerraFirmaAura integrates TerraFirmaCraft with Nature's Aura.
 '''
+
+# The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
+[[mixins]]
+config="${mod_id}.mixins.json"
 
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
 #file="META-INF/accesstransformer.cfg"
-
-# The coremods config file path is not configurable and is always loaded from META-INF/coremods.json
 
 # A dependency - use the . to indicate dependency for a specific modid. Dependencies are optional.
 [[dependencies.${mod_id}]] #optional
@@ -85,23 +87,23 @@ TerraFirmaCraft compatibility content for Nature's Aura.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="patchouli"
-    type="required"
-    versionRange="${patchouli_version_range}"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
     modId="tfc"
     type="required"
-    versionRange="${tfc_version_range}"
+    versionRange="[${tfc_version},)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="naturesaura"
     type="required"
-    versionRange="${natures_aura_version_range}"
+    versionRange="[${natures_aura_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="patchouli"
+    type="required"
+    versionRange="[${patchouli_version},)"
     ordering="AFTER"
     side="BOTH"
 

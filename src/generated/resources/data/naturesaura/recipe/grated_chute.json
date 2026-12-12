@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "c:chests/wooden"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "ICI",
+    " I "
+  ],
+  "result": {
+    "id": "naturesaura:grated_chute"
+  }
+}

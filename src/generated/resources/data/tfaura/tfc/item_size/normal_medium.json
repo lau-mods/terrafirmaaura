@@ -1,0 +1,24 @@
+{
+  "ingredient": [
+    {
+      "item": "naturesaura:aura_bottle"
+    },
+    {
+      "item": "naturesaura:bottle_two_the_rebottling"
+    },
+    {
+      "item": "naturesaura:vacuum_bottle"
+    },
+    {
+      "item": "naturesaura:end_city_finder"
+    },
+    {
+      "item": "naturesaura:fortress_finder"
+    },
+    {
+      "item": "naturesaura:outpost_finder"
+    }
+  ],
+  "size": "normal",
+  "weight": "medium"
+}

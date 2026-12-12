@@ -1,0 +1,60 @@
+{
+  "ingredient": [
+    {
+      "item": "tfaura:plant/aura_bloom"
+    },
+    {
+      "item": "tfaura:plant/aura_cactus"
+    },
+    {
+      "item": "tfaura:plant/aura_mushroom"
+    },
+    {
+      "item": "tfaura:plant/crimson_aura_mushroom"
+    },
+    {
+      "item": "tfaura:plant/warped_aura_mushroom"
+    },
+    {
+      "item": "naturesaura:aura_bloom"
+    },
+    {
+      "item": "naturesaura:aura_cactus"
+    },
+    {
+      "item": "naturesaura:aura_mushroom"
+    },
+    {
+      "item": "naturesaura:crimson_aura_mushroom"
+    },
+    {
+      "item": "naturesaura:warped_aura_mushroom"
+    },
+    {
+      "item": "naturesaura:end_flower"
+    },
+    {
+      "item": "naturesaura:nether_grass"
+    },
+    {
+      "item": "naturesaura:nether_wart_mushroom"
+    },
+    {
+      "item": "naturesaura:gold_leaf"
+    },
+    {
+      "item": "naturesaura:gold_powder"
+    },
+    {
+      "item": "naturesaura:effect_powder"
+    },
+    {
+      "item": "naturesaura:calling_spirit"
+    },
+    {
+      "item": "naturesaura:crimson_meal"
+    }
+  ],
+  "size": "tiny",
+  "weight": "very_light"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": {
+      "tag": "c:cobblestones/mossy"
+    },
+    "I": {
+      "item": "tfaura:metal/ingot/infused_iron"
+    },
+    "W": {
+      "item": "naturesaura:token_joy"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CWC",
+    "ICI"
+  ],
+  "result": {
+    "id": "naturesaura:moss_generator"
+  }
+}

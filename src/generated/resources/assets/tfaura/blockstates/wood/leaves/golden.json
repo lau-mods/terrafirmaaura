@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "tfaura:wood/leaves/golden"
+    },
+    "stage=1": {
+      "model": "tfaura:wood/leaves/golden"
+    },
+    "stage=2": {
+      "model": "tfaura:wood/leaves/golden"
+    },
+    "stage=3": {
+      "model": "tfaura:wood/leaves/golden"
+    }
+  }
+}

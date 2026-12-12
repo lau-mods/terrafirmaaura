@@ -1,4 +1,13 @@
 {
-  "type": "tfaura:crimson_aura_mushroom",
-  "config": {}
+  "type": "tfaura:aura_plant",
+  "config": {
+    "block": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "tfaura:plant/crimson_aura_mushroom"
+      }
+    },
+    "nether": true,
+    "chance": 10
+  }
 }

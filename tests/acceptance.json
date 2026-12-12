@@ -1,0 +1,380 @@
+{
+  "gameTests": [
+    {
+      "acId": "AC-F001-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientwoodformsandassetsareregistered"
+    },
+    {
+      "acId": "AC-F001-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "woodprocessingandfellingmatchtfc"
+    },
+    {
+      "acId": "AC-F001-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientsaplinggrowsaftereighttfcdays"
+    },
+    {
+      "acId": "AC-F001-004",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "treeritualacceptseligiblesaplingsonly"
+    },
+    {
+      "acId": "AC-F005-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "metalformsandfluidsareregistered"
+    },
+    {
+      "acId": "AC-F006-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "heatingconvertsformsatmeltingpoint"
+    },
+    {
+      "acId": "AC-F006-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "forgingandweldingrespecttierandtemperature"
+    },
+    {
+      "acId": "AC-F006-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturesauraingotsstayindependent"
+    },
+    {
+      "acId": "AC-F007-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "altarconvertstfcmetalstotfauraingots"
+    },
+    {
+      "acId": "AC-F007-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "compressionanddecompressionroundtriptfaurametals"
+    },
+    {
+      "acId": "AC-F010-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "treeritualacceptseligiblesaplingsonly"
+    },
+    {
+      "acId": "AC-F010-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "altaracceptstfcconstructionmaterials"
+    },
+    {
+      "acId": "AC-F003-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantsfollowsupportanddropthemselves"
+    },
+    {
+      "acId": "AC-F003-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "overworldplantsuseclimateandlandplants"
+    },
+    {
+      "acId": "AC-F003-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "netherplantsonlygenerateonmatchingnylium"
+    },
+    {
+      "acId": "AC-F003-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturalplantssupplyauraonce"
+    },
+    {
+      "acId": "AC-F008-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "toolsareforgedandassembledwithbonus"
+    },
+    {
+      "acId": "AC-F008-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "armorisforgedweldedandkeepsability"
+    },
+    {
+      "acId": "AC-F008-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "equipmentheatingusesmetalanddurability"
+    },
+    {
+      "acId": "AC-F009-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "mossyrocksconvertandkeepsharedstate"
+    },
+    {
+      "acId": "AC-F009-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "shovelgrassifiesandpavestfcsoil"
+    },
+    {
+      "acId": "AC-F009-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "hoeaddscropseedonlyunderrules"
+    },
+    {
+      "acId": "AC-F012-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "absorberconsumesdedicatedflowers"
+    },
+    {
+      "acId": "AC-F012-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "swamphomirevertsmossyrocks"
+    },
+    {
+      "acId": "AC-F012-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "shootingmarkrewardstfcprojectiles"
+    },
+    {
+      "acId": "AC-F013-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostthresholdsandcosts"
+    },
+    {
+      "acId": "AC-F013-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostadvancestfcplants"
+    },
+    {
+      "acId": "AC-F013-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantboostgrassifiesandseparatestargets"
+    },
+    {
+      "acId": "AC-F013-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "explicitauraplanttagworksacrossnamespaces"
+    },
+    {
+      "acId": "AC-F014-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecaythresholdsandtargets"
+    },
+    {
+      "acId": "AC-F014-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecayhonorspowderandconfig"
+    },
+    {
+      "acId": "AC-F014-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecaywitherstfcplants"
+    },
+    {
+      "acId": "AC-F014-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecayconvertsleavesandkeepsnether"
+    },
+    {
+      "acId": "AC-F014-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "explicitauraplanttagworksacrossnamespaces"
+    },
+    {
+      "acId": "AC-F015-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "mammalsbreedonlywhenready"
+    },
+    {
+      "acId": "AC-F015-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "oviparoushensgetfertilizedandlayhatchingeggs"
+    },
+    {
+      "acId": "AC-F015-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "angertargetsneutralandtfcanimals"
+    },
+    {
+      "acId": "AC-F002-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "ancientleavesholdanddecayaura"
+    },
+    {
+      "acId": "AC-F002-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "goldenfiberconvertsandpropagates"
+    },
+    {
+      "acId": "AC-F002-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "decayedleavesvanishwithoutresources"
+    },
+    {
+      "acId": "AC-F004-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "brilliantgrassassetsareabsent"
+    },
+    {
+      "acId": "AC-F004-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "externalfiberworkswithtfaurarecipes"
+    },
+    {
+      "acId": "AC-F011-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "goldpowderandbrickusetfcmaterials"
+    },
+    {
+      "acId": "AC-F011-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "replacementrecipesuseavailabletfcmaterials"
+    },
+    {
+      "acId": "AC-F016-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "naturesaurarecipesarefullyclassified"
+    },
+    {
+      "acId": "AC-F016-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "offeringtablechainisuntouched"
+    },
+    {
+      "acId": "AC-F016-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "disabledrecipesandtooltipsarescoped"
+    },
+    {
+      "acId": "AC-F016-004",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "dependencysystemsstayunmodified"
+    },
+    {
+      "acId": "AC-F017-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "itemsizesmatchtfcequivalents"
+    },
+    {
+      "acId": "AC-F017-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "creativetabandlanguagesarecomplete"
+    },
+    {
+      "acId": "AC-F017-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "resourcesresolveandmatchfeatures"
+    },
+    {
+      "acId": "AC-F018-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "requireddependenciesboot"
+    },
+    {
+      "acId": "AC-F018-002",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "inscopeintegrationprogresses"
+    },
+    {
+      "acId": "AC-F018-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "statespersistandsync"
+    },
+    {
+      "acId": "AC-F018-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "chunkunloadkeepstfaurastate"
+    }
+  ],
+  "e2e": [
+    {
+      "acId": "AC-F001-001",
+      "scenario": "tests/e2e/ancient-wood.mjs"
+    },
+    {
+      "acId": "AC-F005-002",
+      "scenario": "tests/e2e/metal-display.mjs"
+    },
+    {
+      "acId": "AC-F003-001",
+      "scenario": "tests/e2e/aura-plants.mjs"
+    },
+    {
+      "acId": "AC-F008-003",
+      "scenario": "tests/e2e/infused-iron-equipment.mjs"
+    },
+    {
+      "acId": "AC-F002-003",
+      "scenario": "tests/e2e/ancient-leaves.mjs"
+    },
+    {
+      "acId": "AC-F016-003",
+      "scenario": "tests/e2e/disabled-content.mjs"
+    },
+    {
+      "acId": "AC-F017-002",
+      "scenario": "tests/e2e/item-size-display.mjs"
+    },
+    {
+      "acId": "AC-F017-003",
+      "scenario": "tests/e2e/item-size-display.mjs"
+    },
+    {
+      "acId": "AC-F018-001",
+      "scenario": "tests/e2e/new-world-integration.mjs"
+    },
+    {
+      "acId": "AC-F018-002",
+      "scenario": "tests/e2e/new-world-integration.mjs"
+    },
+    {
+      "acId": "AC-F018-003",
+      "scenario": "tests/e2e/new-world-integration.mjs"
+    }
+  ]
+}

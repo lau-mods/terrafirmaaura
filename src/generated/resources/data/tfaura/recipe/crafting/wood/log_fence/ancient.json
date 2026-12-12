@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "tfaura:wood/lumber/ancient"
+    },
+    "P": {
+      "tag": "tfc:ancient_logs"
+    }
+  },
+  "pattern": [
+    "PLP",
+    "PLP"
+  ],
+  "result": {
+    "count": 8,
+    "id": "tfaura:wood/log_fence/ancient"
+  }
+}

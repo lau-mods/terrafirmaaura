@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tfaura:block/wood/bark_top/ancient",
+    "side": "tfaura:block/wood/bark/ancient"
+  }
+}
