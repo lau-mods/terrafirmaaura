@@ -29,7 +29,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -37,6 +39,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.util.List;
 import java.util.function.BiPredicate;
+import java.util.stream.Collectors;
 
 @GameTestHolder(TerraFirmaAura.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -214,6 +217,40 @@ public final class PlantDecayGameTest {
     public static void plantDecayHonorsPowderAndConfig(GameTestHelper helper) {
         assertPowderProtectsPlants(helper, PlantEffectTestSupport.spot(helper, 3_000, 0), TFCPlantDecayEffect.NAME);
         assertPowderProtectsPlants(helper, PlantEffectTestSupport.spot(helper, 3_300, 0), NaturesAuraGrassDieWrapper.NAME);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty3x3x3")
+    public static void explicitAuraPlantTagWorksAcrossNamespaces(GameTestHelper helper) {
+        final ServerLevel level = helper.getLevel();
+        final BlockPos spot = PlantEffectTestSupport.spot(helper, 4_500, 0);
+        final BlockPos pos = spot.above();
+        final Block sapling = Blocks.OAK_SAPLING;
+        final ExposedDecay decay = new ExposedDecay();
+        final var boost = new PlantBoostGameTest.ExposedBoost();
+
+        try {
+            level.setBlockAndUpdate(spot, Blocks.DIRT.defaultBlockState());
+            level.setBlockAndUpdate(pos, sapling.defaultBlockState());
+            helper.assertTrue(decay.isTarget(level.getBlockState(pos), pos), "The tagged vanilla sapling was not a decay target");
+
+            PlantEffectTestSupport.setAura(level, spot, 250_000);
+            helper.assertTrue(boost.calc(level, spot, 250_000), "The boost control did not activate");
+            long growthSeed = 0;
+            while (RandomSource.create(growthSeed).nextInt(7) != 0) {
+                growthSeed++;
+            }
+            helper.assertTrue(boost.applyBoost(level, pos, spot, RandomSource.create(growthSeed))
+                && level.getBlockState(pos).getValue(SaplingBlock.STAGE) == 1, "The tagged vanilla sapling was not boosted");
+
+            PlantEffectTestSupport.setAura(level, spot, -1_000_000);
+            helper.assertTrue(decay.calc(level, spot, -1_000_000), "The decay control did not activate");
+            decay.decay(level, pos, RandomSource.create(seedFor(decay.saplingChance(), true)));
+            helper.assertTrue(level.getBlockState(pos).isAir(), "The tagged vanilla sapling was not withered");
+        } finally {
+            PlantEffectTestSupport.setAura(level, spot, 0);
+            PlantEffectTestSupport.release(helper, spot);
+        }
         helper.succeed();
     }
 

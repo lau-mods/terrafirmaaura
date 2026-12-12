@@ -26,10 +26,7 @@ public final class TFAuraBlocks {
     private static Map<AuraPlant, DeferredBlock<Block>> registerPlants() {
         final Map<AuraPlant, DeferredBlock<Block>> plants = new EnumMap<>(AuraPlant.class);
         for (AuraPlant plant : AuraPlant.VALUES) {
-            plants.put(plant, BLOCKS.register(plant.path(), () -> new AuraPlantBlock(
-                AuraPlantBlock.defaultProperties(),
-                plant
-            )));
+            plants.put(plant, BLOCKS.register(plant.path(), () -> new AuraPlantBlock(plant)));
         }
         return Collections.unmodifiableMap(plants);
     }

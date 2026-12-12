@@ -8,36 +8,33 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class AuraPlantBlock extends BushBlock implements EntityBlock {
-    private static final VoxelShape SHAPE = Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0);
     private static final MapCodec<AuraPlantBlock> CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(AuraPlant.CODEC.fieldOf("plant").forGetter(block -> block.plant))
-            .apply(instance, plant -> new AuraPlantBlock(defaultProperties(), plant)));
+            .apply(instance, AuraPlantBlock::new));
 
     private final AuraPlant plant;
 
-    public AuraPlantBlock(Properties properties, AuraPlant plant) {
-        super(properties);
-        this.plant = plant;
-    }
-
-    public static BlockBehaviour.Properties defaultProperties() {
-        return BlockBehaviour.Properties.of()
+    public AuraPlantBlock(AuraPlant plant) {
+        super(Properties.of()
+            .mapColor(plant.mapColor())
+            .lightLevel(state -> plant.lightLevel())
             .noCollission()
+            .noOcclusion()
+            .speedFactor(0.8F)
             .instabreak()
-            .sound(SoundType.GRASS);
+            .sound(SoundType.GRASS));
+        this.plant = plant;
     }
 
     @Override
@@ -52,7 +49,7 @@ public class AuraPlantBlock extends BushBlock implements EntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return plant.shape();
     }
 
     @Override

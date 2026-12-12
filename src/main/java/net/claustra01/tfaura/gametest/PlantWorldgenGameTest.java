@@ -134,8 +134,17 @@ public final class PlantWorldgenGameTest {
         final BlockPos crimsonArea = center.offset(0, 0, 0);
         fillArea(level, crimsonArea, Blocks.CRIMSON_NYLIUM);
         final Block crimsonBlock = TFAuraBlocks.plant(crimson).get();
-        placeUntilPlaced(level, configured, crimson, crimsonArea, 300, crimsonBlock);
+        final int crimsonSeed = placeUntilPlaced(level, configured, crimson, crimsonArea, 300, crimsonBlock);
         assertGeneratedOnlyOn(helper, level, crimsonArea, crimsonBlock, Blocks.CRIMSON_NYLIUM);
+        for (int dx = -13; dx <= 13; dx++) {
+            for (int dz = -13; dz <= 13; dz++) {
+                level.setBlockAndUpdate(crimsonArea.offset(dx, 1, dz), Blocks.STONE.defaultBlockState());
+            }
+        }
+        helper.assertTrue(!placedFeature(configured, crimson).place(level, level.getChunkSource().getGenerator(),
+                RandomSource.create(crimsonSeed), crimsonArea), "The Nether feature placed a plant in an occupied patch");
+        helper.assertTrue(countBlocks(level, crimsonArea, Blocks.STONE) == 27 * 27,
+            "A Nether aura plant overwrote an existing block above nylium");
 
         final BlockPos warpedArea = center.offset(20, 0, 0);
         fillArea(level, warpedArea, Blocks.WARPED_NYLIUM);
@@ -186,13 +195,13 @@ public final class PlantWorldgenGameTest {
         }
     }
 
-    private static void placeUntilPlaced(ServerLevel level, HolderLookup.RegistryLookup<ConfiguredFeature<?, ?>> configured,
+    private static int placeUntilPlaced(ServerLevel level, HolderLookup.RegistryLookup<ConfiguredFeature<?, ?>> configured,
                                          AuraPlant plant, BlockPos center, int attempts, Block expected) {
         final ConfiguredFeature<?, ?> feature = placedFeature(configured, plant);
         for (int seed = 0; seed < attempts; seed++) {
             feature.place(level, level.getChunkSource().getGenerator(), RandomSource.create(seed), center);
             if (countBlocks(level, center, expected) > 0) {
-                return;
+                return seed;
             }
         }
         throw new AssertionError(plant.plantName() + " did not generate on matching nylium");

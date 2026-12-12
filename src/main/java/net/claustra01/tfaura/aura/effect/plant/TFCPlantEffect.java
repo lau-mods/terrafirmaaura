@@ -151,9 +151,12 @@ public abstract class TFCPlantEffect implements IDrainSpotEffect {
             return false;
         }
 
+        if (state.is(TFAuraTags.Blocks.AURA_NATURE_EFFECTS)) {
+            return true;
+        }
+
         return isTfcPlantBlock(block)
-            && (state.is(TFAuraTags.Blocks.AURA_NATURE_EFFECTS)
-                || state.is(BlockTags.LEAVES)
+            && (state.is(BlockTags.LEAVES)
                 || state.is(BlockTags.SAPLINGS)
                 || state.is(BlockTags.FLOWERS)
                 || state.is(BlockTags.SMALL_FLOWERS)

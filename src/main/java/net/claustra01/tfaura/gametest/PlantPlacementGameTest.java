@@ -16,6 +16,8 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -46,6 +48,7 @@ public final class PlantPlacementGameTest {
             place(level, player, block, support);
             helper.assertTrue(level.getBlockState(plantPos).is(block),
                 plant.plantName() + " was not placed on its plantable soil");
+            assertAppearance(helper, level, plantPos, plant);
 
             level.setBlockAndUpdate(plantPos, Blocks.AIR.defaultBlockState());
             level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());
@@ -76,6 +79,26 @@ public final class PlantPlacementGameTest {
             case CRIMSON_AURA_MUSHROOM -> Blocks.CRIMSON_NYLIUM.defaultBlockState();
             case WARPED_AURA_MUSHROOM -> Blocks.WARPED_NYLIUM.defaultBlockState();
         };
+    }
+
+    private static void assertAppearance(GameTestHelper helper, ServerLevel level, BlockPos pos, AuraPlant plant) {
+        final BlockState state = level.getBlockState(pos);
+        final int inset = plant == AuraPlant.AURA_BLOOM ? 5 : 3;
+        final int height = plant == AuraPlant.AURA_CACTUS ? 16 : 10;
+        final AABB expected = new AABB(inset / 16.0, 0, inset / 16.0, (16 - inset) / 16.0, height / 16.0, (16 - inset) / 16.0);
+        helper.assertTrue(state.getShape(level, pos).toAabbs().equals(List.of(expected)), "Wrong shape for " + plant);
+        final int light = switch (plant) {
+            case AURA_BLOOM -> 7;
+            case AURA_CACTUS -> 0;
+            default -> 3;
+        };
+        helper.assertTrue(state.getLightEmission(level, pos) == light, "Wrong light level for " + plant);
+        final MapColor color = switch (plant) {
+            case CRIMSON_AURA_MUSHROOM -> MapColor.CRIMSON_STEM;
+            case WARPED_AURA_MUSHROOM -> MapColor.WARPED_STEM;
+            default -> MapColor.PLANT;
+        };
+        helper.assertTrue(state.getMapColor(level, pos) == color, "Wrong map color for " + plant);
     }
 
     private static void place(ServerLevel level, Player player, Block block, BlockPos support) {

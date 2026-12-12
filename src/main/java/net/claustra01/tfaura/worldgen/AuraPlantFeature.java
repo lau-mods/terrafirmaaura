@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -69,8 +70,11 @@ public class AuraPlantFeature extends Feature<AuraPlantFeature.Configuration> {
     }
 
     private static boolean tryPlace(WorldGenLevel level, RandomSource random, BlockPos pos, Configuration config) {
+        if (!level.isEmptyBlock(pos)) {
+            return false;
+        }
         final BlockState state = config.block().getState(random, pos);
-        if (!state.canSurvive(level, pos) || !level.setBlock(pos, state, 3)) {
+        if (!state.canSurvive(level, pos) || !level.setBlock(pos, state, Block.UPDATE_CLIENTS)) {
             return false;
         }
         if (level.getBlockEntity(pos) instanceof AuraPlantBlockEntity plant) {

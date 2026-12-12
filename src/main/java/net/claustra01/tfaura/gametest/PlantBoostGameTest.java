@@ -298,18 +298,16 @@ public final class PlantBoostGameTest {
                 "Decayed leaves changed");
 
             final BlockPos vanillaPos = spot.offset(0, 0, 5).above();
-            level.setBlockAndUpdate(vanillaPos.below(), Blocks.DIRT.defaultBlockState());
-            level.setBlockAndUpdate(vanillaPos, Blocks.OAK_SAPLING.defaultBlockState());
-            helper.assertTrue(!effect.supported(Blocks.OAK_SAPLING.defaultBlockState()),
-                "A vanilla sapling was classified as a TFC plant");
+            level.setBlockAndUpdate(vanillaPos.below(), Blocks.FARMLAND.defaultBlockState());
+            level.setBlockAndUpdate(vanillaPos, Blocks.WHEAT.defaultBlockState());
+            helper.assertTrue(!effect.supported(Blocks.WHEAT.defaultBlockState()), "Untagged vanilla wheat became a target");
             helper.assertTrue(effect.supported(TFCBlocks.WOODS.get(Wood.OAK).get(Wood.BlockType.SAPLING).get().defaultBlockState()),
                 "A TFC sapling was not classified as a TFC plant");
             helper.assertTrue(PlantBoostEffect.EXCEPTIONS.contains(TFCBlocks.CROPS.get(Crop.WHEAT).get()),
                 "Nature's Aura plant boost still handles TFC crops");
             helper.assertTrue(!PlantBoostEffect.EXCEPTIONS.contains(Blocks.WHEAT),
                 "Nature's Aura plant boost lost vanilla wheat");
-            helper.assertTrue(!effect.applyBoost(level, vanillaPos, spot, level.random), "A vanilla sapling was boosted");
-            helper.assertTrue(level.getBlockState(vanillaPos).is(Blocks.OAK_SAPLING), "A vanilla sapling changed");
+            helper.assertTrue(!effect.applyBoost(level, vanillaPos, spot, level.random), "Untagged vanilla wheat was boosted");
         } finally {
             PlantEffectTestSupport.release(helper, spot);
         }
@@ -345,7 +343,7 @@ public final class PlantBoostGameTest {
         return TFCBlocks.SOIL.get(type).get(SoilBlockType.Variant.MOLLISOL).get().defaultBlockState();
     }
 
-    private static class ExposedBoost extends TFCPlantBoostEffect {
+    static class ExposedBoost extends TFCPlantBoostEffect {
         boolean calc(ServerLevel level, BlockPos spot, int aura) {
             return calcPositiveValues(level, spot, aura);
         }

@@ -169,6 +169,12 @@
       "name": "plantboostgrassifiesandseparatestargets"
     },
     {
+      "acId": "AC-F013-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "explicitauraplanttagworksacrossnamespaces"
+    },
+    {
       "acId": "AC-F014-001",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
@@ -191,6 +197,12 @@
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",
       "name": "plantdecayconvertsleavesandkeepsnether"
+    },
+    {
+      "acId": "AC-F014-003",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "explicitauraplanttagworksacrossnamespaces"
     },
     {
       "acId": "AC-F015-001",
