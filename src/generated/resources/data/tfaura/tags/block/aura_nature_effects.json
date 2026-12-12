@@ -28,9 +28,6 @@
       "id": "#tfc:grass",
       "required": false
     },
-    "#minecraft:saplings",
-    "#minecraft:flowers",
-    "#minecraft:small_flowers",
     {
       "id": "#beneath:plants",
       "required": false

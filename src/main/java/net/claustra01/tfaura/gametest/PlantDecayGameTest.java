@@ -1,5 +1,6 @@
 package net.claustra01.tfaura.gametest;
 
+import com.mojang.datafixers.util.Pair;
 import de.ellpeck.naturesaura.ModConfig;
 import de.ellpeck.naturesaura.api.NaturesAuraAPI;
 import de.ellpeck.naturesaura.api.aura.chunk.IAuraChunk;
@@ -7,6 +8,7 @@ import de.ellpeck.naturesaura.api.aura.chunk.IDrainSpotEffect;
 import net.claustra01.tfaura.TerraFirmaAura;
 import net.claustra01.tfaura.aura.effect.plant.NaturesAuraGrassDieWrapper;
 import net.claustra01.tfaura.aura.effect.plant.TFCPlantDecayEffect;
+import net.claustra01.tfaura.registry.TFAuraTags;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.dries007.tfc.common.blockentities.CropBlockEntity;
 import net.dries007.tfc.common.blockentities.TickCounterBlockEntity;
@@ -19,6 +21,7 @@ import net.dries007.tfc.common.blocks.wood.Wood;
 import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -37,7 +40,9 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Stream;
 import java.util.function.BiPredicate;
 import java.util.stream.Collectors;
 
@@ -228,10 +233,18 @@ public final class PlantDecayGameTest {
         final Block sapling = Blocks.OAK_SAPLING;
         final ExposedDecay decay = new ExposedDecay();
         final var boost = new PlantBoostGameTest.ExposedBoost();
+        final var registry = BuiltInRegistries.BLOCK;
+        final var tags = registry.getTags().collect(Collectors.toMap(Pair::getFirst, pair -> pair.getSecond().stream().toList()));
+        final var tag = TFAuraTags.Blocks.AURA_NATURE_EFFECTS;
+        final var extendedTags = new HashMap<>(tags);
+        extendedTags.put(tag, Stream.concat(tags.get(tag).stream(), Stream.of(sapling.builtInRegistryHolder())).toList());
 
         try {
             level.setBlockAndUpdate(spot, Blocks.DIRT.defaultBlockState());
             level.setBlockAndUpdate(pos, sapling.defaultBlockState());
+            helper.assertTrue(!decay.isTarget(level.getBlockState(pos), pos) && !decay.isTarget(Blocks.DANDELION.defaultBlockState(), pos),
+                "Untagged vanilla plants became decay targets");
+            registry.bindTags(extendedTags);
             helper.assertTrue(decay.isTarget(level.getBlockState(pos), pos), "The tagged vanilla sapling was not a decay target");
 
             PlantEffectTestSupport.setAura(level, spot, 250_000);
@@ -248,6 +261,7 @@ public final class PlantDecayGameTest {
             decay.decay(level, pos, RandomSource.create(seedFor(decay.saplingChance(), true)));
             helper.assertTrue(level.getBlockState(pos).isAir(), "The tagged vanilla sapling was not withered");
         } finally {
+            registry.bindTags(tags);
             PlantEffectTestSupport.setAura(level, spot, 0);
             PlantEffectTestSupport.release(helper, spot);
         }
