@@ -362,7 +362,7 @@ Expected Result: Javelin は30,000、Glow Arrow は45,000 Aura を生成する�
 
 NA の独自 drain spot effect として `tfaura:tfc_plant_boost` を登録する。Overworld の TFC/TFAura 植物と旧版の適格な互換植物に作用する。TFC 作物・苗木・果樹苗・竹苗・草・葉・小型花・再生植物等の種別・タグで対象を判定し、旧版の ArborFirmaCraft/Beneath 等の適格な対象はハード依存を作らず維持する。明示タグ `#tfaura:aura_nature_effects` で対応対象を拡張する。Golden Leaves と Decayed Leaves は除外する。NA 本体効果と同一対象に重複した成長処理を行わない。Nether 向けの追加処理は実装しない。
 
-以下の共通強度を F-013/F-014 に適用する。NA の基本値は1,000,000であり、spot と周辺 Aura の差分を `delta` とする。`intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000以上。正の効果は spotAura が正、半径30の周辺差分が250,000以上の場合に発動する。探索回数係数は `ceil(abs(delta)/80,000/spotCount)`（最大160）、探索距離は `clamp(abs(delta)/100,000,4,45)`。Effect Powder による有効化・表示・更新頻度は参照リビジョンの本効果および NA API の規則に従う。
+以下の共通強度を F-013/F-014 に適用する。NA の基本値は1,000,000であり、spot と周辺 Aura の差分を `delta` とする。`intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000以上。正の効果は spotAura が正、半径30の周辺差分が250,000以上の場合に発動する。探索回数係数は `ceil(abs(delta)/80,000/spotCount)`（最大160）、探索距離は `clamp(abs(delta)/100,000,4,45)`。Effect Powder による有効化・表示・更新頻度は参照リビジョンの本効果および NA API の規則に従う。`ModConfig` の `plantBoostEffect` を無効にした場合は表示・更新ともに行わない。
 
 | 対象 | 成長処理 |
 | --- | --- |
@@ -398,7 +398,7 @@ Expected Result: Tier 2以上の適格 Dirt のみ草地化する。除外対象
 
 #### Description
 
-NA の drain spot effect として `tfaura:tfc_plant_decay` を登録する。F-013 と同じ対象区分および強度を用いる。spotAura が負、半径50の周辺差分が負でその絶対値が250,000以上の場合に発動する。探索回数係数 `ceil(abs(delta)/90,000/spotCount)`、最大400。探索距離 `clamp(abs(delta)/70,000,4,85)` とする。
+NA の drain spot effect として `tfaura:tfc_plant_decay` を登録する。F-013 と同じ対象区分および強度を用いる。spotAura が負、半径50の周辺差分が負でその絶対値が250,000以上の場合に発動する。探索回数係数 `ceil(abs(delta)/90,000/spotCount)`、最大400。探索距離 `clamp(abs(delta)/70,000,4,85)` とする。対象位置で `tfaura:tfc_plant_decay` または `naturesaura:grass_die` の Effect Powder が有効な場合は衰退処理を実行しない。表示はプレイヤー位置で同じ Powder 判定を行い、有効なら `INHIBITED` とする。
 
 | Tier | 作物 | 苗木 | 草・その他 |
 | --- | --- | --- | --- |
@@ -414,7 +414,7 @@ NA の drain spot effect として `tfaura:tfc_plant_decay` を登録する。F-
 
 Preconditions: 正・中立・負の Aura spot と、各距離に対照植物がある。
 Action: 各 Tier 境界で効果を判定し、探索回数・距離・対象を検査する。
-Expected Result: 負の条件と閾値を満たす場合にだけ動作し、係数・探索距離は規定上限を超えない。対象外の地形・設備・鉱石を変換しない。
+Expected Result: 負の条件と閾値を満たす場合にだけ動作し、係数・探索距離は規定上限を超えない。Effect Powder が対象位置で有効な場合は植物を変化させない。`ModConfig` の `grassDieEffect` を無効にした場合は表示・更新ともに行わない。対象外の地形・設備・鉱石を変換しない。
 
 ##### AC-F014-002: 作物・苗木・草の衰退
 

@@ -1,5 +1,6 @@
 package net.claustra01.tfaura.aura.effect.plant;
 
+import de.ellpeck.naturesaura.ModConfig;
 import de.ellpeck.naturesaura.api.NaturesAuraAPI;
 import de.ellpeck.naturesaura.api.aura.chunk.IAuraChunk;
 import de.ellpeck.naturesaura.api.aura.chunk.IDrainSpotEffect;
@@ -43,8 +44,9 @@ public abstract class TFCPlantEffect implements IDrainSpotEffect {
     protected int dist;
     protected int auraDeltaInArea;
 
+    // NA caches appliesHere when the chunk is initialized. Check the live setting for display and updates.
     protected boolean calcPositiveValues(Level level, BlockPos spot, Integer spotAura) {
-        if (spotAura <= 0) {
+        if (!ModConfig.instance.plantBoostEffect.get() || spotAura <= 0) {
             return false;
         }
 
@@ -65,7 +67,7 @@ public abstract class TFCPlantEffect implements IDrainSpotEffect {
     }
 
     protected boolean calcNegativeValues(Level level, BlockPos spot, Integer spotAura) {
-        if (spotAura >= 0) {
+        if (!ModConfig.instance.grassDieEffect.get() || spotAura >= 0) {
             return false;
         }
 

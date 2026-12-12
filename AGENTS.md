@@ -86,7 +86,7 @@ node .harness/dist/cli/main.js validate
 
 E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/acceptance.json` で管理する。
 
-`./gradlew runGameTestServer` は開発時のクラスと検証用構造 `tfaura:empty3x3x3` を読み込む。配布 JAR では `net.claustra01.tfaura.gametest` 以下とこの検証用構造を除外する。
+`./gradlew runGameTestServer` は開発時のクラスと検証用構造 `tfaura:empty3x3x3` を読み込む。配布 JAR では `net.claustra01.tfaura.gametest` 以下とこの検証用構造を除外する。Datagen のキャッシュ `src/generated/resources/.cache` も配布 JAR に含めない。
 
 ## F-004 Brilliant Grass の廃止と F-011/F-016 レシピ対応範囲
 
@@ -133,7 +133,8 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 - `tfaura:tfc_plant_boost` と `tfaura:tfc_plant_decay` を `TFAuraAuraEffects` で NA の `DRAIN_SPOT_EFFECTS` に登録し、Overworld の Aura type だけに適用する。効果色は boost が `0x7BE65A`、decay が `0x72624D`。
 - 強度は `intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000 以上。
 - boost は spotAura が正かつ半径30の差分250,000以上で、`ceil(abs(delta)/80,000/spotCount)`（最大160）回、距離 `clamp(abs(delta)/100,000,4,45)` で探索する。成功ごとに Tier 1/2/3 = 2,500/4,000/5,500 Aura を消費する。`tfaura:tfc_plant_boost` または `naturesaura:plant_boost` の Effect Powder が対象位置で有効な場合、その対象を処理せず Aura も消費しない。表示はプレイヤー位置で同じ判定を行い `INHIBITED` にする。
-- decay は spotAura が負かつ半径50の負差分の絶対値250,000以上で、`ceil(abs(delta)/90,000/spotCount)`（最大400）回、距離 `clamp(abs(delta)/70,000,4,85)` で探索する。
+- decay は spotAura が負かつ半径50の負差分の絶対値250,000以上で、`ceil(abs(delta)/90,000/spotCount)`（最大400）回、距離 `clamp(abs(delta)/70,000,4,85)` で探索する。boost と同様に対象位置で `tfaura:tfc_plant_decay` または `naturesaura:grass_die` の Effect Powder が有効なら `decay()` を実行しない。
+- `calcPositiveValues` は `ModConfig.plantBoostEffect`、`calcNegativeValues` は `ModConfig.grassDieEffect` を毎回参照し、NA 本体の設定で無効化された効果は表示・更新・Aura 消費を行わない。`appliesHere` は Overworld の Aura type だけを判定し、設定変更を即時反映する。
 - 対象は namespaces `tfc`、`tfaura`、`beneath`、`arborfirmacraft`、`arbor_firmacraft`、`afc` で、`#tfaura:aura_nature_effects`、`#minecraft:leaves`、`#minecraft:saplings`、`#minecraft:flowers`、`#minecraft:small_flowers`、TFC の natural regrowing plants、spreading/thorny bushes、fruit tree sapling、bamboo sapling、grass、seasonal/fruit tree leaves に一致するブロック。Golden Leaves と Decayed Leaves は常に対象外。タグは Datagen で生成し、Beneath/ArborFirmaCraft/AFC は optional tag とする。
 - NA 本体の `naturesaura:plant_boost` は TFC/TFAura 系 namespace の全ブロックを `PlantBoostEffect.EXCEPTIONS` に追加し、同一対象を処理しない。Overworld の `naturesaura:grass_die` は `NaturesAuraGrassDieWrapper` に差し替え、TFC/TFAura の葉・草・植物をスキップし、Vanilla と Nether の挙動を維持する。decay の `isActiveHere` は `displayType(player, spot, NAME, naturesaura:grass_die)` を使い、距離と Effect Powder の表示条件を boost と揃える。
 - boost は TFC 通常苗木の tick counter を `clamp(24,000*intensity,6,000,240,000)` 進め、`clamp(staged+tier,1,12)` 回 random tick する。果樹苗は同じ tick を TickingPlant へ加える。竹苗・汎用植物は staged random tick、草は staged+1 回。Dirt は Tier 2 以上で隣接 Grass と TFC propagation 条件を満たす場合だけ対応 Grass に変換する。作物は lastGrowthTick を `clamp(18,000*intensity,6,000,336,000)` 以上前にし、TFC growth tick 後に成長しなかった DefaultCrop へ `clamp(0.04*intensity,0.02,0.35)` を加え、growth/yield/age を揃える。staged は Tier 1/2/3 = 1/3/`6+floor(intensity*2)`。

@@ -175,6 +175,12 @@
       "name": "plantdecaythresholdsandtargets"
     },
     {
+      "acId": "AC-F014-001",
+      "report": "build/gametest-results/TEST-tfaura.xml",
+      "classname": "tfaura:empty3x3x3",
+      "name": "plantdecayhonorspowderandconfig"
+    },
+    {
       "acId": "AC-F014-002",
       "report": "build/gametest-results/TEST-tfaura.xml",
       "classname": "tfaura:empty3x3x3",

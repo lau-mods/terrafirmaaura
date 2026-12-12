@@ -56,7 +56,7 @@ public class TFCPlantDecayEffect extends TFCPlantEffect {
         int attempts = randomAttempts(level);
         while (attempts-- >= 0) {
             final BlockPos target = findNearbyTarget(level, spot, random, this::isDecayTarget);
-            if (target != null) {
+            if (target != null && !isInhibitedByPowder(level, target, NAME, NATURES_AURA_GRASS_DIE)) {
                 decay(level, target, random);
             }
         }

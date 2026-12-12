@@ -1,5 +1,6 @@
 package net.claustra01.tfaura.gametest;
 
+import de.ellpeck.naturesaura.ModConfig;
 import de.ellpeck.naturesaura.api.NaturesAuraAPI;
 import de.ellpeck.naturesaura.api.aura.chunk.IAuraChunk;
 import de.ellpeck.naturesaura.api.aura.chunk.IDrainSpotEffect;
@@ -27,11 +28,15 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
+import java.util.function.BiPredicate;
 
 @GameTestHolder(TerraFirmaAura.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -205,6 +210,84 @@ public final class PlantDecayGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = "empty3x3x3")
+    public static void plantDecayHonorsPowderAndConfig(GameTestHelper helper) {
+        assertPowderProtectsPlants(helper, PlantEffectTestSupport.spot(helper, 3_000, 0), TFCPlantDecayEffect.NAME);
+        assertPowderProtectsPlants(helper, PlantEffectTestSupport.spot(helper, 3_300, 0), NaturesAuraGrassDieWrapper.NAME);
+        helper.succeed();
+    }
+
+    private static void assertPowderProtectsPlants(GameTestHelper helper, BlockPos spot, ResourceLocation powder) {
+        final ServerLevel level = helper.getLevel();
+        final int delta = -1_000_000;
+        final BlockPos cropPos = spot.above(2);
+        final BlockPos saplingPos = cropPos.south();
+        final BlockPos grassPos = cropPos.south(2);
+        final BlockPos leavesPos = cropPos.south(3);
+        final List<BlockPos> targets = List.of(cropPos, saplingPos, grassPos, leavesPos);
+        final CropBlock wheat = (CropBlock) TFCBlocks.CROPS.get(Crop.WHEAT).get();
+        final FixedTargetDecay effect = new FixedTargetDecay();
+        final boolean originalSetting = ModConfig.instance.grassDieEffect.get();
+        try {
+            PlantEffectTestSupport.setAura(level, spot, delta);
+            helper.assertTrue(IAuraChunk.getAuraAndSpotAmountInArea(level, spot, 50).getLeft() == 0,
+                "Powder test must have exactly one million aura deficit");
+            final IAuraChunk aura = IAuraChunk.getAuraChunk(level, spot);
+            final var chunk = level.getChunkAt(spot);
+            final Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            player.moveTo(cropPos.getX() + 0.5, cropPos.getY(), cropPos.getZ() + 0.5);
+
+            for (boolean protectedByPowder : new boolean[]{false, true}) {
+                final CropBlockEntity crop = placeCrop(level, cropPos, wheat, 0.5F);
+                final TickCounterBlockEntity sapling = placeSapling(level, saplingPos);
+                sapling.setLastUpdateTick(Calendars.get(level).getTicks() - 1_000L);
+                final long saplingTick = sapling.getLastUpdateTick();
+                level.setBlockAndUpdate(grassPos, soil(SoilBlockType.GRASS));
+                level.setBlockAndUpdate(leavesPos.below(), TFAuraWoodBlocks.ANCIENT_LOG.get().defaultBlockState());
+                level.setBlockAndUpdate(leavesPos, TFAuraWoodBlocks.ANCIENT_LEAVES.get().defaultBlockState());
+                final List<BlockState> before = targets.stream().map(level::getBlockState).toList();
+
+                if (protectedByPowder) {
+                    PlantEffectTestSupport.activatePowder(level, powder, cropPos.above(23));
+                    final var hooks = NaturesAuraAPI.instance();
+                    helper.assertTrue(!hooks.isEffectPowderActive(level, spot, powder)
+                        && targets.stream().allMatch(pos -> hooks.isEffectPowderActive(level, pos, powder)),
+                        "Powder must cover the plants but not the aura spot: " + powder);
+                } else {
+                    ModConfig.instance.grassDieEffect.set(false);
+                    helper.assertTrue(effect.isActiveHere(player, chunk, aura, spot, delta) == IDrainSpotEffect.ActiveType.INACTIVE,
+                        "Disabled plant decay was displayed as active");
+                    effect.updateTargets(level, spot, delta, targets);
+                    helper.assertTrue(targets.stream().map(level::getBlockState).toList().equals(before)
+                        && crop.getGrowth() == 0.5F && crop.getLastGrowthTick() == 0L && sapling.getLastUpdateTick() == saplingTick,
+                        "Plant decay changed plants while disabled in Nature's Aura");
+                }
+
+                ModConfig.instance.grassDieEffect.set(true);
+                final var expected = protectedByPowder ? IDrainSpotEffect.ActiveType.INHIBITED : IDrainSpotEffect.ActiveType.ACTIVE;
+                helper.assertTrue(effect.isActiveHere(player, chunk, aura, spot, delta) == expected,
+                    "Plant decay display disagrees with the powder state: " + powder);
+                effect.updateTargets(level, spot, delta, targets);
+
+                if (protectedByPowder) {
+                    helper.assertTrue(targets.stream().map(level::getBlockState).toList().equals(before),
+                        "Plant block states changed under powder: " + powder);
+                    helper.assertTrue(crop.getGrowth() == 0.5F && crop.getLastGrowthTick() == 0L,
+                        "Crop growth data changed under powder: " + powder);
+                    helper.assertTrue(sapling.getLastUpdateTick() == saplingTick, "Sapling counter changed under powder: " + powder);
+                } else {
+                    assertCrop(helper, level, cropPos, wheat, crop, 0.38F);
+                    helper.assertTrue(level.getBlockState(saplingPos).isAir(), "Unprotected sapling survived the seeded decay");
+                    helper.assertTrue(level.getBlockState(grassPos).is(soil(SoilBlockType.DIRT).getBlock()), "Unprotected grass survived");
+                    helper.assertTrue(level.getBlockState(leavesPos).is(TFAuraWoodBlocks.DECAYED_LEAVES.get()), "Unprotected leaves survived");
+                }
+            }
+        } finally {
+            ModConfig.instance.grassDieEffect.set(originalSetting);
+            PlantEffectTestSupport.release(helper, spot);
+        }
+    }
+
     private static TickCounterBlockEntity placeSapling(ServerLevel level, BlockPos pos) {
         level.setBlockAndUpdate(pos.below(), soil(SoilBlockType.DIRT));
         level.setBlockAndUpdate(pos, TFCBlocks.WOODS.get(Wood.OAK).get(Wood.BlockType.SAPLING).get().defaultBlockState());
@@ -331,6 +414,35 @@ public final class PlantDecayGameTest {
 
     private static BlockState soil(SoilBlockType type) {
         return TFCBlocks.SOIL.get(type).get(SoilBlockType.Variant.MOLLISOL).get().defaultBlockState();
+    }
+
+    private static final class FixedTargetDecay extends TFCPlantDecayEffect {
+        private BlockPos target;
+        private RandomSource random;
+
+        private void updateTargets(ServerLevel level, BlockPos spot, int delta, List<BlockPos> targets) {
+            final IAuraChunk aura = IAuraChunk.getAuraChunk(level, spot);
+            for (int i = 0; i < targets.size(); i++) {
+                target = targets.get(i);
+                random = RandomSource.create(i == 0 ? seedFor(0.18F, false) : seedFor(0.12F, true));
+                update(level, level.getChunkAt(spot), aura, spot, delta, aura.getActualDrainSpot(spot, false));
+            }
+        }
+
+        @Override
+        protected int randomAttempts(Level level) {
+            return 0;
+        }
+
+        @Override
+        protected BlockPos findNearbyTarget(Level level, BlockPos spot, RandomSource random, BiPredicate<BlockState, BlockPos> predicate) {
+            return predicate.test(level.getBlockState(target), target) ? target : null;
+        }
+
+        @Override
+        protected void decay(Level level, BlockPos pos, RandomSource random) {
+            super.decay(level, pos, this.random);
+        }
     }
 
     private static final class ExposedDecay extends TFCPlantDecayEffect {

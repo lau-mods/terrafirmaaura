@@ -1,5 +1,6 @@
 package net.claustra01.tfaura.gametest;
 
+import de.ellpeck.naturesaura.ModConfig;
 import de.ellpeck.naturesaura.api.NaturesAuraAPI;
 import de.ellpeck.naturesaura.api.aura.chunk.IAuraChunk;
 import de.ellpeck.naturesaura.api.aura.chunk.IDrainSpotEffect;
@@ -74,10 +75,22 @@ public final class PlantBoostGameTest {
             successful.target = spot.above();
             successful.success = true;
             successful.calc(level, spot, 250_000);
-            final int beforeSuccess = IAuraChunk.getAuraChunk(level, spot).getDrainSpot(spot);
-            successful.update(level, level.getChunkAt(spot), IAuraChunk.getAuraChunk(level, spot), spot, 250_000,
-                IAuraChunk.getAuraChunk(level, spot).getActualDrainSpot(spot, false));
-            helper.assertTrue(beforeSuccess - IAuraChunk.getAuraChunk(level, spot).getDrainSpot(spot) == 2_500,
+            final IAuraChunk aura = IAuraChunk.getAuraChunk(level, spot);
+            final var chunk = level.getChunkAt(spot);
+            final int beforeSuccess = aura.getDrainSpot(spot);
+            player.moveTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D);
+            final boolean originalSetting = ModConfig.instance.plantBoostEffect.get();
+            try {
+                ModConfig.instance.plantBoostEffect.set(false);
+                helper.assertTrue(successful.isActiveHere(player, chunk, aura, spot, 250_000)
+                    == IDrainSpotEffect.ActiveType.INACTIVE, "Disabled plant boost was displayed as active");
+                successful.update(level, chunk, aura, spot, 250_000, aura.getActualDrainSpot(spot, false));
+                helper.assertTrue(aura.getDrainSpot(spot) == beforeSuccess, "Disabled plant boost consumed aura");
+            } finally {
+                ModConfig.instance.plantBoostEffect.set(originalSetting);
+            }
+            successful.update(level, chunk, aura, spot, 250_000, aura.getActualDrainSpot(spot, false));
+            helper.assertTrue(beforeSuccess - aura.getDrainSpot(spot) == 2_500,
                 "A successful tier 1 boost did not consume 2500 aura");
 
             final TestBoost failed = new TestBoost();
