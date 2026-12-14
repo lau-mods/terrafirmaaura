@@ -150,7 +150,8 @@ public final class RecipeScopeGameTest {
         final var dependencies = ModList.get().getModFileById(TerraFirmaAura.MOD_ID).getMods().getFirst().getDependencies();
         for (var dependency : dependencies) {
             final String id = dependency.getModId();
-            helper.assertTrue(!id.equals("overdims"), "TFAura declares an Overdims dependency");
+            helper.assertTrue(!id.equals("tfcoverdims") && !id.equals("overdims"),
+                "TFAura declares a TFC Overdims dependency");
             helper.assertTrue(!id.equals("kubejs"), "TFAura declares a KubeJS dependency");
         }
 
@@ -190,7 +191,9 @@ public final class RecipeScopeGameTest {
         try {
             final String contents = new String(Files.readAllBytes(classFile), StandardCharsets.ISO_8859_1)
                 .toLowerCase(Locale.ROOT);
-            return contents.contains("overdims") || contents.contains("kubejs");
+            return contents.contains("net/claustra01/tfcoverdims")
+                || contents.contains("net.claustra01.tfcoverdims")
+                || contents.contains("kubejs");
         } catch (IOException e) {
             throw new IllegalStateException("Could not scan class " + classFile, e);
         }

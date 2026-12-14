@@ -67,7 +67,7 @@ Expected Result: `tfaura` の Ancient Sapling を2個取得する。旧版の NA
 
 Ancient Leaves は専用 BlockEntity と NA の Aura Capability により `NaturalAuraContainer(TYPE_OVERWORLD, 2000, 500)` 相当の保持・転送機能を持つ。オーラ色は13522057とし、残量を保存・同期する。保持オーラの枯渇時に Decayed Leaves に変換する。
 
-Golden Leaves は `naturesaura:gold_fiber` を使用して対応する葉を変換した結果として生成する。stage 0～3、stage 2以降の隣接葉への伝播、stage 3 の金色粒子および75%の確率で `naturesaura:gold_leaf` を落とす処理を維持する。通常の葉ブロック回収はハサミまたは Silk Touch に限定する。変換対象は TFC の季節葉・果樹葉、TFAura の対象葉、`#tfaura:golden_leaves_convertible` で追加した葉、および旧版の互換対象の ArborFirmaCraft/Beneath 系の適格な葉とする。自身・Decayed Leaves は再変換の対象外とする。互換はタグ等で実現し、他のアドオンの必須依存は追加しない。
+Golden Leaves は `naturesaura:gold_fiber` を使用して対応する葉を変換した結果として生成する。stage 0～3、stage 2以降の隣接葉への伝播、stage 3 の金色粒子および75%の確率で `naturesaura:gold_leaf` を落とす処理を維持する。通常の葉ブロック回収はハサミまたは Silk Touch に限定する。変換対象は TFC の季節葉・果樹葉、TFAura の対象葉、`#tfaura:golden_leaves_convertible` で追加した葉、および AFC (`afc`)・TFC Overdims (`tfcoverdims`) の適格な葉とする。自身・Decayed Leaves は再変換の対象外とする。互換はタグや namespace 判定で実現し、他のアドオンの必須依存は追加しない。
 
 Decayed Leaves はランダム Tick により空気へ変化し、通常の資源を生産しない。
 
@@ -290,7 +290,7 @@ Expected Result: 成熟栽培作物の通常 loot を保持し、25%の条件で
 
 Ritual of the Forest の中央苗木および対象レシピの苗木材料を `#tfaura:tree_ritual_saplings` に接続する。通常の TFC の1本植え樹種と適格な Ancient Sapling を対象とし、果樹・竹・2×2成長前提の苗木は除外する。儀式は成長・材料消費・結果取得まで NA 本体の処理を用い、必要な場合に限り TFC 苗木成長との互換を実装する。対象の儀式は F-016 の範囲に限定する。
 
-Natural Altar は既存の NA multiblock を維持し、TFC Planks、通常 Rock Bricks、Chiseled Rock、Ancient Planks を適格な構成材として受け付ける。旧版の ArborFirmaCraft 系木材タグも存在する場合に受け付ける。構造タグの拡張は Altar 自身に限定する。NA 本体の祭壇処理・オーラ消費・触媒・進行規則を維持し、対象レシピの材料・出力のみ必要な置換を行う。
+Natural Altar は既存の NA multiblock を維持し、TFC Planks、通常 Rock Bricks、Chiseled Rock、Ancient Planks を適格な構成材として受け付ける。AFC (`afc`) や TFC Overdims (`tfcoverdims`) の Planks は既存の `#minecraft:planks` 経由で受け付ける。構造タグの拡張は Altar 自身に限定する。NA 本体の祭壇処理・オーラ消費・触媒・進行規則を維持し、対象レシピの材料・出力のみ必要な置換を行う。
 
 #### Acceptance Criteria
 
@@ -360,7 +360,7 @@ Expected Result: Javelin は30,000、Glow Arrow は45,000 Aura を生成する�
 
 #### Description
 
-NA の独自 drain spot effect として `tfaura:tfc_plant_boost` を登録する。Overworld の TFC/TFAura 植物と旧版の適格な互換植物に作用する。TFC 作物・苗木・果樹苗・竹苗・草・葉・小型花・再生植物等の種別・タグで対象を判定し、旧版の ArborFirmaCraft/Beneath 等の適格な対象はハード依存を作らず維持する。明示タグ `#tfaura:aura_nature_effects` で対応対象を拡張する。Golden Leaves と Decayed Leaves は除外する。NA 本体効果と同一対象に重複した成長処理を行わない。Nether 向けの追加処理は実装しない。
+NA の独自 drain spot effect として `tfaura:tfc_plant_boost` を登録する。Overworld の TFC/TFAura 植物と AFC (`afc`)・TFC Overdims (`tfcoverdims`) の適格な互換植物に作用する。TFC 作物・苗木・果樹苗・竹苗・草・葉・小型花・再生植物等の種別・タグで対象を判定し、AFC・TFC Overdims の適格な対象はハード依存を作らず維持する。明示タグ `#tfaura:aura_nature_effects` で対応対象を拡張する。Golden Leaves と Decayed Leaves は除外する。NA 本体効果と同一対象に重複した成長処理を行わない。Nether 向けの追加処理は実装しない。
 
 以下の共通強度を F-013/F-014 に適用する。NA の基本値は1,000,000であり、spot と周辺 Aura の差分を `delta` とする。`intensity=clamp(abs(delta)/1,000,000,0.25,2.0)`。Tier 1=250,000～599,999、Tier 2=600,000～999,999、Tier 3=1,000,000以上。正の効果は spotAura が正、半径30の周辺差分が250,000以上の場合に発動する。探索回数係数は `ceil(abs(delta)/80,000/spotCount)`（最大160）、探索距離は `clamp(abs(delta)/100,000,4,45)`。Effect Powder による有効化・表示・更新頻度は参照リビジョンの本効果および NA API の規則に従う。`ModConfig` の `plantBoostEffect` を無効にした場合は表示・更新ともに行わない。
 
@@ -611,7 +611,7 @@ Expected Result: 各状態が適切に保存され、表示とサーバー状態
   - TerraFirmaAura `main`: [3c8499723f87589e8c31506c9ee2bcc3fdc2ed88](https://github.com/lau-mods/terrafirmaaura/tree/3c8499723f87589e8c31506c9ee2bcc3fdc2ed88)。`AGENTS.md`、`docs/aura_content.md`、`docs/item_size.md`、`gradle.properties`、`src/main/java/`、`src/main/resources/` を参照する。本書と矛盾する旧仕様は継承しない。
   - modding-harness `main`: [3fc6ee6422c0645349475549171279607a345d9a](https://github.com/lau-mods/modding-harness/tree/3fc6ee6422c0645349475549171279607a345d9a)。`templates/PROJECT.md`、`README.md`、`src/spec/parser.ts`、`src/spec/check.ts` の規約に従う。
 - 更新後の対象版の依存元ソース・実 JAR・データを確認し、旧版の API、Mixin 対象、Registry ID、タグ、データ形式、Gradle 設定を無検証で継承しない。互換性のために旧依存へダウングレードするのではなく、更新後の API・挙動に適合するよう再実装する。依存の組合せに制約がある場合は公式の互換要件に基づき最も新しい安定した組合せを選び、その理由を記録する。依存の更新や仕様書の変更は Harness の計画確定前または開発停止中に行い、develop の実行中には変更しない。公開 API、registry、tag、data を優先し、必要な Mixin・accessor は最小限に限定する。全レシピ置換など広範なグローバルフックは使用しない。
-- TFC Overdims に依存しない。木材の登録・専用葉の機能・苗木の BlockEntity は TFC と NA の機構を用いて個別に実装する。Overdims の API 拡張、同 MOD の内部クラス参照、ネザー互換専用処理は作業範囲に含めない。Beneath・ArborFirmaCraft・KubeJS へのハード依存を追加しない。
+- TFC Overdims に依存しない。木材の登録・専用葉の機能・苗木の BlockEntity は TFC と NA の機構を用いて個別に実装する。Overdims の API 拡張、同 MOD の内部クラス参照、ネザー互換専用処理は作業範囲に含めない。ArborFirmaCraft・KubeJS へのハード依存を追加しない。
 - 旧ワールド・レジストリ・設定・セーブデータの互換維持、MissingMappings 対応、データ移行・変換、代替登録は一切要件としない。新規ワールドの保存・再読込は保証する。
 - Brilliant Grass の廃止、Offering Table 以降の調整除外、Sky/Depth の素材・基本加工のみという境界を、参照元よりも優先する。対象外の旧機能・レシピ・資産・Mixin・翻訳・無効化処理を便宜的に残さない。
 - 旧版の未実装コンテンツ（追加装備、携帯 Aura 容器の独自挙動、上位機械等）の新規互換実装は本バージョンに含めない。新規設定項目、追加のゲーム進行、独自金属合金、FE 発電等を要求なしに追加しない。

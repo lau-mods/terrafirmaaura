@@ -27,54 +27,6 @@
     {
       "id": "#tfc:grass",
       "required": false
-    },
-    {
-      "id": "#beneath:plants",
-      "required": false
-    },
-    {
-      "id": "#beneath:saplings",
-      "required": false
-    },
-    {
-      "id": "#beneath:leaves",
-      "required": false
-    },
-    {
-      "id": "#arborfirmacraft:plants",
-      "required": false
-    },
-    {
-      "id": "#arborfirmacraft:saplings",
-      "required": false
-    },
-    {
-      "id": "#arborfirmacraft:leaves",
-      "required": false
-    },
-    {
-      "id": "#arbor_firmacraft:plants",
-      "required": false
-    },
-    {
-      "id": "#arbor_firmacraft:saplings",
-      "required": false
-    },
-    {
-      "id": "#arbor_firmacraft:leaves",
-      "required": false
-    },
-    {
-      "id": "#afc:plants",
-      "required": false
-    },
-    {
-      "id": "#afc:saplings",
-      "required": false
-    },
-    {
-      "id": "#afc:leaves",
-      "required": false
     }
   ]
 }

@@ -10,19 +10,11 @@
       "required": false
     },
     {
-      "id": "#arborfirmacraft:leaves",
+      "id": "tfcoverdims:wood/leaves/crimson",
       "required": false
     },
     {
-      "id": "#arbor_firmacraft:leaves",
-      "required": false
-    },
-    {
-      "id": "#afc:leaves",
-      "required": false
-    },
-    {
-      "id": "#beneath:leaves",
+      "id": "tfcoverdims:wood/leaves/warped",
       "required": false
     }
   ]

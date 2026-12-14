@@ -1,13 +1,16 @@
 package net.claustra01.tfaura.leaves;
 
 import de.ellpeck.naturesaura.api.NaturesAuraAPI;
+import net.claustra01.tfaura.TerraFirmaAura;
 import net.claustra01.tfaura.wood.TFAuraWoodBlocks;
 import net.dries007.tfc.common.blocks.ExtendedProperties;
 import net.dries007.tfc.common.blocks.wood.TFCLeavesBlock;
 import net.dries007.tfc.util.registry.RegistryWood;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -15,6 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+
+import java.util.Set;
 
 /**
  * Golden leaves keep the TFC leaf support, fluid logging and movement rules. The stage advances on random ticks,
@@ -24,6 +29,7 @@ public class GoldenLeavesBlock extends TFCLeavesBlock {
     public static final int HIGHEST_STAGE = 3;
     public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, HIGHEST_STAGE);
     private static final int GOLD_COLOR = 15924992;
+    private static final Set<String> CONVERTIBLE_NAMESPACES = Set.of("tfc", TerraFirmaAura.MOD_ID, "afc", "tfcoverdims");
 
     public GoldenLeavesBlock(ExtendedProperties properties, RegistryWood wood) {
         super(properties, wood, null, null);
@@ -88,9 +94,12 @@ public class GoldenLeavesBlock extends TFCLeavesBlock {
 
     public static boolean isConvertible(BlockState state) {
         final Block block = state.getBlock();
-        return !(block instanceof GoldenLeavesBlock)
-            && !(block instanceof DecayedLeavesBlock)
-            && state.is(GoldenLeavesTags.CONVERTIBLE);
+        if (block instanceof GoldenLeavesBlock || block instanceof DecayedLeavesBlock) {
+            return false;
+        }
+        return state.is(GoldenLeavesTags.CONVERTIBLE)
+            || (state.is(BlockTags.LEAVES)
+                && CONVERTIBLE_NAMESPACES.contains(BuiltInRegistries.BLOCK.getKey(block).getNamespace()));
     }
 
     private static BlockState convertState(BlockState source) {

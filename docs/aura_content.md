@@ -15,10 +15,9 @@ Nature's Aura keeps its own Nether effects unchanged.
 ## Targets
 
 Namespace gating keeps vanilla plants on Nature's Aura's own plant boost. The TFAura effects accept `tfc`, `tfaura`,
-`beneath`, `arborfirmacraft`, `arbor_firmacraft`, and `afc` blocks that match `#tfaura:aura_nature_effects`,
+`afc`, and `tfcoverdims` blocks that match `#tfaura:aura_nature_effects`,
 `#minecraft:leaves`, `#minecraft:saplings`, `#minecraft:flowers`, `#minecraft:small_flowers`, or the TFC plant, grass,
-bush, sapling, and leaf tags. `#tfaura:aura_nature_effects` lists the TFC tags and optional Beneath/ArborFirmaCraft/AFC
-tags for packs that add them.
+bush, sapling, and leaf tags. `#tfaura:aura_nature_effects` lists the TFC tags and can be extended by packs.
 
 To avoid duplicate processing, TFC/TFAura blocks are added to Nature's Aura's `PlantBoostEffect.EXCEPTIONS`, and the
 Overworld `naturesaura:grass_die` effect is replaced by `NaturesAuraGrassDieWrapper`, which skips TFC/TFAura leaves,

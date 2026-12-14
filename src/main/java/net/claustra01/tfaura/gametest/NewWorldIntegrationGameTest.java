@@ -117,7 +117,9 @@ public final class NewWorldIntegrationGameTest {
                 "TFAura metadata does not accept " + requirement[0] + " " + requirement[1]);
         }
         for (var mod : ModList.get().getMods()) {
-            helper.assertTrue(!mod.getModId().equals("overdims") && !mod.getModId().equals("kubejs"),
+            helper.assertTrue(!mod.getModId().equals("tfcoverdims")
+                    && !mod.getModId().equals("overdims")
+                    && !mod.getModId().equals("kubejs"),
                 "An optional add-on was loaded in the integration environment: " + mod.getModId());
         }
 

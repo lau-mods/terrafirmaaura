@@ -81,10 +81,8 @@ public class TFAuraBlockTags extends BlockTagsProvider {
             .add(TFAuraWoodBlocks.ANCIENT_LEAVES.get())
             .addOptionalTag(TFCTags.Blocks.SEASONAL_LEAVES.location())
             .addOptionalTag(TFCTags.Blocks.FRUIT_TREE_LEAVES.location())
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arborfirmacraft", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arbor_firmacraft", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("afc", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("beneath", "leaves"));
+            .addOptional(ResourceLocation.fromNamespaceAndPath("tfcoverdims", "wood/leaves/crimson"))
+            .addOptional(ResourceLocation.fromNamespaceAndPath("tfcoverdims", "wood/leaves/warped"));
         tag(BlockTags.MINEABLE_WITH_AXE).add(
             TFAuraWoodBlocks.ANCIENT_LOG.get(),
             TFAuraWoodBlocks.STRIPPED_ANCIENT_LOG.get(),
@@ -116,18 +114,6 @@ public class TFAuraBlockTags extends BlockTagsProvider {
             .addOptionalTag(TFCTags.Blocks.THORNY_BUSHES.location())
             .addOptionalTag(TFCTags.Blocks.FRUIT_TREE_SAPLING.location())
             .addOptionalTag(TFCTags.Blocks.BAMBOO_SAPLING.location())
-            .addOptionalTag(TFCTags.Blocks.GRASS.location())
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("beneath", "plants"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("beneath", "saplings"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("beneath", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arborfirmacraft", "plants"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arborfirmacraft", "saplings"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arborfirmacraft", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arbor_firmacraft", "plants"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arbor_firmacraft", "saplings"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("arbor_firmacraft", "leaves"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("afc", "plants"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("afc", "saplings"))
-            .addOptionalTag(ResourceLocation.fromNamespaceAndPath("afc", "leaves"));
+            .addOptionalTag(TFCTags.Blocks.GRASS.location());
     }
 }

@@ -38,7 +38,7 @@ public abstract class TFCPlantEffect implements IDrainSpotEffect {
     protected static final int LOW_AURA_DELTA_THRESHOLD = IAuraChunk.DEFAULT_AURA / 4;
     protected static final int MEDIUM_AURA_DELTA_THRESHOLD = IAuraChunk.DEFAULT_AURA * 3 / 5;
     protected static final int HIGH_AURA_DELTA_THRESHOLD = IAuraChunk.DEFAULT_AURA;
-    private static final Set<String> PLANT_EFFECT_NAMESPACES = Set.of("tfc", TerraFirmaAura.MOD_ID, "beneath", "arborfirmacraft", "arbor_firmacraft", "afc");
+    private static final Set<String> PLANT_EFFECT_NAMESPACES = Set.of("tfc", TerraFirmaAura.MOD_ID, "afc", "tfcoverdims");
 
     protected int amount;
     protected int dist;
