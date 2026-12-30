@@ -153,6 +153,8 @@ E2E シナリオと受け入れ条件の対応は `tests/e2e/` と `tests/accept
 
 ## F-017 Item Size / Weight と表示の統合
 
+- 4金属の流体名には既存の `fluid.tfc.metal.<metal>` を使う。英語は金属名のみ、日本語は「溶融」を付ける。
+
 - item size は TFC の `ItemSizeManager` と `data/tfaura/tfc/item_size/` の定義で解決する。定義は Datagen の `TFAuraItemSizes` が生成し、TFC のタグ定義で要件を満たすアイテムには重複定義を置かない。`docs/item_size.md` に分類と対象を記録する。
 - TFAura の植物は tiny/very_light、Ancient Lumber は normal/light を明示する。Ancient Slab は `#minecraft:slabs`（`#minecraft:wooden_slabs` を含む）で small/very_light とし、個別定義を追加しない。TFAura 金属の ingot/double_ingot/sheet/double_sheet は `#c:ingots` などの共通タグで large/medium、rod は `#c:rods` で normal/light とし、個別定義を追加しない。Infused Iron 中間素材は TFC 同等の中間素材と同じ very_small/very_light の既定値を使う。
 - Ancient Log/Wood と各樹皮なし形状は `#minecraft:logs` の very_large/medium、Stairs は `#minecraft:stairs` の small/light を使う。Planks/Fence/Log Fence/Fence Gate/Leaves/Sapling は BlockItem 既定の small/light を使う。GameTest で対応する TFC Oak の解決値と照合する。

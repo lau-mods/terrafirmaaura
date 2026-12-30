@@ -26,7 +26,7 @@ public class TFAuraLang extends LanguageProvider {
                 final String key = "item.tfaura.metal." + form.path() + "." + metal.getSerializedName();
                 add(key, metalName + (japanese ? japaneseFormName(form) : " " + englishFormName(form)));
             }
-            add("fluid.tfc.metal." + metal.getSerializedName(), (japanese ? "溶融" : "Molten ") + metalName);
+            add("fluid.tfc.metal." + metal.getSerializedName(), japanese ? "溶融" + metalName : metalName);
         }
         final String wood = japanese ? "古代" : "Ancient";
         for (AuraPlant plant : AuraPlant.VALUES) {
